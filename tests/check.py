@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """离线静态检查，只使用 Python 标准库。"""
 from html.parser import HTMLParser
 from pathlib import Path
@@ -48,10 +49,16 @@ def check_link(source, url):
         assert unquote(parts.fragment) in pages[target].ids, (source, url)
 
 
+forbidden = ('file:' + '///', '/' + 'Users/', '/' + 'home/')
 for file in sorted(docs.rglob('*.html')):
     source = file.read_text(encoding='utf-8')
-    assert 'file:///' not in source and '/Users/' not in source, file
+    assert not any(tok in source for tok in forbidden), file
     pages[file] = Page(source)
+for file in [*root.glob('*.md'), *root.glob('editorial/*.md'), *root.glob('tools/*.py'), *root.glob('tests/*.py'), *root.glob('docs/assets/*.js'), *root.glob('docs/assets/*.css')]:
+    source = file.read_text(encoding='utf-8')
+    if file.resolve() == Path(__file__).resolve():
+        continue
+    assert not any(tok in source for tok in forbidden), file
 for file, page in pages.items():
     for url in page.links:
         check_link(file, url)

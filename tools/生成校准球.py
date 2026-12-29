@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """从第 3 册原始材质球实验重算第 8 册对照图。使用离线 Chrome，运行后再同步学习功能。"""
 from pathlib import Path
 from playwright.sync_api import sync_playwright

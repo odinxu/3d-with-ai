@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """在独立离线 Chrome 会话中复算固定题，核对预测题和实验端点。需要 Python Playwright 与 Chrome。"""
 import re
 from math import atan, cos, degrees, log10, pi, sqrt, tan

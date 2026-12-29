@@ -1,5 +1,6 @@
 文件	来源	SHA-256	图像说明
 docs/assets/cover.png	AI 生成封面	9442d1064f3b04d639a577f56e4a7ef0b5300301650a5eec4f08885e1a96de84	机器人从线框平台跃向月亮宝箱
+docs/assets/social-preview.jpg	AI 生成并经 Codex image_gen 重绘，经视觉复核	fbcb5836639450f96f1a4883eb7b0148f2779756d90ed282b818e107df2afd7e	机器人跃向月亮宝箱。看懂 3D，带 AI 做游戏，25 册 · 163 个交互实验
 docs/assets/images/01/01.png	历史位图，生成信息不完整	842f577212c14c028123b8e1a388b422f23fabd160ad50a846b7d366a0c068c3	木块正面红星、右面蓝圆、顶面绿三角与展开图逐一对应。
 docs/assets/images/01/02.png	历史位图，生成信息不完整	6ac404bb4b48f470c8bf3c31f9e37353841f4e146da88a59dd979aa26add97ed	平板上方的箭头竖直，球面箭头从球心方向向外发散。
 docs/assets/images/01/03.png	历史位图，生成信息不完整	db2736d2a65a2a8700e87bfd0ccce650e3c919974587378644b83f2523918209	两排橙色球，非金属在上、金属在下，粗糙度从左向右增加。
@@ -13,7 +14,7 @@ docs/assets/images/02/02.png	历史位图，生成信息不完整	2d097ab6032b6c
 docs/assets/images/02/03.svg	tools/技术插图.py	7f256c9cfd04d50191d4204441762392faa3b34ec497320e05161806202e6fd1	手臂伸直与仅绕肘关节旋转 90° 的骨骼位置对比
 docs/assets/images/02/04.png	Codex image_gen 重绘，经视觉复核	45aa6d6fd8aa58d6caad8d99eeefb0dd5b04b20213692437af7c7c11f6c959a2	上下两行分别查看上臂骨与前臂骨的影响范围
 docs/assets/images/02/05.svg	tools/技术插图.py	0cbb3cc962865b7ddb8dfd46b712b0cba3c2c4c1106c9ae095b7722b0a871fba	肩部向墙靠近时两段等长手臂弯曲以保持手掌贴墙的 IK 示意
-docs/assets/images/02/06.svg	tools/技术插图.py	ffd64cceb63f1466415fb8db81f45eede7091fae26e6959bce69ee04965d5b16	四幅步态剪影展示左右手脚的对侧摆动
+docs/assets/images/02/06.svg	tools/技术插图.py	b6a3c34d02bbba98abc9e766bbf4ac275d5bb66a455160d8d85f3ea91417c1ea	四幅步态剪影展示左右手脚的对侧摆动
 docs/assets/images/02/07.png	历史位图，生成信息不完整	ecbf37d6c72243b2d25292304e0ca9d2bf775df5e47463ba5a372c2ed3b92b46	手握同一把锤子，随手腕改变朝向
 docs/assets/images/02/08.png	历史位图，生成信息不完整	fcd0c251820370be19ff1d56095ea00c77337477bde2840eda37ec13e966417f	站立、跑动和落地缓冲三种姿势
 docs/assets/images/03/01.png	历史位图，生成信息不完整	255e862a67ce53cbab4418fad62eb9ae8399a625ebd422f29617391af5207f2b	白色线框、木质和金属质感的宝箱
@@ -23,7 +24,7 @@ docs/assets/images/03/04.png	历史位图，生成信息不完整	5f180b5b9527f7
 docs/assets/images/03/05.png	历史位图，生成信息不完整	fb83bf741b6d13b5897abef018df38548c154711d686eadcd495193e8a5348b3	暗摄影棚与明亮庭院中的反射球
 docs/assets/images/03/06.png	历史位图，生成信息不完整	f98eadd3d46e83dc70e95d74f598a2a0c8132e317c3ae6718ce1725c6762e08e	金色星章的普通、细轮廓与粗轮廓版本
 docs/assets/images/03/07.png	历史位图，生成信息不完整	6dd2b381c33f60fde93b82ce3ff67e63dcb6aec16b7634e81cc78c514e649713	水晶自身明亮、带泛光和照亮底座的对比
-docs/assets/images/03/08.svg	tools/技术插图.py	712ddf3fcc16aa568310ec7b161a299acdebf265589d84d388cb82f70bb97584	甲乙丙三只箱子在未选中、选中乙与取消选择三个时刻的状态对比
+docs/assets/images/03/08.svg	tools/技术插图.py	e301b56d57035e87adfd49106f049d50a30dfd3e595d3081bd2873ad03f84f00	甲乙丙三只箱子在未选中、选中乙与取消选择三个时刻的状态对比
 docs/assets/images/04/01.png	历史位图，生成信息不完整	607bde6cc3df6153a2c17c5083613105d2835b252ce9e948736e7a786353fa47	有木屋、松树、木箱与篝火的山村关卡
 docs/assets/images/04/02.png	历史位图，生成信息不完整	e1abc1179a395a09df363a51721a9ffb1f162cf7487db7c3286656973eb82ff9	同一栋房子的纹理视图和按部件分色的视图
 docs/assets/images/04/03.png	历史位图，生成信息不完整	7ef6df0e0d007bff988312efa673a49d0caf1de079ca1afceca7c231ed396111	石墙、长凳与花盆分开摆放和按一组组织的概念图
@@ -77,16 +78,16 @@ docs/assets/images/14/02.svg	历史矢量图	66ccbdbbf32fcd13510a6b7c555fc5a89cc
 docs/assets/images/14/03.webp	历史位图，生成信息不完整	0e52e8f96e83fccc811061ae492ae25493535c661e642a2aafe1c8134d68de2e	持锤、盾、弓、杖四个职业角色的外轮廓辨识图
 docs/assets/images/14/04.webp	历史位图，生成信息不完整	4d01809bf5e94b2952d8e68e1d9b89b83971f10776ce02468734114d7b99b2d3	四种不同三维美术风格的松树造型与材质对照
 docs/assets/images/15/01.png	历史位图，生成信息不完整	8038e03f931aafead742b082b77ef888782868d3c4efb396bc5a88683884098d	锈迹货车与六轮月球车在侧面轮廓和轮轴上的对照
-docs/assets/images/15/02.svg	tools/技术插图.py	2b413a5ac834f3d1197a55e9823c9750edc533462e3c1d80a588f346014dee0b	俯视坐标系中原始位置、只翻转 Z 轴与绕 Y 轴旋转 180° 的前灯位置对照
+docs/assets/images/15/02.svg	tools/技术插图.py	d7277424d7186abdffa7ed95da73ef6072a40a3dedd97180558f224c44404a6b	Cocos 右手俯视纸面中未换基、只翻转 Z 轴与绕 Y 轴旋转 180° 的车头与前灯对照
 docs/assets/images/15/03.webp	历史位图，生成信息不完整	78663cc49d4d0509430101811da2486ad51becaa7d6ef2eddb827d94029654ea	小车外壳、底盘、弹簧与四轮的上下分层拆解图
 docs/assets/images/15/04.webp	历史位图，生成信息不完整	e2b542beefe297ce4fa86ad68ad673d0659c76a2eb95ab26b36f89748ce2180c	双车道测试跑道上灰盒车与贴图车的并行对比反例图
-docs/assets/images/16/01.png	历史位图，生成信息不完整	3cad4b8fc3e8b76487c46ec01a4a568e780b30ff2be471d37e1581a04eeafe9e	战斧高模浮雕、灰色线框稿与着色成品的三连对照
+docs/assets/images/16/01.png	Codex image_gen 重绘，经视觉复核	2d3f933595e300d1839cf7eb9ce9ac55a381087e00e4bfa36b3813bddefda6d5	战斧高模浮雕、灰色线框稿与着色成品的三连对照
 docs/assets/images/16/02.svg	历史矢量图	04ace85a0ee41f34bccf0cd43f1ed50fb1344223c09331de1b1e7bb72667505e	烘焙截面 · 为什么笼子要包住高模？
 docs/assets/images/16/03.webp	历史位图，生成信息不完整	c9f8dde9822233b346b62c49dcf24dbe532235dd77349b3ddb8737a70665d054	左侧低段数线框战斧与右侧雕花刻纹高模战斧对照
 docs/assets/images/16/04.svg	tools/技术插图.py	23dfe7402f103685644f25e1288fd18edc42163ec1e649d7c4c5a335c2e9971a	斧身 8×4 与斧柄 2×7 方格在模型正面与两块 UV 岛上的对应示意
 docs/assets/images/17/01.png	历史位图，生成信息不完整	859e36160f26c9da52bf923dbc1d31f6b0621a91f5f3f67d8d3930dc95a84733	角色双脚高低错落踏上台阶的侧斜视姿态图
 docs/assets/images/17/02.svg	历史矢量图	6aed7da0a3f54ef069eb7378b3635fae21d84763a9260b9b6d9b50d7835cc3f4	相同脚踝目标，两种膝盖方向
-docs/assets/images/17/03.svg	tools/技术插图.py	d0ddac0e449113d3f0407083d69b07a0a0483b4d256cd4c6130bdfbd898e3dec	三帧侧视行走中支撑脚与地砖标记保持对齐的示意
+docs/assets/images/17/03.svg	tools/技术插图.py	1b00b48eeeae7e919b8930371d0c5cc02b08bfa2eb272b039ec3240a28fe948e	三帧侧视行走中支撑脚与地砖标记保持对齐的示意
 docs/assets/images/17/04.webp	历史位图，生成信息不完整	f62240eaeae504641e09c050164a1e1c7a84693b51bce419d59ed909ac742edf	四种不同身高臂展比例角色展开双臂的骨架对比
 docs/assets/images/18/01.png	历史位图，生成信息不完整	241d49604df698d994d9b387c818cac153a44a478d0f0acd2d6ec14c3e87ccf2	护盾从完整、边缘亮带消融到火星飞散的三阶段图
 docs/assets/images/18/02.svg	历史矢量图	676489a21777dbd6fb546d35f6dd6ebe261ad8b5f438cbe3d0a08272274dd31d	一组噪声样本，三种消失进度
@@ -102,7 +103,7 @@ docs/assets/images/20/03.webp	历史位图，生成信息不完整	66a6645d1fb16
 docs/assets/images/20/04.webp	历史位图，生成信息不完整	ccaaacc3b6498b25b9947866946fa6c309cfcd0ca8e1472bc1d799f12ffb9cef	传送带装箱、拆分资产与渲染上屏的加载流程隐喻
 docs/assets/images/21/01.png	历史位图，生成信息不完整	39861693ab07bc834286f4d7df85dbee23c53ea4ccffca039df1b53321b7f1ef	竖屏与横屏手机安全区内按键布局与视野对照图
 docs/assets/images/21/02.svg	历史矢量图	195859d86c345edb26cfec46b3039f9551edf58cdd38bbd49b32b303026aec71	右边距固定时，锚点改变的是节点坐标
-docs/assets/images/21/03.svg	tools/技术插图.py	3d2bb39fd873040020a0fb03b625b70a18e3f2bccac187c9acc8ae20dafc5525	手机屏幕刘海、底部手势区、安全框与摇杆动作键触摸热区示意图
+docs/assets/images/21/03.svg	tools/技术插图.py	8e4cf3994ffb52ebe11033d35b07101c30763eb54cb6101d55785e4fd293b32f	手机屏幕刘海、底部手势区、安全框与摇杆动作键触摸热区示意图
 docs/assets/images/21/04.webp	历史位图，生成信息不完整	11aa562b426ecee286d0d9003c5b7ee948b921f32d1955023245060c1100cc89	近景与远景机器人头顶血条位置与尺度变化对照
 docs/assets/images/22/01.png	历史位图，生成信息不完整	94ea3b267d9d4935a42d3cf44b876d965f1146e24c9c50ec546744d6b86ebc48	露台上的金色钟楼、探索者与远处瀑布声源示意图
 docs/assets/images/22/02.svg	历史矢量图	0a38c4e3fa3701e700c5b1b6ac3757a6a80f6996245431b6eebc8a25cdb36bc6	相同的左右投影，两个不同的声源方向

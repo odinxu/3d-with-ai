@@ -1,20 +1,36 @@
 看懂 3D，带 AI 做游戏
 Copyright (c) 2026 Contributors to 看懂 3D，带 AI 做游戏
 
-This repository uses separate licenses for its content and software.
+This repository uses separate licenses for its educational content and software.
 
-Book text, exercises, documentation, cover, and original illustrations, to
-the extent that rights are held by the contributors, are licensed under
-Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
-See docs/licenses/CC-BY-SA-4.0.txt and
-https://creativecommons.org/licenses/by-sa/4.0/
+1. Educational Content — CC BY-SA 4.0
+Book text, exercises, quizzes, rubrics, captions, documentation, editorial records,
+cover art, social preview image, and original illustrations (including generated
+SVGs/PNGs and curriculum data files in tools/*.tsv and tools/交付演练.html), to the
+extent that rights are held by the contributors, are licensed under Creative Commons
+Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+See docs/licenses/CC-BY-SA-4.0.txt and https://creativecommons.org/licenses/by-sa/4.0/
 
-Original software, including HTML structure, CSS, JavaScript, embedded
-example code, interactive logic, build tools and tests, is licensed under
-the MIT License. See docs/licenses/MIT.txt.
+2. Software & Code — MIT License
+Original software code, including HTML templates/structure, CSS, JavaScript,
+interactive simulation logic, embedded example code snippets, build/sync/diagram
+generator scripts (tools/*.py), and test scripts (tests/*.py), is licensed under
+the MIT License.
+See docs/licenses/MIT.txt.
 
-For mixed files, the licenses apply to the respective portions described
-above. The license on the diagram generator does not change the content
-license of the book illustrations. No rights are claimed in third-party
-material, trademarks or works outside copyright. External references
-remain subject to their own terms. See ATTRIBUTION.md for credit guidance.
+3. Mixed Files & Boundaries
+In mixed files (such as docs/**/*.html and tools/*.py), each license applies solely
+to its respective portion: prose, prompts, questions, answers, captions, and JSON
+search/curriculum text remain under CC BY-SA 4.0, while executable code, markup
+structure, stylesheets, and plotting/interactive logic are under MIT. The MIT
+license on generator scripts does not alter the CC BY-SA 4.0 license of the
+educational text or illustrations they produce.
+
+4. Third-Party Materials & Trademarks
+This project is an independent open-source manual and is not affiliated with,
+sponsored by, or endorsed by Cocos, Unity, Blender Foundation, Tencent/WeChat,
+Khronos Group, OpenAI, GitHub, or any other third party mentioned herein. All
+trademarks, product names, and logos belong to their respective owners. No rights
+are claimed in third-party material, trademarks, or works outside copyright.
+External links remain subject to their own terms. See ATTRIBUTION.md for credit
+guidance and AI-generated asset disclosures.

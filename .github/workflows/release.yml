@@ -1,8 +1,7 @@
 name: Offline book
 on:
   push:
-    branches: ['release/v1.0.0']
-    tags: ['v1.0.0']
+    tags: ['v*']
 permissions:
   contents: write
 jobs:
@@ -11,26 +10,30 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: refs/tags/v1.0.0
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: |
+      - name: Build and verify offline archive
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
           python tests/check.py
-          python tools/package.py
+          python tools/package.py --version "$VER"
           cd dist
-          sha256sum -c 3d-with-ai-1.0.0.zip.sha256
+          sha256sum -c "3d-with-ai-${VER}.zip.sha256"
       - name: Publish verified archive
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.0.0 --verify-tag --title '《看懂 3D，带 AI 做游戏》v1.0.0' \
-            --notes '[在线阅读与实验](https://odinxu.github.io/3d-with-ai/) · [零基础开篇](https://odinxu.github.io/3d-with-ai/start.html)
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          gh release create "$TAG" --verify-tag --title "《看懂 3D，带 AI 做游戏》${TAG}" \
+            --notes "[在线阅读与实验](https://odinxu.github.io/3d-with-ai/) · [零基础开篇](https://odinxu.github.io/3d-with-ai/start.html)
 
-          25 册、120 张静态插图、125 个交互实验，含预测、计算、交付判断与本地学习记录。
+          25 册、120 张静态插图、163 个交互实验（38 个专题交互 + 125 组参数曲线），含预测、计算、交付判断与本地学习记录。
 
-          离线阅读请下载下方 3d-with-ai-1.0.0.zip，完整解压后打开 index.html。切换阅读地址前，先从目录导出 JSON 备份，再到新目录合并。另附 SHA-256 校验文件。
+          离线阅读请下载下方 \`3d-with-ai-${VER}.zip\`，完整解压后打开 \`index.html\`。切换阅读地址前，先从目录导出 JSON 备份，再到新目录合并。另附 SHA-256 校验文件。
 
-          正文与可授权插图采用 CC BY-SA 4.0，代码采用 MIT。' \
-            dist/3d-with-ai-1.0.0.zip dist/3d-with-ai-1.0.0.zip.sha256
+          正文、题库与可授权插图采用 CC BY-SA 4.0，代码采用 MIT。完整说明见包内 \`LICENSE\` 与 \`ATTRIBUTION.md\`。" \
+            "dist/3d-with-ai-${VER}.zip" "dist/3d-with-ai-${VER}.zip.sha256"

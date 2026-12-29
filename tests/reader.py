@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """用隔离的浏览器模拟从离线目录迁移到项目子路径。可传入旧版 index.html。"""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -109,6 +110,28 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
         assert '实战检查 1/5' in q_mem.inner_text('#lab-summary'), q_mem.inner_text('#lab-summary')
         assert '通过' in q_mem.inner_text('#lab-summary'), q_mem.inner_text('#lab-summary')
         q_mem.close()
+        # Round-2 P0-4 回归：单册 localStorage 损坏后，合并合法 JSON 备份必须修复并持久化。
+        q_fix = browser.new_page(offline=False)
+        q_fix.on('pageerror', lambda e: errors.append(str(e)))
+        q_fix.goto(home)
+        q_fix.evaluate("localStorage.setItem('cocos3d-handbook.v1.1', '{bad json')")
+        q_fix.reload()
+        q_fix.set_input_files('#import', backup)
+        q_fix.wait_for_function("document.querySelector('#transfer').textContent.includes('已按时间合并')")
+        q_fix.reload()
+        healed = q_fix.evaluate("localStorage.getItem('cocos3d-handbook.v1.1')")
+        assert healed and healed != '{bad json' and json.loads(healed)['read'], healed
+        # Round-2 P0-2 回归：.observe 克隆图可点开灯箱，点击框内不误关，按 Esc 关闭。
+        q_fix.goto(home+'chapters/01.html')
+        q_fix.click('.observe > summary')
+        q_fix.click('.observe img')
+        assert q_fix.evaluate("document.querySelector('dialog').open") is True
+        box = q_fix.locator('dialog').bounding_box()
+        q_fix.mouse.click(box['x'] + box['width']/2, box['y'] + 12)
+        assert q_fix.evaluate("document.querySelector('dialog').open") is True
+        q_fix.keyboard.press('Escape')
+        assert q_fix.evaluate("document.querySelector('dialog').open") is False
+        q_fix.close()
         server.shutdown()
     browser.close()
     assert not errors,errors

@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>前言 · 看懂 3D，带 AI 做游戏</title>
 <style>
-*{box-sizing:border-box}body{background:#f7f6f0;margin:0;color:#203946;font:18px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(91%,780px);margin:30px auto 70px}a{color:#076654;text-underline-offset:5px}nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:16px}header{border-top:4px solid #087562;margin-top:22px;padding-top:22px}header small{color:#087562;font-weight:bold;letter-spacing:.16em}h1{font-size:clamp(27px,5.3vw,44px);line-height:1.3;margin:8px 0 13px}h2{font-size:1.35em;margin:32px 0 10px}p{margin:12px 0}strong,li::marker{color:#076654}ul{padding-left:24px;columns:2;column-gap:32px}li{break-inside:avoid}ol{background:#e1eee7;padding:16px 24px 16px 48px;border-radius:12px}ol li{padding:5px 0}blockquote{margin:17px 0;padding:12px 20px;background:#ffeed3;border-left:4px solid #b56424}.roles{background:#eef4f1;padding:14px 20px;border-radius:10px;margin:16px 0}.roles p{margin:8px 0}footer{border-top:1px solid #a9beb4;margin-top:30px;padding:18px 0}.go{background:#086856;color:#fff;text-decoration:none;padding:9px 15px;border-radius:7px}@media(max-width:620px){body{font-size:16px}ul{columns:1}main{margin-top:15px}ol{padding-left:35px}}@media print{body{background:#fff;color:#000;font-size:11pt}main{width:100%;margin:0}nav,footer{display:none}}
+*{box-sizing:border-box}body{background:#f7f6f0;margin:0;color:#203946;font:18px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(91%,780px);margin:30px auto 70px}a{color:#076654;text-underline-offset:5px}:is(a,button,summary,[tabindex="0"]):focus-visible{outline:3px solid #ba591b;outline-offset:3px}nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:16px}header{border-top:4px solid #087562;margin-top:22px;padding-top:22px}header small{color:#087562;font-weight:bold;letter-spacing:.16em}h1{font-size:clamp(27px,5.3vw,44px);line-height:1.3;margin:8px 0 13px}h2{font-size:1.35em;margin:32px 0 10px}p{margin:12px 0}strong,li::marker{color:#076654}ul{padding-left:24px;columns:2;column-gap:32px}li{break-inside:avoid}ol{background:#e1eee7;padding:16px 24px 16px 48px;border-radius:12px}ol li{padding:5px 0}blockquote{margin:17px 0;padding:12px 20px;background:#ffeed3;border-left:4px solid #b56424}.roles{background:#eef4f1;padding:14px 20px;border-radius:10px;margin:16px 0}.roles p{margin:8px 0}footer{border-top:1px solid #a9beb4;margin-top:30px;padding:18px 0}.go{background:#086856;color:#fff;text-decoration:none;padding:9px 15px;border-radius:7px}@media(max-width:620px){body{font-size:16px}ul{columns:1}main{margin-top:15px}ol{padding-left:35px}}@media print{body{background:#fff;color:#000;font-size:11pt}main{width:100%;margin:0}nav,footer{display:none}}
 </style></head>
 <body><main>
-<nav><a href="index.html">← 全书目录</a><a href="first-game.html">直接进入实战篇</a></nav>
+<nav aria-label="页面导航"><a href="index.html">← 全书目录</a><a href="first-game.html">直接进入实战篇</a></nav>
 <header><small>前言</small><h1>《看懂 3D，带 AI 做游戏》</h1>
 <strong>一本面向 AI 时代游戏创作者的三维知识图解手册。</strong></header>
 <p>假设你想做一款小游戏。玩家跳过断桥，打开印着月亮的礼盒，得到一颗星。AI 很快交来一段漂亮的录像。可你仔细一看，月亮被拉成了椭圆。自己上手一试，连点两次盒盖，竟然得了两颗星。</p>
@@ -18,20 +18,28 @@
 <ol><li><strong>看得懂</strong> AI 生成的东西。</li><li><strong>说得清</strong> 自己想要的效果。</li><li><strong>能判断</strong> AI 生成的结果哪里有问题。</li><li><strong>会指挥</strong> AI 进行针对性修改。</li><li><strong>能验收</strong> AI 最终交付的成果。</li></ol>
 <p>再看刚才的礼盒。你可以先把画面和奖励拆成两件事，给 AI 这样的回复。</p>
 <blockquote>请先保留当前版本。正对箱面，分别给我看月亮原图和贴上方格后的箱子。如果方格也变长了，先检查图片怎么贴到箱面上，别改箱子的宽度。<br><br>同一局里，连点两次只能领一颗星。请给我能亲手试玩的入口，列出每次点击后增加了几颗星，再重开一局确认还能领取。</blockquote>
-<p>本书以 <b>Cocos Creator 3.8 LTS</b> 为主要示例引擎（部分内部实现细节按 3.8.8 核对），所讲的三维原理、排查逻辑和验收方法同样适用于 Unity 等其他 3D 引擎。</p>
-<h2>常见三类 AI 助手怎么配合</h2>
+<p>本书以 <b>Cocos Creator 3.8 LTS</b> 为主要示例引擎（部分内部实现细节按 3.8.8 核对），所讲的三维原理、排查逻辑和验收方法同样适用于 Unity 等其他 3D 引擎（Unity 读者可结合第 06 册坐标系与第 15 册跨引擎对照阅读）。</p>
+<h2>常见 AI 工具怎么配合</h2>
 <div class="roles">
-<p><b>聊天型 AI</b>（网页对话框）：适合理清规则、起草委托书、翻译报错信息和核对验收清单；它通常无法直接打开你的游戏工程。</p>
-<p><b>3D 生成工具</b>（如文生/图生 3D 平台）：适合快速出道具或角色草模；交进游戏前仍须按第 01、16、25 册检查轮廓、贴图和授权。</p>
-<p><b>编程型 AI 助手</b>（能读写本地文件并执行命令）：适合修改脚本、编写自动化检查脚本、运行测试和构建试玩入口。开始前先问清它能打开哪些文件、运行哪些程序、在哪台设备上测试。没有实测的部分，请它明确写出来。</p>
+<p>用 AI 做 3D 游戏时，只要记住一个简单分工：<b>聊天型 AI</b>（如 DeepSeek / 豆包 / ChatGPT / Claude）帮你想规则、写委托、解读报错；<b>3D 生成平台</b>（如 Tripo / Meshy / 混元 3D）帮你捏道具或角色草模；<b>编程型 AI</b>（如 Cursor / Claude Code / Codex）帮你改游戏代码和写自动检查脚本。真正把模型摆进游戏软件并拿真机试玩，最后一步仍需人亲自看一眼。</p>
+<p><b>普通人今晚 10 分钟零安装起步路线</b>：① 打开聊天 AI 或 Cursor，发《第一局》委托，要一个<b>浏览器直接能玩的单文件 HTML 3D 灰盒</b>（点预览或存为 <code>game.html</code> 双击打开）；② 需要好看模型时，去 3D 生成平台导出 <code>.glb</code>，拖进免费在线 glTF 查看器转 360° 验货；③ 真想发微信小游戏或长期迭代，再安装 Cocos Creator 3.8 + 微信开发者工具升级到下方完整流水线。</p>
 </div>
+<details style="background:#eef4f1;padding:12px 18px;border-radius:10px;margin:14px 0"><summary style="cursor:pointer;font-weight:700">开发者速查：五层 AI 工程工具链与自动化串联流水线（非程序员可跳过）</summary>
+<p><b>1. 聊天型 AI</b>：拆需求、起草委托、解读报错与核对清单，无法直接修改本地工程。</p>
+<p><b>2. 3D AIGC 平台</b>（Tripo / Meshy / Rodin / 腾讯混元 3D 等）：快速出草模与基础贴图，不擅长干净可弯曲拓扑、精确铰链分件与无光烘死 PBR。</p>
+<p><b>3. 编程型 Agent</b>（Claude Code / Cursor / Codex）：读写代码、编写单测与构建扫描脚本、管理 Git；可调第 4 层无头工具，不能直接点引擎 GUI 或摸真机。</p>
+<p><b>4. 无头资产中间件</b>（Blender CLI <code>bpy</code>、<code>@gltf-transform/cli</code>、<code>ffmpeg</code>、Playwright）：自动完成模型体检、缩放/轴心修正、音频单声道校验与多视图无头渲染。</p>
+<p><b>5. 游戏引擎 GUI 与真机工具</b>（Cocos Creator / Unity 编辑器、微信开发者工具、目标手机）：由人导入资产生成 <code>.meta</code>、微调材质与体验版真机实测。</p>
+<p><b>串联顺序速记</b>：参考图 → 3D AIGC 出原始 GLB → Agent 调 <code>bpy</code> / <code>@gltf-transform/cli</code> 体检批处理 → 人工审四视图 → 编辑器导入生成 <code>.meta</code> → Agent 写代码 + 单测 + 产物扫描 → 真机终验。</p>
+</details>
 <h2>怎样读这本书</h2>
 <p>第一次接触 3D，可以先<a href="start.html">折一个纸盒</a>，看平面图案怎样贴到立体表面。接着去<a href="first-game.html">试玩第一局</a>，亲自判断两个版本能否通过验收。</p>
 <div class="roles">
-<p><b>零基础与游戏爱好者</b>：走完「纸盒开篇 → 第一局 → 25 册顶部无公式小课」即可掌握全书主线，正文里的公式、代码和 250 道技术题都可以跳过。</p>
-<p><b>产品经理与游戏策划</b>：在小课之外，按需翻看各册的配图、速查表、交付判断与结业验收单，遇到工程代码或数学推导可直接跳过。</p>
-<p><b>程序员与独立开发者</b>：按需深读参数实验、引擎配置、迁移对照、排查步骤与自动评分计算题，建立完整的 3D 调试与验收闭环。</p>
+<p><b>零基础与游戏爱好者</b>：走完「纸盒开篇 → 第一局 → 25 册顶部无公式小课」即可掌握全书主线，正文里的公式、代码和 250 道参数估算题都可以跳过。</p>
+<p><b>想用 AI 做第一款游戏的普通人</b>：按「前言 → 纸盒开篇 → 第一局 → 初次交付 5 课（01 / 07 / 08 / 14 / 25）」推进；先用网页聊天 AI 或 Cursor 做出浏览器可玩的单页灰盒原型，再用 3D 生成平台换模型、套用各课人话任务单逐项把关。</p>
+<p><b>产品经理与游戏策划</b>：在小课之外，产品经理推荐优先连刷「初次交付 + 上线与复测」11 课；策划推荐补看第 07 册镜头并走完「玩法与操作」8 课，遇到工程代码或数学推导可直接跳过。</p>
+<p><b>程序员与独立开发者</b>：按需深读核心图文、关键代码片段、参数实验、引擎迁移对照与自动化体检提示，独游上线前记得补看第 09、21、22 册的微信真机避坑。</p>
 </div>
 <p>遇到具体问题时，回到<a href="index.html#find">目录搜索</a>，试试「袖子拉丝」或「森林卡顿」。每册开头都可以独立读。公式、参数实验、引擎配置与排查步骤留给想继续追问原理的读者。你随时可以带着新问题回来查。</p>
-<footer><nav><a href="index.html">查看四条学习路线</a><a class="go" href="start.html">从一个纸盒开始 →</a></nav></footer>
+<footer><nav aria-label="延伸阅读导航"><a href="index.html">查看四条学习路线</a><a class="go" href="start.html">从一个纸盒开始 →</a></nav></footer>
 </main></body></html>

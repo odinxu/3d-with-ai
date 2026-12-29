@@ -4,17 +4,30 @@
 
 **一本面向 AI 时代游戏创作者的三维知识图解手册。**
 
-**[在线阅读与实验](https://odinxu.github.io/3d-with-ai/) · [下载完整离线包](https://github.com/odinxu/3d-with-ai/releases/download/v1.0.0/3d-with-ai-1.0.0.zip) · [版本说明与校验值](https://github.com/odinxu/3d-with-ai/releases/tag/v1.0.0)**
+**[在线阅读与实验](https://odinxu.github.io/3d-with-ai/) · [下载完整离线包](https://github.com/odinxu/3d-with-ai/releases/download/v1.1.0/3d-with-ai-1.1.0.zip) · [版本说明与校验值](https://github.com/odinxu/3d-with-ai/releases/tag/v1.1.0)**
 
 AI 给宝箱换了个月亮图案，正面看着不错，一转到侧面，月亮就变成了长条。该让它重画贴图、修改模型，还是先交一张方格测试图？
 
 这本书从这样的交付现场开始。你会练习看懂结果、说清目标、判断问题、指挥修改，最后用可复现的证据验收游戏。
 
-适合程序员、游戏产品经理、策划、独立开发者、游戏爱好者，以及想用 AI 做出第一款游戏的人。无需编程、绘画、建模或高数基础，也无需亲自操作 Blender、3ds Max 或 AE。案例以 [Cocos Creator](https://www.cocos.com/creator) 3.8（一款常用的 3D 与小游戏引擎）为主，核心概念与验收方法同样适用于 Unity 等引擎。程序员读者可将其作为 3D 概念地图、排查清单与 AI 协作验收规范，配合官方 API 文档使用。
+案例以 [Cocos Creator](https://www.cocos.com/creator) 3.8（一款常用的 3D 与小游戏引擎）为主，核心概念与验收方法同样适用于 Unity 等引擎。
 
 [阅读目录](https://odinxu.github.io/3d-with-ai/index.html) · [前言](https://odinxu.github.io/3d-with-ai/preface.html) · [零基础开篇](https://odinxu.github.io/3d-with-ai/start.html) · [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) · [高清封面](docs/assets/cover.png)
 
 <br clear="both">
+
+## 适合哪些人读，能得到什么
+
+不要求提前掌握高等数学、编程、建模或绘画，也不要求亲自操作 Blender、3ds Max 或 AE。无论你扮演哪个角色，最终都会获得五种核心能力：**看得懂、说得清、能判断、会指挥、能验收**。
+
+| 读者画像 | 你能从这本书得到什么 | 推荐起点与读法 |
+| --- | --- | --- |
+| **没有 3D 基础的程序员**<br>（后端 / 前端 / 客户端 / 转 3D） | 建立完整的 3D 概念地图（网格、UV、PBR、骨骼、坐标系、管线与性能），避开 Cocos 3.8 与 Unity 跨引擎高频雷区，获得可直接交给 Claude Code / Cursor / Codex 的工程防损护栏、自动化体检思路与 25 道交付判断、250 道参数预测/工程估算题。 | [前言](https://odinxu.github.io/3d-with-ai/preface.html) → [第一局（含 8 条保命铁律与 AGENTS.md 模板）](https://odinxu.github.io/3d-with-ai/first-game.html) → 按需深读 25 册正文、关键代码片段与参数实验 |
+| **游戏产品经理** | 听懂美术与程序的专业术语与取舍，评估 AI 生成 3D 资产的返工成本，用「首轮委托 5 要素卡」定清边界，掌握首屏加载、真机留存口径与「12 条上线前总验收单」。 | [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) → 优先连刷「初次交付 + 上线与复测」11 课（或通览 25 册顶部无公式小课与[第 25 册结业 12 条验收单](https://odinxu.github.io/3d-with-ai/chapters/25.html#ai-task)） |
+| **游戏策划**<br>（关卡 / 战斗 / 数值） | 把「手感飘、跳不过、打击感差、找不到路」翻译成可验证的参数与对照实验，精准验收起跳窗口、碰撞余量、命中判定与反馈同步、镜头可读性、空间引导与声音提示。 | [纸盒开篇](https://odinxu.github.io/3d-with-ai/start.html) → [第一局（灰盒锁玩法）](https://odinxu.github.io/3d-with-ai/first-game.html) → [07 镜头遮挡（必看）](https://odinxu.github.io/3d-with-ai/chapters/07.html#ai-task) →「玩法与操作」路线（06 / 09 / 12 / 11 / 21 / 10 / 22 / 23 册） |
+| **独立游戏开发者**<br>（尤其 3D 微信小游戏独游） | 掌握「用 AI 控成本做资产 + 避开线上真机死法」的独游高性价比妥协线：主包 4 MB 与 200 MB 缓存清理、iOS 高 DPR 与静默闪退、贴片阴影 / 轻量物理取舍、激励视频防刷奖与平台过审红线。 | [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) →「初次交付」+「上线与复测」（原创项目第 15 册可仅看小课）+ 必补 3 处微信真机避坑（[09 轻量物理](https://odinxu.github.io/3d-with-ai/chapters/09.html#ch1) / [21 胶囊](https://odinxu.github.io/3d-with-ai/chapters/21.html#ch2) / [22 音频中断](https://odinxu.github.io/3d-with-ai/chapters/22.html#ch3)）→ 第 25 册 GLB 体检清单 |
+| **没有编程经验的游戏爱好者** | 零公式、零代码、不用装专业建模软件，靠折纸盒、拖滑杆和看图练习直观理解 3D 游戏的画面、骨骼、灯光、镜头与物理是如何运作的，看懂一款游戏为什么好玩或哪里穿帮。 | [纸盒开篇（8 分钟）](https://odinxu.github.io/3d-with-ai/start.html) → [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) → 25 册顶部无公式小课（跳过公式与计算题） |
+| **想用 AI 做第一款游戏的普通人** | 分清聊天 AI、3D 生成平台与编程 Agent 各自能做什么、不能做什么，直接套用 25 份带防坑约束的返工任务单指挥 AI 迭代，不被漂亮的假截图忽悠，能独立把关最终交付。 | [前言（1 分钟 AI 分工）](https://odinxu.github.io/3d-with-ai/preface.html) → [纸盒开篇](https://odinxu.github.io/3d-with-ai/start.html) → [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) →「初次交付」5 课速通（01 / 07 / 08 / 14 / 25 册） |
 
 ## 怎样开始
 
@@ -77,3 +90,5 @@ python3 -m http.server 8040 --bind 127.0.0.1 --directory docs
 欢迎在 [GitHub 反馈区](https://github.com/odinxu/3d-with-ai/issues)提交勘误、看不懂的段落、可复现的反例和新实验。请附册号、节名、观察到的现象和预期结果。
 
 正文、题目和可授权插图采用 [CC BY-SA 4.0](docs/licenses/CC-BY-SA-4.0.txt)，公开分享改编教材须署名、注明改动并以相同或兼容许可共享。代码采用 [MIT](docs/licenses/MIT.txt)。具体边界见 [LICENSE](LICENSE) 和[署名示例与素材说明](ATTRIBUTION.md)。
+
+**商标与非官方关联声明**：本书为独立开源教学手册，与 Cocos / Cocos Creator、Unity、Blender、微信 / WeChat、Khronos / glTF、Tripo、Meshy、Rodin、混元 3D、OpenAI / Codex、GitHub 及文中提及的任何其他引擎、平台或工具厂商均无官方隶属、赞助或背书关系。文中提及的所有商标、产品名与服务名称均归其各自权利人所有，仅用于技术教学、说明与查证。

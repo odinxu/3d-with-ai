@@ -2,24 +2,28 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第一局 · 跳过断桥，打开月亮礼盒 · 看懂 3D，带 AI 做游戏</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:22px;max-width:900px;background:#f8f7f1;color:#203742;font:17px/1.82 system-ui,sans-serif}a{color:#066757;font-weight:600}nav,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}header{border-top:4px solid #086958;margin-top:22px;padding-top:23px}small{color:#526967}h1,h2,h3{line-height:1.38;text-wrap:balance}h1{font-size:clamp(29px,5vw,46px);margin:10px 0}h2{margin:40px 0 12px}section{border-top:1px solid #c7d2cc;margin-top:28px}article,blockquote,.lab,details{margin:15px 0;background:#e1eee7;padding:18px;border-radius:13px}article{background:#ffedcf}summary{cursor:pointer;font-weight:700}button,select,textarea{border:1px solid #a0b9b4;border-radius:8px;font:inherit;padding:8px 13px;background:white;color:#153737;max-width:100%}button{cursor:pointer;touch-action:manipulation}button.primary{background:#096555;color:white;border-color:#096555}button:disabled{opacity:.5;cursor:default}canvas{display:block;width:100%;background:#18344b;border-radius:10px;touch-action:manipulation;margin:12px 0}#log{background:#18344b;color:#f6f8ef;font:15px/1.8 ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:88px}#hint{font-weight:bold;min-height:2em;color:#075848}textarea{display:block;width:100%;resize:vertical}label{display:block;margin:9px 0}input{accent-color:#096555;width:19px;height:19px;vertical-align:middle}li{margin:7px 0}code{color:#864017}#save{color:#714516}#grade{display:block;padding:9px 0}#checks{scroll-margin:10px}@media(max-width:560px){body{padding:14px;font-size:16px}.lab{padding:10px}.row{justify-content:flex-start;gap:6px}button,select{padding:8px;font-size:15px}}@media print{body{background:#fff;color:#000;font-size:11pt;padding:0;max-width:none}nav,button,select,.lab{display:none}article,blockquote,details{break-inside:avoid}}
+*{box-sizing:border-box}body{margin:auto;padding:22px;max-width:900px;background:#f8f7f1;color:#203742;font:17px/1.82 system-ui,sans-serif}a{color:#066757;font-weight:600}:is(a,button,input,select,textarea,summary,[tabindex="0"]):focus-visible{outline:3px solid #ba591b;outline-offset:3px}#answers button[aria-pressed="true"]{background:#d7ece2;border:2px solid #064c41;font-weight:700}nav,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}header{border-top:4px solid #086958;margin-top:22px;padding-top:23px}small{color:#526967}h1,h2,h3{line-height:1.38;text-wrap:balance}h1{font-size:clamp(29px,5vw,46px);margin:10px 0}h2{margin:40px 0 12px}section{border-top:1px solid #c7d2cc;margin-top:28px}article,blockquote,.lab,details{margin:15px 0;background:#e1eee7;padding:18px;border-radius:13px}article{background:#ffedcf}summary{cursor:pointer;font-weight:700}button,select,textarea{border:1px solid #a0b9b4;border-radius:8px;font:inherit;padding:8px 13px;background:white;color:#153737;max-width:100%}button{cursor:pointer;touch-action:manipulation}button.primary{background:#096555;color:white;border-color:#096555}button:disabled{opacity:.5;cursor:default}canvas{display:block;width:100%;background:#18344b;border-radius:10px;touch-action:manipulation;margin:12px 0}#log{background:#18344b;color:#f6f8ef;font:15px/1.8 ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:88px}#hint{font-weight:bold;min-height:2em;color:#075848}textarea{display:block;width:100%;resize:vertical}label{display:block;margin:9px 0}input{accent-color:#096555;width:19px;height:19px;vertical-align:middle}li{margin:7px 0}code{color:#864017}#save{color:#714516}#grade{display:block;padding:9px 0}#checks{scroll-margin:10px}@media(max-width:560px){body{padding:14px;font-size:16px}.lab{padding:10px}.row{justify-content:flex-start;gap:6px}button,select{padding:8px;font-size:15px}}@media print{body{background:#fff;color:#000;font-size:11pt;padding:0;max-width:none}nav,button,select,.lab{display:none}article,blockquote,details{break-inside:avoid}}
 </style></head><body><main>
-<nav><a href="index.html">← 手册目录</a><a href="start.html">纸盒与贴图</a><a href="#lab">直接试玩 ↓</a></nav>
+<nav aria-label="页面导航"><a href="index.html">← 手册目录</a><a href="start.html">纸盒与贴图</a><a href="#lab">直接试玩 ↓</a></nav>
 <header><small>实战篇　/　从一句想法到一次可复测的交付</small><h1>跳过断桥，打开月亮礼盒</h1>
 <p>你想让 AI 做一款单手能玩的 3D 小游戏。第一版只有一条路、一处缺口、一只礼盒。先说清玩家能做什么，亲自试两版，再决定能不能让朋友试玩。</p></header>
 <h2>01　把想法写成可以检查的规则</h2>
 <p>「帮我做一款好玩的跳跃游戏」留下了很多空白。试着回答三个问题。谁让角色往前跑？掉下去从哪儿再来？反复点箱子能拿几颗星？答案不同，AI 做出的会是完全不同的游戏。</p>
-<blockquote id="brief">请用 Cocos Creator 做一关竖屏 3D 跳岛。开始后角色自动前进，点一下跳跃，空中再点不二段跳。落水立即判失败，不发星，可以重开。到达终点停住，点开盖键打开月亮礼盒，本局只到账一星。重复点击、重复收到同一开盖消息都不能多发。重新开局清零本局星数。切后台暂停，回来由玩家确认继续。<br><br>先用方块做能操作的原型，固定斜侧镜头，始终看见起跳位置和对岸。不做商城、联网或广告。保留可回退版本。请先说明能使用的工程、工具和设备，交付可直接打开的试玩入口、源工程（游戏软件里可继续修改的原文件）、运行方法、版本号和未测项。不能运行时只给实施方案，不能把推测写成实测。</blockquote>
-<button id="copy">复制首轮委托</button> <small id="note" role="status"></small>
+<div class="lab" style="background:#f4ead6;border-left:4px solid #b56424"><b>产品 / 策划速查：首轮委托 5 要素检查卡</b>
+<ol style="margin:8px 0"><li><b>核心边界</b>：谁控制什么、成功/失败判定与能否重试。</li><li><b>镜头可见性</b>：锁定横竖屏，起跳点、危险物和目标能否同屏看清。</li><li><b>结算去重</b>：按局号和奖励编号标识同一笔到账，重开能否再领。</li><li><b>本期不做</b>：明确排除商城、联机、广告和精装美术，先把灰盒锁稳。</li><li><b>回退与实测边界</b>：要求保留可回退版本，并区分实测、推断与待测项。（进入 3D 资产制作阶段后，再叠加<a href="chapters/25.html#ai-task">第 25 册</a>的资产委托要素。）</li></ol></div>
+<p><b>发给谁 & 怎么选？</b>你不需要懂代码也不用背术语。<b>零安装今晚先玩上（推荐普通人）</b>：直接把下面默认框发给 DeepSeek / 豆包 / ChatGPT / Claude（或 Cursor 空文件夹），它会给你一个浏览器直接能玩的网页试玩版；不会 Git 也没关系，每跑通一版就把整个文件夹复制一份改名叫 <code>v1-能跳了</code>、<code>v2-礼盒换好</code>。<b>已有 Cocos 工程或用编程 Agent 开发</b>：展开下方「进阶工程版」一起复制。</p>
+<blockquote id="brief">我们要做一关竖屏 3D 跳岛原型。开始后角色自动前进，点一下跳跃，空中再点不二段跳。落水立即判失败，不发星，可以重开。到达终点停住，点开盖键打开月亮礼盒，本局只到账一星；重复点击或重复收到同一开盖消息（同一局号 + 礼盒号）都不能多发。重新开局清零本局星数并可再领。切后台暂停，回来由玩家确认继续。固定斜侧镜头，始终看见起跳位置和对岸；不做商城、联网或广告。<br><br>请先说明你当前的工具能直接做到哪一步、哪些需要我配合；动手前提醒我先备份上一版。先交一个<b>浏览器直接能玩的单文件 HTML 灰盒原型</b>（自带本局领奖流水日志和一键自测按钮，让我能亲手试落水、连点开盖和重开），并明确标出「Cocos 工程与真机未测」。交付时请列出运行方式、改动范围和待我亲自检查的项目。</blockquote>
+<button type="button" id="copy">复制首轮委托（零安装通用版）</button> <small id="note" role="status"></small>
+<details><summary>进阶工程版：给 Cursor / Claude Code / Codex + Cocos Creator 3.8 工程的附加指令</summary>
+<blockquote id="brief-eng" style="background:#fffdf7;padding:12px 14px;border-radius:8px">工程执行与护栏（开始前先确认 Git 基线，禁止手写复杂的 .scene/.prefab 长 JSON 或无故删改 .meta）：<br>1. 逻辑与自测先行：把跳跃判定、局号与幂等发奖写成不依赖引擎的纯 TypeScript 模块，附命令行单元测试（覆盖落水 0 星、连点 2 次只增 1 星、同编号重放 0 星、新局再领 1 星及一条故意破坏去重的反向用例），贴出实际命令与原始输出。<br>2. 灰盒搭建：若当前目录已有我新建的空白 Cocos Creator 3.8 工程，仅编写运行时创建跑道、斜侧相机与礼盒灰盒的 Bootstrap.ts，并列出我在编辑器里挂到空场景的 3 步操作；若无引擎环境，先交付单页 Web 灰盒用于验规则，并明确标注「Cocos 工程与真机未测」。<br>3. 交付物：运行方法、版本号、改动文件清单、原始测试日志及未测项。</blockquote>
+<button type="button" id="copy-eng">复制完整工程版（含上方玩法规则）</button> <small id="note-eng" role="status"></small></details>
 <p>拿到入口后，先按 AI 给出的说明在目标设备打开。若只能看到录像、入口需要你没有的权限，或者只能在开发者电脑打开，就请它补一份你能运行的版本。未确认工具权限前，不要把账号密码或付费接口密钥（API Key）发给它。</p>
-<details><summary>产品 / 策划速查：首轮委托 5 要素检查卡</summary>
-<ol><li><b>核心边界</b>：谁控制什么、成功/失败判定与能否重试。</li><li><b>镜头可见性</b>：锁定横竖屏，起跳点、危险物和目标能否同屏看清。</li><li><b>结算去重</b>：按局号和奖励编号标识同一笔到账，重开能否再领。</li><li><b>本期不做</b>：明确排除商城、联机、广告和精装美术，先把灰盒锁稳。</li><li><b>回退与实测边界</b>：要求保留可回退版本，并区分实测、推断与待测项。</li></ol></details>
 <section id="lab"><h2>02　先玩一局，再试着把它弄坏</h2>
 <p>灰盒是用简单形状做出的可玩草稿。下方是横构图的离线网页教学实验，用斜视画面演示规则。到达后点击画面任意位置或下方开盖键，未测试竖屏布局和箱体点击范围。它能检验操作与结算逻辑，不能替代 Cocos 工程、手机触控或性能实测。</p>
 <div class="lab">
 <div class="row"><label>交付版本 <select id="version"><option value="a">A · 初稿</option><option value="b">B · 返工</option></select></label><label><input type="checkbox" id="art"> 换上美术</label></div>
-<canvas width="960" height="460" id="scene" aria-label="斜视断桥，左边是跑者，右边是礼盒。黄条内起跳。也可用下方按钮操作。"></canvas>
-<div class="row"><button class="primary" id="action">开始跑</button><button id="restart">重新开局</button><button id="pause">暂停</button><button id="assist">演示一次成功跳跃</button></div>
+<canvas width="1920" height="920" id="scene" aria-label="斜视断桥，左边是跑者，右边是礼盒。黄条内起跳。也可用下方按钮操作。"></canvas>
+<div class="row"><button type="button" class="primary" id="action">开始跑</button><button type="button" id="restart">重新开局</button><button type="button" id="pause">暂停</button><button type="button" id="assist">演示一次成功跳跃</button></div>
 <div id="hint" aria-live="polite"></div>
 <pre id="log"></pre><small>记录只显示本局最近几件事。演示会自动选好起跳点，仍由你亲自开盖。切换版本会重开，换美术只改外观。</small>
 </div>
@@ -32,25 +36,34 @@
 <p>完成下列操作再勾选。操作清单是自评，下面的裁决题单独计分。记录和草稿在本地保存，可通过总目录备份。</p>
 <div id="list"></div>
 <label>给 AI 的返工说明<textarea id="memo" maxlength="1800" rows="5" placeholder="我用了哪个版本？按什么顺序操作？预期与实际各是什么？哪些内容不允许改？要交什么证据？"></textarea></label>
-<small id="save"></small>
+<small id="save" role="status"></small>
 <article><b>模拟交付包</b><p>A 附一段通关录像，同局领奖记录（流水）却有两次到账。B 的网页试验中同局只发一次、重开能再领。对方没有提供 Cocos 工程，也没有目标手机录像。你会怎么回？</p>
-<div id="answers"><button>直接发布 B</button> <button>只确认 B 的网页规则，补交工程与真机证据</button> <button>要求先重画礼盒</button></div><strong id="grade" role="status"></strong></article>
+<div id="answers"><button type="button">按 B 的网页通过结果先发布，工程与真机稍后补测</button> <button type="button">只认可 B 的网页规则，退回并补交工程与真机证据</button> <button type="button">先统一重画礼盒与美术资源，再一起复查重复发奖</button></div><strong id="grade" role="status"></strong></article>
 </section>
 <section><h2>04　从能玩到可以交给别人</h2>
 <ol><li><b>锁定原型。</b> 把通过的版本叫「灰盒 B」。保留入口、工程副本、关卡参数和同一组操作记录。先要求 AI 演示如何恢复这一版。</li>
 <li><b>一次只换一项。</b> 先换礼盒，再换场景，最后加声音。黄条位置、跳距、判定和发奖都不变。在同一次跑动里切换上面的美术开关，观察脚下位置与落点。</li>
-<li><b>真机复验。</b> 请 AI 写明手机型号、系统、版本和测试日期。新装首次进入、连续失败重试、切后台再回来、连点开盖各录一遍，画面和到账记录按局号对齐。无法测的项目留空。</li>
+<li><b>真机复验。</b> 请 AI 写明手机型号、系统、版本和测试日期。新装首次进入、连续失败重试、切后台再回来、连点开盖各录一遍，画面和到账记录按局号对齐。若目标平台为微信小游戏，真机复验须直接用<b>微信体验版</b>覆盖右上角胶囊遮挡与弱网二次缓存进入。无法测的项目留空。</li>
 <li><b>做决定。</b> 若换场景后看不见对岸，保留问题录像和操作时刻，恢复灰盒 B 按同样步骤复测。灰盒正常就只返工场景。复现后再交朋友试一次，记录他第一次停在哪里。</li></ol>
 <p>现在改一条规则试试。若改成「一人永久只领一次」，跨局与重装后的预期都变了。先请 AI 写明如何识别同一玩家、保存领奖记录、处理离线状态，再决定是否值得加入账号系统。</p>
 <details><summary>程序员速览：拿到 AI 交来的 Cocos 3D 工程，先核对哪几个目录？</summary>
-<ul><li><code>assets/scenes/</code> 与 <code>.scene</code>、<code>.prefab</code>：场景与预制体 JSON 含大量节点 UUID 引用，不建议让 AI 盲改长 JSON，重大结构改动宜在编辑器操作或借助校验脚本。</li><li><code>assets/scripts/</code>（<code>.ts</code>）：业务逻辑、状态机与幂等结算代码，AI 最擅长直接编辑和单测。</li><li><code>.meta</code> 文件：记录资源 UUID 与导入设置（压缩纹理、UV、动画切分）。移动或删改资产时必须同步维护同名 <code>.meta</code>，否则会断引用变紫红。</li><li><code>settings/</code> 与 <code>project.json</code>：确认启动场景、物理后端和构建平台设置是否与交付说明一致。</li></ul></details>
+<ul><li><code>assets/scenes/</code> 与 <code>.scene</code>、<code>.prefab</code>：场景与预制体 JSON 含大量节点 UUID 引用，不建议让 AI 盲改长 JSON，重大结构改动宜在编辑器操作或借助校验脚本。</li><li><code>assets/scripts/</code>（<code>.ts</code>）：业务逻辑、状态机与幂等结算代码，AI 最擅长直接编辑和单测。</li><li><code>.meta</code> 文件：记录资源 UUID 与导入设置（压缩纹理、UV、动画切分）。移动或删改资产时必须同步维护同名 <code>.meta</code>，否则会断引用变紫红。</li><li><code>settings/</code> 与 <code>project.json</code>：确认启动场景、物理后端和构建平台设置是否与交付说明一致。</li></ul><p>Unity 工程同理：<code>.unity</code> / <code>.prefab</code> 为长 YAML，移动或删改资产同样不可丢弃同名 <code>.meta</code> 文件。</p></details>
+<details><summary>带 AI 改 3D 工程 8 条保命铁律（可直接放进项目 AGENTS.md / CLAUDE.md）</summary>
+<ol><li><b>先建 Git 基线</b>：每个可玩里程碑先提交，单轮仅改最小相关文件，方便二分回退。</li><li><b>禁盲改场景与 meta</b>：不手改 <code>.scene</code> / <code>.prefab</code> / <code>.unity</code> 长序列化文件，移动资产须同步维护同名 <code>.meta</code>。</li><li><b>反幻觉查声明</b>：改 Cocos 3.8 TS 前先查本地 <code>temp/declarations/cc.d.ts</code> 与同类脚本（避免写出 <code>cc.loader</code> 或把四元数 <code>node.rotation</code> 当欧拉角），改完必跑 <code>tsc --noEmit</code>。</li><li><b>先跑确定性体检</b>：能用命令行验证的（GLB 面数/UV/缩放、单测、构建体积、音频单声道）优先出脚本日志，再交人工看图与真机终验。</li><li><b>防自证清白</b>：要求贴出原始命令、CLI 输出与至少一条故意触发失败的反向用例，禁止放宽断言或 Mock 掉核心逻辑凑绿灯。</li><li><b>防路径大小写炸包</b>：禁用本机绝对路径，注意 CDN 与 Linux 构建环境路径大小写敏感。</li><li><b>轴心与缩放归零</b>：导入模型必查 <code>Apply Scale/Rotation</code> 与底面中心轴心，杜绝「开盖连底座一起翻」。</li><li><b>两轮不通先画调试线</b>：3D 朝向/旋转超过两轮仍不对时，停止瞎猜 <code>±90/180</code>，先打印世界/局部前向向量并绘 RGB 坐标轴。</li></ol>
+<pre style="background:#143438;color:#e3f5f0;padding:12px 14px;border-radius:8px;font:13.5px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap"># 可直接保存为项目根目录 AGENTS.md / CLAUDE.md
+- 开始前先检查 git status，单轮仅改最小相关文件；每过一个里程碑先提交。
+- 禁止手改 .scene/.prefab/.unity 长序列化文件；移动或删改资产须同步维护同名 .meta。
+- 改 Cocos 3.8 TS 前先查本地 temp/declarations/cc.d.ts，禁止写出 2.x API；改完必跑 tsc --noEmit。
+- 玩法规则优先抽离为纯 TS 模块（逻辑与场景解耦），用 node --test 跑正向与反向用例并贴原始输出。
+- 禁用本机绝对路径；注意 CDN 与 Linux 构建路径大小写敏感。
+- 模型导入必查 Apply Scale/Rotation 与底面中心轴心；3D 朝向两轮改不对先打印前向向量并画坐标轴。</pre></details>
 <p>刚才我们锁好了玩法灰盒，接下来进入「初次交付」第 1 课：给这个月亮礼盒换美术时，怎样看懂并验收外观。</p>
-<nav><a href="index.html">回到学习记录</a><a href="chapters/01.html#ai-task">下一课 · 检查木箱贴图 →</a></nav></section></main>
+<nav aria-label="延伸阅读导航"><a href="index.html">回到学习记录</a><a href="chapters/01.html#ai-task">下一课 · 检查木箱贴图 →</a></nav></section></main>
 <script>
 (()=>{
 const $=s=>document.getElementById(s),ctx=$('scene').getContext('2d'),key='cocos3d-handbook.v1.lab'
 let d={}
-try{d=JSON.parse(localStorage.getItem(key))||{}}catch{}
+try{const parsed=JSON.parse(localStorage.getItem(key));if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))d=parsed}catch{}
 function save(){d.t=Date.now();try{localStorage.setItem(key,JSON.stringify(d));$('save').textContent='已保存到此浏览器'}catch{$('save').textContent='本页无法保存，请另存草稿'}}
 const checks=['不跳落水，本局零星。','空中再次点击，不能再次起跳。','在 A 连点开盖，核对本局流水。','在 B 重复刚才的点击，再重开复查。','切换美术、暂停和恢复，核对位置与奖励。']
 checks.forEach((s,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!d.checks?.[i];l.append(c,' '+s);$('list').append(l);c.onchange=()=>{d.checks=[...$('list').querySelectorAll('input')].map(v=>v.checked);save()}})
@@ -60,8 +73,11 @@ const choices=[...$('answers').children]
 function score(i){$('grade').textContent=feedback[i];choices.forEach((b,j)=>{b.style.borderColor=i===j?'#064c41':'';b.setAttribute('aria-pressed',String(i===j))})}
 choices.forEach((b,i)=>b.onclick=()=>{(d.answers??=[]).push({i,t:Math.max(Date.now(),(d.answers.at(-1)?.t||0)+1)});save();score(i)})
 if(d.answers?.length)score(d.answers.at(-1).i)
-addEventListener('storage',e=>{if(e.key!==null&&e.key!==key)return;try{d=JSON.parse(localStorage.getItem(key))||{}}catch{d={}}$('list').querySelectorAll('input').forEach((c,i)=>c.checked=!!d.checks?.[i]);$('memo').value=d.memo||'';if(d.answers?.length)score(d.answers.at(-1).i);else{$('grade').textContent='';choices.forEach(b=>{b.style.borderColor='';b.setAttribute('aria-pressed','false')})}})
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('brief').innerText);$('note').textContent='已复制'}catch{$('note').textContent='请手动选中上面的委托复制'}}
+addEventListener('storage',e=>{if(e.key!==null&&e.key!==key)return;try{const parsed=JSON.parse(localStorage.getItem(key));d=parsed&&typeof parsed==='object'&&!Array.isArray(parsed)?parsed:{}}catch{d={}}$('list').querySelectorAll('input').forEach((c,i)=>c.checked=!!d.checks?.[i]);$('memo').value=d.memo||'';if(d.answers?.length)score(d.answers.at(-1).i);else{$('grade').textContent='';choices.forEach(b=>{b.style.borderColor='';b.setAttribute('aria-pressed','false')})}})
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('brief').innerText);$('note').textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents($('brief'));getSelection().removeAllRanges();getSelection().addRange(r);$('note').textContent='已选中，请复制'}}
+$('copy-eng').onclick=async()=>{const full=$('brief').innerText.split('\n\n')[0]+'\n\n'+$('brief-eng').innerText;try{await navigator.clipboard.writeText(full);$('note-eng').textContent='已复制完整工程版'}catch{let r=document.createRange();r.selectNodeContents($('brief-eng'));getSelection().removeAllRanges();getSelection().addRange(r);$('note-eng').textContent='已选中工程护栏，请手动复制'}}
+addEventListener('beforeprint',()=>{document.querySelectorAll('details:not([open])').forEach(x=>{x.open=true;x.dataset.printOpen='1'})})
+addEventListener('afterprint',()=>{document.querySelectorAll('details[data-print-open="1"]').forEach(x=>{x.open=false;delete x.dataset.printOpen})})
 let state,stars,round=0,x,y,jump,auto,paused,history,last,frame
 const paint=(c,pts)=>{ctx.fillStyle=c;ctx.beginPath();for(let p of pts)ctx.lineTo(...p);ctx.closePath();ctx.fill()}
 function block(a,b,w,h,z,c,side,top){
@@ -72,6 +88,7 @@ function block(a,b,w,h,z,c,side,top){
 function circle(a,b,r,c){ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
 function label(t,a,b,c='#fff'){ctx.font='bold 25px system-ui';ctx.fillStyle=c;ctx.fillText(t,a,b)}
 function draw(){
+ ctx.setTransform(2,0,0,2,0,0)
  const art=$('art').checked
  ctx.fillStyle=art?'#173047':'#233d51';ctx.fillRect(0,0,960,460)
  if(art){for(let k=0;k<37;k++)circle(k*71%935,65+(k*79)%123,k%3+1,'#f6dc99');circle(710,92,38,'#ffdc83');circle(725,80,34,'#173047')}
@@ -134,7 +151,7 @@ function action(){
 }
 $('version').onchange=reset;$('art').onchange=draw;$('action').onclick=action;$('pause').onclick=pause;$('restart').onclick=reset
 $('assist').onclick=()=>{reset();auto=true;start()}
-$('scene').onclick=action
+$('scene').onpointerdown=e=>{e.preventDefault();action()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused)pause()})
 reset()
 })()
