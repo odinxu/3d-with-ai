@@ -22,12 +22,12 @@ AI 给宝箱换了个月亮图案，正面看着不错，一转到侧面，月�
 
 | 读者画像 | 你能从这本书得到什么 | 推荐起点与读法 |
 | --- | --- | --- |
-| **没有 3D 基础的程序员**<br>（后端 / 前端 / 客户端 / 转 3D） | 建立完整的 3D 概念地图（网格、UV、PBR、骨骼、坐标系、管线与性能），避开 Cocos 3.8 与 Unity 跨引擎高频雷区，获得可直接交给 Claude Code / Cursor / Codex 的工程防损护栏、自动化体检思路与 25 道交付判断、250 道参数预测/工程估算题。 | [前言](https://odinxu.github.io/3d-with-ai/preface.html) → [第一局（含 8 条保命铁律与 AGENTS.md 模板）](https://odinxu.github.io/3d-with-ai/first-game.html) → 按需深读 25 册正文、关键代码片段与参数实验 |
+| **没有 3D 基础的程序员**<br>（后端、前端或客户端转 3D） | 建立完整的 3D 概念地图，覆盖网格、UV、PBR、骨骼、坐标系与管线性能，避开 Cocos 3.8 与 Unity 跨引擎高频雷区。同时提供可直接交给 Claude Code、Cursor 或 Codex 的工程防损护栏与自动化体检思路，另配 25 道交付判断和 250 道参数预测或工程估算题。 | [前言](https://odinxu.github.io/3d-with-ai/preface.html) → [第一局（含 8 条保命铁律与 AGENTS.md 模板）](https://odinxu.github.io/3d-with-ai/first-game.html) → 按需深读 25 册正文、关键代码片段与参数实验 |
 | **游戏产品经理** | 听懂美术与程序的专业术语与取舍，评估 AI 生成 3D 资产的返工成本，用「首轮委托 5 要素卡」定清边界，掌握首屏加载、真机留存口径与「12 条上线前总验收单」。 | [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) → 优先连刷「初次交付 + 上线与复测」11 课（或通览 25 册顶部无公式小课与[第 25 册结业 12 条验收单](https://odinxu.github.io/3d-with-ai/chapters/25.html#ai-task)） |
-| **游戏策划**<br>（关卡 / 战斗 / 数值） | 把「手感飘、跳不过、打击感差、找不到路」翻译成可验证的参数与对照实验，精准验收起跳窗口、碰撞余量、命中判定与反馈同步、镜头可读性、空间引导与声音提示。 | [纸盒开篇](https://odinxu.github.io/3d-with-ai/start.html) → [第一局（灰盒锁玩法）](https://odinxu.github.io/3d-with-ai/first-game.html) → [07 镜头遮挡（必看）](https://odinxu.github.io/3d-with-ai/chapters/07.html#ai-task) →「玩法与操作」路线（06 / 09 / 12 / 11 / 21 / 10 / 22 / 23 册） |
-| **独立游戏开发者**<br>（尤其 3D 微信小游戏独游） | 掌握「用 AI 控成本做资产 + 避开线上真机死法」的独游高性价比妥协线：主包 4 MB 与 200 MB 缓存清理、iOS 高 DPR 与静默闪退、贴片阴影 / 轻量物理取舍、激励视频防刷奖与平台过审红线。 | [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) →「初次交付」+「上线与复测」（原创项目第 15 册可仅看小课）+ 必补 3 处微信真机避坑（[09 轻量物理](https://odinxu.github.io/3d-with-ai/chapters/09.html#ch1) / [21 胶囊](https://odinxu.github.io/3d-with-ai/chapters/21.html#ch2) / [22 音频中断](https://odinxu.github.io/3d-with-ai/chapters/22.html#ch3)）→ 第 25 册 GLB 体检清单 |
+| **游戏策划**<br>（关卡、战斗与数值） | 把「手感飘、跳不过、打击感差、找不到路」翻译成可验证的参数与对照实验，逐项验收起跳窗口、碰撞余量、命中判定与反馈同步、镜头可读性、空间引导与声音提示。 | [纸盒开篇](https://odinxu.github.io/3d-with-ai/start.html) → [第一局（灰盒锁玩法）](https://odinxu.github.io/3d-with-ai/first-game.html) → [07 镜头遮挡（必看）](https://odinxu.github.io/3d-with-ai/chapters/07.html#ai-task) →「玩法与操作」路线（06、09、12、11、21、10、22、23 册） |
+| **独立游戏开发者**<br>（尤其 3D 微信小游戏独游） | 掌握独游的高性价比取舍方案，既用 AI 控制资产成本，也避开真机常见故障：主包 4 MB 与 200 MB 缓存清理、iOS 高 DPR 与静默闪退、贴片阴影与轻量物理取舍、激励视频防刷奖与平台过审红线。 | [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) →「初次交付」+「上线与复测」（原创项目第 15 册可仅看小课）+ 必补 3 处微信真机避坑（[09 轻量物理](https://odinxu.github.io/3d-with-ai/chapters/09.html#ch1)、[21 胶囊](https://odinxu.github.io/3d-with-ai/chapters/21.html#ch2)、[22 音频中断](https://odinxu.github.io/3d-with-ai/chapters/22.html#ch3)）→ 第 25 册 GLB 体检清单 |
 | **没有编程经验的游戏爱好者** | 零公式、零代码、不用装专业建模软件，靠折纸盒、拖滑杆和看图练习直观理解 3D 游戏的画面、骨骼、灯光、镜头与物理是如何运作的，看懂一款游戏为什么好玩或哪里穿帮。 | [纸盒开篇（8 分钟）](https://odinxu.github.io/3d-with-ai/start.html) → [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) → 25 册顶部无公式小课（跳过公式与计算题） |
-| **想用 AI 做第一款游戏的普通人** | 分清聊天 AI、3D 生成平台与编程 Agent 各自能做什么、不能做什么，直接套用 25 份带防坑约束的返工任务单指挥 AI 迭代，不被漂亮的假截图忽悠，能独立把关最终交付。 | [前言（1 分钟 AI 分工）](https://odinxu.github.io/3d-with-ai/preface.html) → [纸盒开篇](https://odinxu.github.io/3d-with-ai/start.html) → [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) →「初次交付」5 课速通（01 / 07 / 08 / 14 / 25 册） |
+| **想用 AI 做第一款游戏的普通人** | 分清聊天 AI、3D 生成平台与编程 Agent 各自能做什么、不能做什么，直接套用 25 份带防坑约束的返工任务单指挥 AI 迭代，不被漂亮的假截图忽悠，能独立把关最终交付。 | [前言（1 分钟 AI 分工）](https://odinxu.github.io/3d-with-ai/preface.html) → [纸盒开篇](https://odinxu.github.io/3d-with-ai/start.html) → [第一局](https://odinxu.github.io/3d-with-ai/first-game.html) →「初次交付」5 课速通（01、07、08、14、25 册） |
 
 ## 怎样开始
 
@@ -51,7 +51,7 @@ python3 -m http.server 8040 --bind 127.0.0.1 --directory docs
 
 ## 全书导航
 
-25 册共 355 节，含 120 张静态插图、163 个交互实验（38 个专题交互 + 125 组参数曲线）、25 道交付判断、125 道预测题和 125 道进阶计算题（零基础可跳过公式与计算题）。下表链接直达各册在线阅读页，阅读页内可搜索正文。
+25 册共 355 节，含 120 张静态插图和 163 个交互实验（38 个专题交互与 125 组参数曲线），并配 25 道交付判断、125 道预测题和 125 道进阶计算题（零基础可跳过公式与计算题）。下表链接直达各册在线阅读页，阅读页内可搜索正文。
 
 | 学习阶段 | 分册 |
 | --- | --- |

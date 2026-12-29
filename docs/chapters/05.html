@@ -32,18 +32,18 @@
 <details><summary>看完再揭晓</summary><p>沙地、木板、常用 UI 等跨关复用资产在离开海岛后未必能立刻释放。闪退时应让 AI 先按切关前、中、后输出共享与专属贴图的常驻及重叠峰值清单，再排查释放时机。</p><a href="#life">读插图原文 →</a></details></details>
 <div class="judgment"><small>交付判断 · 选一项，可重试</small><p><b>退出总发生在新关出现前，应该让 AI 补哪份证据？</b></p><button type="button" data-answer="1" data-why="能检验新旧两关是否短时重叠，并借助日志排除内存外的崩溃原因。">A　补齐切关前中后的资源清单、内存峰值与退出日志</button><button type="button" data-answer="0" data-why="下载包体积只反映磁盘传输大小，不能说明运行时同时驻留的显存峰值。">B　导出新旧版本的安装包体积清单，对比各贴图压缩率</button><button type="button" data-answer="0" data-why="清缓存不等于释放已加载纹理，稳定后单点截图也会错过切关瞬时峰值。">C　先清空本地下载缓存，再截取进入新关稳定后的内存值</button><p role="status" aria-live="polite"></p></div>
 <details><summary>看返工示例，复制任务单（含编程 Agent 工程护栏）</summary>
-<blockquote id="brief">输入与边界　[贴上你的文件或截图，例如 box.glb / game.html，或填写项目目录]；动手前先保留可回退的旧版本（用 Git 先记录提交点；没用 Git 先复制一份旧文件夹备份），本轮只改下面提到的最小范围。<br>目标　用同一部手机来回切关三次，分别记下安装包大小、常驻贴图和切关瞬间的最高/最低内存，在低配画质下复查文字和远处地面是否清楚。<br>复查　连续往返两关三次，分时记录还留着的贴图和总内存。证据不足时把退出原因标为待查，别凭包大小下结论。<br>验收　区分包体、常驻和临时峰值。每次回到旧关卡，确认内存低谷是否持续抬升。若抬升，先排查缓存与延迟释放，不能直接认定泄漏。<br>执行要求　先说明你当前能直接做哪些步骤、不能做哪些步骤（无法操作软件或真机时，请列出最简手动步骤或可运行预览）；把「已实测 / 推测 / 待我复核」分开列出。</blockquote>
+<blockquote id="brief">输入与边界　[贴上你的文件或截图，例如 box.glb / game.html，或填写项目目录]。动手前先保留可回退的旧版本，用 Git 时先记录提交点，没用 Git 时先复制一份旧文件夹备份。本轮只改下面提到的最小范围。<br>目标　用同一部手机来回切关三次，分别记下安装包大小、常驻贴图和切关瞬间的最高与最低内存，在低配画质下复查文字和远处地面是否清楚。<br>复查　连续往返两关三次，分时记录还留着的贴图和总内存。证据不足时把退出原因标为待查，别凭包大小下结论。<br>验收　区分包体、常驻和临时峰值。每次回到旧关卡，确认内存低谷是否持续抬升。若抬升，先排查缓存与延迟释放，不能直接认定泄漏。<br>执行要求　先说明你当前能直接做哪些步骤、不能做哪些步骤。无法操作软件或真机时，请列出最简手动步骤或可运行预览。最后把已实测、推测和待我复核分开列出。</blockquote>
 <button id="copy-task" type="button">复制通用人话版任务单</button> <small id="copy-status" role="status"></small>
 <details class="code-fold"><summary>给编程型 AI（Cursor / Claude Code / Codex）追加的工程与自动体检护栏</summary>
-<blockquote class="eng-brief">专项自动体检：编写包体与贴图显存估算脚本，在切关逻辑中插入常驻/峰值/低谷周期打点日志，供真机往返三次后分析。<br>工程护栏：开始前先确认 <code>git status</code> 干净或记录回退 commit，本轮仅改最小相关文件；禁止直接手改 <code>.scene</code>/<code>.prefab</code>/<code>.unity</code> 长序列化文件或无故删改 <code>.meta</code>；改 Cocos 3.8 TS 前先查 <code>temp/declarations/cc.d.ts</code> 并跑通 <code>tsc --noEmit</code>；代码/数据任务请贴出原始命令、CLI 输出与至少一条应触发失败的反向用例。</blockquote>
+<blockquote class="eng-brief">专项自动体检：编写包体与贴图显存估算脚本，在切关逻辑中插入常驻、峰值与低谷周期打点日志，供真机往返三次后分析。<br>工程护栏：开始前先确认 <code>git status</code> 干净或记录回退 commit，本轮仅改最小相关文件。禁止直接手改 <code>.scene</code>、<code>.prefab</code> 或 <code>.unity</code> 长序列化文件，也不要无故删改 <code>.meta</code>。改 Cocos 3.8 TS 前先查 <code>temp/declarations/cc.d.ts</code> 并跑通 <code>tsc --noEmit</code>。代码或数据任务请贴出原始命令、CLI 输出与至少一条应触发失败的反向用例。</blockquote>
 <button class="copy-eng" type="button">复制完整工程版（人话单 + 护栏）</button> <small id="copy-eng-status" role="status"></small></details>
 <small>提示：发给 AI 前，把开头 [ ] 里的字换成你的文件名或删掉并附图。若项目已配置 AGENTS.md / CLAUDE.md（见《第一局》8 条铁律），日常只需复制「目标 / 复查 / 验收」三行。</small></details>
 <details class="bridge"><summary>换成月亮礼盒：如何验「切关退出」？</summary>
-<p>回关后都等十秒再读数。示例低谷为 110、126、141 MiB（约等于常说的 MB），值得追查。分别记进程内存、纹理估算与退出日志，未知留空。共享内存设备（手机 CPU 与显卡共用同一块运行内存）上两列不能直接相加。</p><a href="../first-game.html#checks">回到整关验收 →</a></details>
+<p>回关后都等十秒再读数。示例低谷为 110、126、141 MiB（约等于常说的 MB），值得追查。分别记进程内存、纹理估算与退出日志，未知留空。手机 CPU 与显卡共用同一块运行内存。在这类共享内存设备上，两列数字不能直接相加。</p><a href="../first-game.html#checks">回到整关验收 →</a></details>
 <p class="go-on"><a href="../chapters/20.html#ai-task">下一课 · 20 首屏点不动 →</a><a href="../start.html">回到纸盒实验</a></p>
 <b>学习记录</b><p id="progress-copy"></p><progress id="progress-bar" aria-label="全册已读进度"></progress>
 <div id="retry"></div><p><a id="resume-here" href="#life">读本册核心图文</a><a id="guided"></a></p>
-<small>小课按交付判断单独计分。按主题路线走请点上方「下一课」；页顶「上一册/下一册」按全书编号翻页。想追问背后原理？下方标「核心」的几节是精选图文（偶有括号里的程序/公式细节，看不懂直接跳过完全不影响理解），其余公式与计算题均可选读。</small>
+<small>小课按交付判断单独计分。按主题路线走请点上方「下一课」，页顶的「上一册」「下一册」按全书编号翻页。想追问背后原理？下方标「核心」的几节是精选图文（偶有括号里的程序或公式细节，看不懂直接跳过也不影响理解），其余公式与计算题均可选读。</small>
 <div class="related">相关章节　<a href="#life">1 · 纹理的一生</a><a href="#release">11 · 缓存、释放与峰值</a><a href="#devices">12 · 移动端真机对照</a></div></div><!--learn:end-->
 <h3>从一张海岛贴图，追到微信小游戏的第一帧</h3>
 <p>一张 2048 × 2048 的木纹 PNG 从 2 MB 压到 500 KB，手机运行时为什么仍可能占用 16 MiB？为什么给它多存十几张小图，远处的栈桥反而更稳？为什么两关分别运行都正常，切换时却突然退出？</p>
@@ -55,25 +55,25 @@
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="手机中的海岛和构成场景的纹理样本" src="../assets/images/05/01.png"><figcaption><b>图 01</b>　观察木板、沙地和表面凹凸。材质里的每张贴图都要从制作文件变成设备能够采样的数据。</figcaption></figure>
 <p>假设做一块码头木板。在 Blender 里展开 UV，接上底色、法线和 ORM 三张图，再把模型导入 Creator。玩家第一次看见这块木板之前，资源会经过下面几站。不同平台可能跳过其中一些步骤。</p>
 <table><tr><th>在哪一站</th><th>这里存的是什么</th><th>要看什么指标</th></tr>
-<tr><td>制作与构建</td><td>可编辑原图、模型内嵌图片、构建出的各平台候选格式和配置。</td><td>发布产物、各包大小、重复依赖</td></tr>
+<tr><td>制作与构建</td><td>可编辑原图、模型内嵌图片和构建出的各平台候选格式与配置。</td><td>发布产物、各包大小、重复依赖</td></tr>
 <tr><td>下载与缓存</td><td>网络传来的文件、临时文件和下次启动可复用的本地文件。</td><td>实际传输字节、请求耗时、缓存命中</td></tr>
 <tr><td>解码与上传</td><td>文件缓冲、解码后的像素或压缩块、上传所需的临时数据。新旧副本可能短时共存。</td><td>峰值内存、解码时间、上传尖峰</td></tr>
-<tr><td>GPU 采样</td><td>实际纹理格式、尺寸、层级及驱动维护的附加信息。</td><td>纹理存储、采样成本、GPU 帧时间</td></tr>
+<tr><td>GPU 采样</td><td>实际纹理格式、尺寸、层级和驱动维护的附加信息。</td><td>纹理存储、采样成本、GPU 帧时间</td></tr>
 <tr><td>关卡退出</td><td>场景引用、资源缓存与图形资源各有生命周期。下一次进场能否复用也取决于保留策略。</td><td>回到大厅后的稳定内存、再次进场耗时</td></tr></table>
-<aside><b>先分清三本账。</b> 商店或小游戏包多大，看打包产物。玩家等多久，看关键路径上的下载、解析、创建与首次绘制。能否在手机上稳定运行，看进程内存峰值、CPU/GPU 帧时间和持续运行表现。三者不能互相代替。</aside>
-<p class="note">本册场景示意插图由 AI 辅助生成，层级与渲染附件图为程序矢量绘制，点击可放大，按 Esc 返回。压缩伪影、层级和渲染附件图均为概念示意。本册侧重纹理格式、显存与切关峰值；微信启动时间轴与重试见<a href="20.html">第 20 册</a>。数字来自公式和可重复实验，没有引用任何具体手机的实测成绩。</p>
+<aside><b>先分清三本账。</b> 商店或小游戏包多大，看打包产物。玩家等多久，看关键路径上的下载、解析、创建和首次绘制。能否在手机上稳定运行，看进程内存峰值、CPU 与 GPU 帧时间和持续运行表现。三者不能互相代替。</aside>
+<p class="note">本册场景示意插图由 AI 辅助生成，层级与渲染附件图为程序矢量绘制，点击可放大，按 Esc 返回。压缩伪影、层级和渲染附件图均为概念示意。本册侧重纹理格式、显存与切关峰值。微信启动时间轴与重试见<a href="20.html">第 20 册</a>。数字来自公式和可重复实验，没有引用任何具体手机的实测成绩。</p>
 </section>
 <section id="vram"><h2><span>第 2 步　纹理与显存</span>一张 2K 木纹图为什么能占 16 MiB？</h2>
 <p>图片中的一个采样单元叫<b>纹素（Texel）</b>，屏幕上的显示单元叫<b>像素（Pixel）</b>。一块贴有 2048² 纹理的木板离相机很远时，在屏幕上可能只剩 80 像素宽。缩小物体通常不会让已经分配的原图自动缩小。</p>
 <p><b>显存（VRAM）</b> 在这里指用于图形资源的存储。桌面独立显卡常有专用显存，手机的 CPU 和 GPU 通常共享物理内存。引擎显示的纹理字节数、系统进程占用与 GPU 工具的统计可能重叠，不能把几个面板上的数直接相加。</p>
 <h3>先按最普通的 RGBA8 算</h3>
-<p>一个纹素中，红、绿、蓝和不透明度各用 8 位，总计 32 位，也就是 4 字节。全图有 4,194,304 个纹素。乘 4 得 16,777,216 字节，除以 1,048,576 得 <b>16 MiB</b>。这里 1 MiB = 1024² 字节，下载工具常见的 1 MB 则是 1,000,000 字节。</p>
+<p>一个纹素中，红、绿、蓝三色和不透明度各用 8 位，总计 32 位，也就是 4 字节。全图有 4,194,304 个纹素。乘 4 得 16,777,216 字节，除以 1,048,576 得 <b>16 MiB</b>。这里 1 MiB = 1024² 字节，下载工具常见的 1 MB 则是 1,000,000 字节。</p>
 <table><tr><th>正方形边长</th><th>RGBA8 基础层</th><th>完整 Mipmap 约值</th></tr>
 <tr><td>256</td><td>0.25 MiB</td><td>0.33 MiB</td></tr><tr><td>512</td><td>1 MiB</td><td>1.33 MiB</td></tr><tr><td>1024</td><td>4 MiB</td><td>5.33 MiB</td></tr><tr><td>2048</td><td>16 MiB</td><td>21.33 MiB</td></tr><tr><td>4096</td><td>64 MiB</td><td>85.33 MiB</td></tr></table>
 <p>宽高各减半，基础层只剩四分之一。反过来，若 100 块木板都引用同一份已上传的纹理，一般只为这张纹理算一次。即使节点很多，也要按独立分配的图形资源统计。相同内容以不同资源身份重复导入，仍可能产生多份分配。</p>
-<p><b>容量和带宽也要分开。</b> 容量是当前保留多少数据。带宽是单位时间搬运多少数据。一张大纹理可能一直占着内存，却很少被看见；一张较小的水面纹理也可能每帧反复采样。不能把纹理总大小乘以帧率就当成真实带宽。</p>
+<p><b>容量和带宽也要分开</b>：容量指当前保留多少数据，带宽指单位时间搬运多少数据。一张大纹理可能一直占着内存却很少被看见，而一张较小的水面纹理也可能每帧反复采样，所以不能把纹理总大小乘以帧率就当成真实带宽。</p>
 </section>
-<section id="formats"><h2><span>第 3 步　两类压缩与格式</span>PNG、WebP、ASTC、ETC2 分别压的是什么？</h2>
+<section id="formats"><h2><span>第 3 步　两类压缩与格式</span>PNG、WebP 与 ASTC、ETC2 分别压的是什么？</h2>
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="同一木纹与金色罗盘图案的不同清晰度示意" src="../assets/images/05/02.png"><figcaption><b>图 02</b>　看金线、木纹和颜色交界处。右侧刻意放大了损失。图中三档不对应实际编码器或固定压缩格式，不能据此比较 ASTC 与 ETC2 的画质。</figcaption></figure>
 <h3>第一类 · 把文件变小</h3>
@@ -82,7 +82,7 @@
 <p>ASTC、ETC 等把纹理分成小块。设备与运行环境支持时，块数据可以按压缩格式留在 GPU 可用的存储中，硬件采样时按需解码。它能降低纹理存储和潜在带宽压力。某些纯色图片的 PNG 极小，换成固定码率的 GPU 压缩块后，下载文件反而可能变大。</p>
 <table><tr><th>格式</th><th>一个块或纹素</th><th>适合先检查什么</th></tr>
 <tr><td>RGBA8</td><td>每纹素 4 字节</td><td>清晰度对照、回退后的预算。包含完整 Alpha。</td></tr>
-<tr><td>RGB565 / R8</td><td>每纹素 2 / 1 字节</td><td>前者损失颜色精度且没有 Alpha，后者只存一个通道。均需资源和着色路径配合。</td></tr>
+<tr><td>RGB565 或 R8</td><td>每纹素 2 或 1 字节</td><td>前者损失颜色精度且没有 Alpha，后者只存一个通道。均需资源和着色路径配合。</td></tr>
 <tr><td>ETC1 RGB</td><td>4×4 共 8 字节</td><td>没有完整 Alpha。若用额外纹理存透明度，还要计入第二张图与采样。</td></tr>
 <tr><td>ETC2 RGB8</td><td>4×4 共 8 字节</td><td>不透明彩色纹理。检查当前设备和实际图形上下文支持。</td></tr>
 <tr><td>ETC2 RGBA8</td><td>4×4 共 16 字节</td><td>含完整 Alpha 的版本。不要按 RGB 的字节数估算。</td></tr>
@@ -124,7 +124,7 @@ desc.textContent='单张共 '+(i+1)+' 层，共 '+fmt(total)+' 字节。相对�
 root.oninput=update;root.querySelector('button').onclick=()=>{[w,h,n].forEach(e=>e.value=e.defaultValue);mip.checked=true;sel.selectedIndex=8;update()};update()
 })()
 </script>
-<p class="note">计算器按独立的二维纹理、方形压缩块和紧密存储计算。格式选项是数学比较范围，不代表每个平台的 Creator 预设都能直接选择。未计文件头、驱动对齐、临时副本、渲染目标和平台额外分配。立方体贴图的六个等尺寸面可按六份计算。</p>
+<p class="note">计算器按独立的二维纹理、方形压缩块和紧密存储计算。格式选项是数学比较范围，不代表每个平台的 Creator 预设都能直接选择。未计文件头、驱动对齐、临时副本、渲染目标和平台额外分配。立方体贴图的 6 个等尺寸面可按 6 份计算。</p>
 <h3>复算这组 2048 × 2048 示例</h3>
 <table><tr><th>实际 GPU 格式</th><th>单张基础层</th><th>三张含全套 Mip</th></tr>
 <tr><td>RGBA8</td><td>16 MiB</td><td>64.00 MiB</td></tr>
@@ -138,7 +138,7 @@ root.oninput=update;root.querySelector('button').onclick=()=>{[w,h,n].forEach(e=
 <section id="mips"><h2><span>第 5 步　Mipmap 层级</span>多放几张图，怎么反而更省力？</h2>
 
 <figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="边长 1024、512、256、128 像素的四级 Mipmap 尺寸对比" src="../assets/images/05/03.svg"><figcaption><b>图 03</b>　同一张正方形岛屿图，标注每层边长（像素）。长宽各减半，面积变成四分之一。这里只演示比例，未模拟下采样滤波。</figcaption></figure>
-<p>假设把 1024 像素宽的栈桥纹理，投影到只有 64 像素宽的一块方形区域。一个屏幕像素在纹理上大约覆盖 16 × 16 个纹素。只从大图附近取几个点，很容易这次碰到木板，下一帧碰到黑缝。相机一动，远处就在闪。</p>
+<p>假设把 1024 像素宽的栈桥纹理，投影到只有 64 像素宽的一块方形区域。一个屏幕像素在纹理上大约覆盖 16×16 个纹素。只从大图附近取几个点，很容易这次碰到木板，下一帧碰到黑缝。相机一动，远处就在闪。</p>
 <p><b>Mipmap</b> 提前给同一纹理准备一串逐级低通滤波、缩小的版本。1024 为第 0 层，512 为第 1 层，沿着 256、128 到 64 时是第 4 层。若每个方向都缩小约 16 倍，选 64 这一层就更接近当前显示需要。实际 GPU 常依据相邻片元的 UV 变化估计采样范围，同一条栈桥远近两端可用不同层级。</p>
 <h3>「多三分之一」从哪里来？</h3>
 <p>宽和高同时减半，面积变成四分之一。依次相加得到 1 + 1/4 + 1/16 + 1/64 + …，大尺寸正方形纹理的总量接近基础层的 4/3。细长纹理有一条边会较早缩到 1，压缩块尾层也要向上取整，所以三分之一是常用近似。</p>
@@ -205,15 +205,15 @@ el.oninput=draw;el.querySelector('button').onclick=()=>{move.value=14;rep.value=
 <tr><td>像素图与遮罩</td><td>像素风可试最近点与整数倍缩放。精确索引或阈值数据先保留无损对照。</td><td>检查色块编号、遮罩边缘与采样值，避免有损误差改变逻辑。</td></tr></table>
 <h3>图集为什么有时反而更占内存？</h3>
 <p>图集（Atlas）把多张小图排进一张大图，让兼容的绘制少切换纹理。假设大厅只用 1 枚金币，但金币和后期 200 个道具都在同一张 4096² 图集上。为了画金币，可能就得载入整张图。若实际是 RGBA8，单是基础层便有 64 MiB。</p>
-<p>按<b>共用时机与释放时机</b>分图集。常驻按钮放一起，关卡道具按岛屿拆开。预留间距并向外扩展边缘颜色，缩小后检查相邻图是否串色。仅设置整张图的 Clamp 不能隔离图集内部的相邻小图。还要检查透明像素的边缘颜色、预乘 Alpha 与实际混合模式。</p>
+<p>按<b>共用时机与释放时机</b>分图集：常驻按钮放一起，关卡道具按岛屿拆开。预留间距并向外扩展边缘颜色，缩小后检查相邻图是否串色，因为仅设置整张图的 Clamp 不能隔离图集内部的相邻小图。同时还要检查透明像素的边缘颜色、预乘 Alpha 与实际混合模式。</p>
 <aside><a href="03.html">第三册</a>的 ORM 是把三种灰度参数装入同一纹素的不同通道。图集是把不同图片放到同一张图的不同区域。Asset Bundle 则是组织一批资源如何构建与加载。三者处理的是不同问题。</aside>
 </section>
 <section id="creator"><h2><span>第 8 步　Creator 构建设置</span>在 Creator 3.8 中做一次小范围试压</h2>
 <ol><li><b>留下对照。</b> 选一张木纹、一张透明按钮、一张法线。保留原图和当前构建，记录分辨率、通道、用途和实际最大显示尺寸。模型如果内嵌贴图，先定位构建实际引用的图片资源，避免处理了同名副本。</li>
 <li><b>配置预设。</b> 在资源管理器选中图片或自动图集，查看属性检查器中的 <code>useCompressTexture</code> 和 <code>presetId</code>。从编辑预设进入项目设置的压缩纹理面板。可以为场景、UI、数据贴图分别建预设，保留资源的 meta 配置。</li>
-<li><b>检查构建目标。</b> 分别看原生 Android、iOS、微信小游戏对应的通用配置和平台覆盖。支持 ASTC 的环境可以先试 ASTC（现代 iOS 优先 ASTC，PVRTC 已被 Apple 弃用），独游口诀：先按实屏把 2048 降到 512/1024（直省 75% 显存且零兼容坑），再对远程 CDN 大图配按需拉取的 ASTC（切忌把多套格式全打本地包翻倍膨胀），压缩画质务必上真机复核。另按目标机型验证 ETC2（需 WebGL2）或 ETC1（Android WebGL1 仅支持无透明 RGB，透明需拆双图）。带透明度的回退图优先保留 PNG 等能表达 Alpha 的选项。另须留意 iOS 微信小游戏的高 <code>devicePixelRatio</code> 帧缓冲开销与纹理上传时的 CPU/GPU 双份瞬时峰值。</li>
+<li><b>检查构建目标。</b> 分别看原生 Android、iOS、微信小游戏对应的通用配置和平台覆盖。支持 ASTC 的环境可以先试 ASTC，现代 iOS 也优先选 ASTC（PVRTC 已被 Apple 弃用）。独游可以记住这条经验：先按实屏把 2048 降到 1024，就能省下 75% 显存。降到 512 可省约 94%，也没有兼容坑。再对远程 CDN 大图配按需拉取的 ASTC，切忌把多套格式全打本地包翻倍膨胀。压缩画质务必上真机复核。另按目标机型验证 ETC2（需 WebGL2）或 ETC1（Android WebGL1 仅支持无透明 RGB，透明需拆双图）。带透明度的回退图优先保留 PNG 等能表达 Alpha 的选项。还要留意 iOS 微信小游戏的高 <code>devicePixelRatio</code> 帧缓冲开销，以及纹理上传时的 CPU 与 GPU 双份瞬时峰值。</li>
 <li><b>单独设置过滤。</b> 选中 Texture2D 子资源检查 Filter Mode、Mipmaps 和寻址方式。颜色空间、Mip 链和块压缩是三项不同决策。测试时每轮只改一项。</li>
-<li><b>重新构建查产物。</b> 确认预设生效，列出同一资源的候选格式、每份字节数、是否含 Alpha、是否有 Mip 层，以及它们落在主包、分包还是远程目录。多套格式会增加总构建量，玩家实际下载哪些要看包组织和运行时选择。</li>
+<li><b>重新构建查产物。</b> 确认预设生效，列出同一资源的候选格式、每份字节数、是否含 Alpha、是否有 Mip 层，并标明它们落在主包、分包还是远程目录。多套格式会增加总构建量，玩家实际下载哪些要看包组织和运行时选择。</li>
 <li><b>到目标设备核对。</b> 用当前平台能取得的纹理信息、请求记录和帧捕获交叉确认。开发者工具里的画面并不能证明手机走了同一种格式。拿不到实际 GPU 格式时标记「未确认」，分别列压缩与回退预算。</li></ol>
 <p>Creator 3.8 文档列出的微信小游戏候选包括 ASTC、ETC1、ETC2、PVR。某个平台能构建该格式，不保证每款手机、系统、微信版本和图形后端均可采样。文档也提示 ASTC 需真机调试。具体界面和可用项以项目安装的小版本为准。</p>
 
@@ -229,10 +229,10 @@ el.oninput=draw;el.querySelector('button').onclick=()=>{move.value=14;rep.value=
 <tr><td>同尺寸 RGBA16F</td><td>4 个半精度浮点通道，共 8 字节</td><td>15.82 MiB</td></tr>
 <tr><td>960 × 540 RGBA8</td><td>宽高各一半，像素剩 25%</td><td>1.98 MiB</td></tr>
 <tr><td>2048² 阴影图</td><td>若实际每像素占 4 字节</td><td>16 MiB</td></tr></table>
-<p>简单的全屏颜色加深度约为 15.82 MiB（<code>D24S8</code> 存深度与模板，<code>RGBA16F</code> 存 HDR 高动态颜色，详见<a href="19.html">第 19 册</a>）。若使用多重采样抗锯齿（MSAA），多采样附件的理论样本存储还要看采样数；解析后的单采样结果可能另占一份。交换链缓冲、附件复用、驱动对齐和移动 GPU 的片上存储都会改变真实占用。</p>
+<p>简单的全屏颜色加深度约为 15.82 MiB。其中 <code>D24S8</code> 存深度与模板，<code>RGBA16F</code> 存 HDR 高动态颜色，详见<a href="19.html">第 19 册</a>。若使用多重采样抗锯齿（MSAA），多采样附件的理论样本存储还要看采样数。解析后的单采样结果可能另占一份。交换链缓冲、附件复用、驱动对齐和移动 GPU 的片上存储，都会改变真实占用。</p>
 <h3>移动端很值得单独测的一项</h3>
 <p>保持场景不变，临时把 3D 内部渲染宽高设为原来的 75%，1920 × 1080 变为 1440 × 810。像素只剩 56.25%，同格式全屏附件也随之变小。模型三角面、普通贴图和独立固定尺寸的阴影图不会自动跟着减少。</p>
-<p>区分手机逻辑尺寸、设备像素比与实际绘制缓冲尺寸。若像素比从 1 变 2 且画布按它完整放大，宽高翻倍，像素量会变成四倍（iOS 微信常见 3× 屏更可达 9 倍填充，3D 小游戏启动时通常应将渲染 DPR 上限钳制在 1.5～2）。记录实际目标尺寸。若项目管线支持将 UI 与 3D 分开处理，可保留清晰文字并单独调整场景分辨率。</p>
+<p>区分手机逻辑尺寸、设备像素比与实际绘制缓冲尺寸。若像素比从 1 变 2 且画布按它完整放大，宽高翻倍，像素量会变成 4 倍。iOS 微信常见 3× 屏更可达 9 倍填充，因此 3D 小游戏启动时通常应将渲染 DPR 上限钳制在 1.5～2。记录实际目标尺寸。若项目管线支持将 UI 与 3D 分开处理，可保留清晰文字并单独调整场景分辨率。</p>
 </section>
 <section id="wx"><h2><span>第 10 步　微信小游戏分包</span>让玩家先登上海滩，再下载火山</h2>
 
@@ -247,22 +247,22 @@ el.oninput=draw;el.querySelector('button').onclick=()=>{move.value=14;rep.value=
 <h3>在 Creator 建立这套划分</h3>
 <ol><li>按关卡设置 Bundle。先把跨关卡共用的主角、基础材质和 HUD 找出来，核对依赖与 Bundle 优先级。用构建产物判断资源最终归属，避免跨包复制和首场景意外拉入后期内容。</li>
 <li>需要走微信分包的 Bundle，在支持的构建配置里选「小游戏分包」压缩类型。这里的「压缩类型」是 Bundle 的输出组织方式，与 ASTC 块尺寸无关。检查生成的 <code>game.json</code> 分包声明和实际目录。</li>
-<li>使用远程资源时，在微信小游戏构建面板设置资源服务器地址，按构建目录结构将 remote 产物部署到对应位置。检查 HTTPS、下载合法域名、路径大小写、版本与缓存策略。脚本随平台允许的本地包或分包发布。</li>
+<li>使用远程资源时，在微信小游戏构建面板设置资源服务器地址，按构建目录结构将 remote 产物部署到对应位置。检查 HTTPS、下载合法域名、路径大小写、版本和缓存策略。脚本随平台允许的本地包或分包发布。</li>
 <li>若使用「初始场景分包」，检查本地 <code>assets/start-scene</code> 内的首场景依赖。它是 Creator 的首场景 Bundle 安排，不能仅凭选项名称推断它就是一个独立的微信分包。</li>
 <li>在微信开发者工具看构建体积与依赖，在真机验证从启动到首次可交互的完整流程。包体额度、支持范围和审核规则可能调整，发布时按微信官方说明、当前项目后台与上传校验核对。</li></ol>
 <h3>下载完了为什么还在转圈？</h3>
-<p>平台分包就绪、Bundle 配置就绪、具体资源已加载、节点实例化完成、首帧可交互，是不同的里程碑。使用 Creator 管理分包时，先弄清 <code>assetManager.loadBundle</code> 已经负责哪些步骤，不要无条件再从平台侧重复调度。Bundle 加载成功也不代表里面的所有模型已经进入显存。</p>
-<p>可按顺序记录六个时间点，包括启动、首张反馈画面、所需包就绪、首关资源可用、首次画面提交、第一次输入真正生效。下载、解析和创建可能重叠，先看最长的依赖路径。若玩家看到 100% 还要等两秒，重点检查后面的节点创建、材质首次编译和纹理上传。</p>
+<p>平台分包就绪、Bundle 配置就绪、具体资源已加载、节点实例化完成和首帧可交互，都是不同的里程碑。使用 Creator 管理分包时，先弄清 <code>assetManager.loadBundle</code> 已经负责哪些步骤，不要无条件再从平台侧重复调度。Bundle 加载成功也不代表里面的所有模型已经进入显存。</p>
+<p>可按顺序记录 6 个时间点：启动、首张反馈画面、所需包就绪，再往后是首关资源可用、首次画面提交和第一次输入真正生效。下载、解析和创建可能重叠，先看最长的依赖路径。若玩家看到 100% 还要等两秒，重点检查后面的节点创建、材质首次编译和纹理上传。</p>
 <aside><b>弱网和中断也要能回来。</b> 同一资源合并并发请求。失败时显示进度和可重试入口，限制重试次数。切后台后恢复时先核对当前关卡与请求版本，避免旧回调把已退出的岛屿又实例化。测试旧缓存升级、断网重连、重复点击和首次下载中途退出。</aside>
 </section>
 <section id="release"><h2><span>第 11 步　缓存、释放与峰值</span>两关都能单独运行，为什么切换时退出？</h2>
-<p class="tip-box"><b>非技术读者速记（切关退出三大元凶）</b>：新旧两关短时间同时占内存、离开旧关忘了清引用、误把删除本地下载缓存当成释放显存。往返切关 3 次后若内存低谷持续抬升，即需优先排查。苹果手机在微信里内存超标时会直接闪退回桌面而不弹报错，因此必须用真机多切几轮关亲测，并让研发清理旧版本的下载残留。</p>
-<details class="code-fold"><summary>研发排查 · iOS 高 DPR 钳制、Jetsam 静默强杀、200 MB 缓存清理与 Unity 对照</summary><p>① <b>iOS Jetsam 与告警</b>：超限直接静默杀进程（无 JS 异常日志），须监听 <code>wx.onMemoryWarning</code> 主动降画质/清闲置缓存；② <b>DPR 钳制</b>：勿暴力覆盖全局 <code>window.devicePixelRatio</code>（易导致触摸坐标偏移），应在引擎视口/画布初始化处按 <code>Math.min(screen.devicePixelRatio, 2)</code> 统一缩放并复核点击命中；③ <b>200 MB 缓存清理</b>：切勿每次冷启动全清 <code>cacheManager</code>，应在版本热更切换或写入报 <code>maximum size</code> 错/内存告警时调 <code>assetManager.cacheManager.clearLRU()</code> 或清理旧版目录；④ <b>Unity 对照</b>：关闭非必需纹理的 <code>Read/Write Enabled</code> 防双份常驻，切关释放优先用 Addressables 引用计数，慎用 <code>AssetBundle.Unload(false)</code> 堆积孤立资源。</p></details>
-<p>从海滩去丛林，旧场景还没结束，新场景已经开始解码。假设常驻 32 MiB，旧关独占 80 MiB，新关独占 96 MiB，加载新关还要 28 MiB 临时空间。（注：后文切关曲线另设临时空间 24 MiB，与本例独立。）海滩稳定时只有 112 MiB，丛林稳定后 128 MiB，中间却可能冲到 236 MiB。</p>
+<p class="tip-box"><b>非技术读者速记</b>　切关退出常见三大元凶：新旧两关短时间同时占内存、离开旧关忘了清引用，以及误把删除本地下载缓存当成释放显存。往返切关 3 次后若内存低谷持续抬升，即需优先排查。苹果手机在微信里内存超标时会直接闪退回桌面而不弹报错，因此必须用真机多切几轮关亲测，并让研发清理旧版本的下载残留。</p>
+<details class="code-fold"><summary>研发排查 · iOS 高 DPR 钳制、Jetsam 静默强杀、200 MB 缓存清理与 Unity 对照</summary><p><b>iOS Jetsam 与告警</b>　超限会直接静默杀进程（也就是直接关掉游戏、不留 JS 报错日志），因此必须监听 <code>wx.onMemoryWarning</code>，主动降画质或清闲置缓存。</p><p><b>DPR 钳制</b>　勿暴力覆盖全局 <code>window.devicePixelRatio</code>，这容易导致触摸坐标偏移。应在引擎视口或画布初始化处按 <code>Math.min(screen.devicePixelRatio, 2)</code> 统一缩放，并复核点击命中。</p><p><b>200 MB 缓存清理</b>　切勿每次冷启动全清 <code>cacheManager</code>。应在版本热更切换、写入报 <code>maximum size</code> 错误或收到内存告警时，调用 <code>assetManager.cacheManager.clearLRU()</code> 或清理旧版目录。</p><p><b>Unity 对照</b>　关闭非必需纹理的 <code>Read/Write Enabled</code> 防双份常驻，切关释放优先用 Addressables 引用计数，慎用 <code>AssetBundle.Unload(false)</code> 堆积孤立资源。</p></details>
+<p>从海滩去丛林，旧场景还没结束，新场景已经开始解码。假设常驻 32 MiB，旧关独占 80 MiB，新关独占 96 MiB，加载新关还要 28 MiB 临时空间。后文切关曲线另设临时空间 24 MiB，与本例独立。海滩稳定时只有 112 MiB，丛林稳定后 128 MiB，中间却可能冲到 236 MiB。</p>
 <div class="lab" id="peak"><h3>实验三 · 两关切换时，峰值在哪里？</h3>
 <div class="fields"><label>常驻资源<input type="number" inputmode="text" min="0" max="4096" value="32"></label><label>旧关独占<input type="number" inputmode="text" min="0" max="4096" value="80"></label><label>新关独占<input type="number" inputmode="text" min="0" max="4096" value="96"></label><label>加载临时空间<input type="number" inputmode="text" min="0" max="4096" value="28"></label></div>
 <div class="actions"><label><input type="checkbox"> 先卸掉旧关独占资源，再载新关</label><button type="button">恢复示例</button></div>
-<p class="note">单位 MiB。色块依次代表常驻、旧关、新关、临时空间。</p>
+<p class="note">单位 MiB。色块依次代表常驻、旧关、新关和临时空间。</p>
 <div class="bars"></div><p class="status" role="status"></p></div>
 
 <script>
@@ -292,17 +292,17 @@ el.oninput=draw;el.querySelector('button').onclick=()=>{inputs.slice(0,4).forEac
 <section id="devices"><h2><span>第 12 步　移动端真机对照</span>同一个场景，如何找出真正拖慢它的资源？</h2>
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="两台手机显示同一个灯塔场景" src="../assets/images/05/08.png"><figcaption><b>图 08</b>　机身大小无法反映图形负载。请记录实际渲染尺寸、设备型号、系统、运行环境和温度状态。</figcaption></figure>
-<p>把原生 Android、原生 iOS、微信 Android 真机、微信 iOS 真机分别记录。即使是同一台手机，原生包与微信宿主下的图形能力、内存统计和资源加载链也可能不同。没有测的平台标明未测。</p>
+<p>把原生 Android、iOS 和微信 Android、iOS 真机分别记录。即使是同一台手机，原生包与微信宿主下的图形能力、内存统计和资源加载链也可能不同。没有测的平台标明未测。</p>
 <table><tr><th>测试点</th><th>只改变什么</th><th>看什么结果</th></tr>
-<tr><td>冷启动与回访</td><td>同构建和网络条件，首次下载与缓存命中分开跑。</td><td>下载字节、请求瀑布、首张反馈、首个可操作时刻。</td></tr>
+<tr><td>冷启动与回访</td><td>同构建和网络条件，首次下载与缓存命中分开跑。</td><td>下载字节、请求瀑布、首张反馈和首个可操作时刻。</td></tr>
 <tr><td>显存与块格式</td><td>同尺寸、同层数，比较原始回退格式与实际命中的 ASTC 或 ETC2。</td><td>纹理字节、进程峰值、金线与透明边缘。若没确认命中，结论待验证。</td></tr>
 <tr><td>栈桥移动镜头</td><td>固定网格、材质和路线，只换 Mip 与采样方案。</td><td>录屏观察闪烁，核对纹理内存、GPU 时间、远景清晰度。</td></tr>
 <tr><td>海面占满屏幕</td><td>临时降低内部渲染比例，或单独关闭水面反射。</td><td>看是否受填充、采样、带宽或额外相机影响。</td></tr>
-<tr><td>连续切关</td><td>比较重叠加载与错峰加载。</td><td>峰值、过渡等待时间、加载失败恢复、回大厅后的稳定值。</td></tr>
-<tr><td>连续游玩</td><td>相同输入和负载，分别记录刚启动与设备升温后的表现。</td><td>CPU、GPU、帧间隔 P95/P99、温度和持续掉帧情况。</td></tr></table>
+<tr><td>连续切关</td><td>比较重叠加载与错峰加载。</td><td>峰值、过渡等待时间、加载失败恢复和回大厅后的稳定值。</td></tr>
+<tr><td>连续游玩</td><td>相同输入和负载，分别记录刚启动与设备升温后的表现。</td><td>CPU 与 GPU 耗时、帧间隔 P95、P99、温度和持续掉帧情况。</td></tr></table>
 <h3>一次可以复做的测试</h3>
-<p>先保存可回退基线 A。固定游戏版本、Creator 小版本、构建模式、画质、速度、镜头、随机种子与同屏数量。沿「出生点看灯塔、走过木桥、切丛林、回大厅」走同一条路线。B 只改一个预设，例如木板底色图由 RGBA8 改为 ASTC 6×6。交替运行多轮，冷启动、稳定游玩和人工超载分开记录。</p>
-<p>真机用平台可用的性能面板、网络与内存记录，原生包视条件使用设备的图形分析工具。脚本堆只是一部分。没有可靠 GPU 计时就标注缺失，用分辨率和采样对照辅助判断。把降分辨率当作诊断时，恢复正式画质复测。若确实要推出低画质档，单独写清画面取舍。</p>
+<p>先保存可回退基线 A。固定游戏版本、Creator 小版本、构建模式、画质和速度。镜头、随机种子与同屏数量也要保持一致。沿「出生点看灯塔、走过木桥、切丛林、回大厅」走同一条路线。B 只改一个预设，例如木板底色图由 RGBA8 改为 ASTC 6×6。交替运行多轮，冷启动、稳定游玩和人工超载分开记录。</p>
+<p>真机用平台可用的性能面板、网络与内存记录，原生包视条件使用设备的图形分析工具。脚本堆只是一部分。没有可靠 GPU 计时就标注缺失，用分辨率和采样对照辅助判断。拿降分辨率做诊断后，记得恢复正式画质复测。若确实要推出低画质档，单独写清画面取舍。</p>
 
 <details><summary>展开可复制的资源验收记录</summary><pre>项目 / 构建版本 / 可回退提交
 机型 / 系统 / 微信版本与基础库或原生后端
@@ -318,7 +318,7 @@ Draw Call / 三角面 / 上传量 / 未测项及原因
 收益 / 代价 / 回退方式 / 是否接受</pre></details>
 </section>
 <section id="trouble"><h2><span>第 13 步　排查与自测</span>拿到一个旧项目，先从哪里查？</h2>
-<p>先列出内存最大的十张独立纹理，登记宽高、格式、是否有 Mip、最大屏幕占比、哪些场景使用、何时释放。再列出首次可交互前最慢的请求和最大的瞬时分配。这几份清单通常不会完全重合。</p>
+<p>先列出内存最大的 10 张独立纹理，登记宽高、格式、是否有 Mip、最大屏幕占比、使用场景和释放时机。再列出首次可交互前最慢的请求和最大的瞬时分配。这几份清单通常不会完全重合。</p>
 <table><tr><th>遇到的问题</th><th>下一步验证</th></tr>
 <tr><td>安装包瘦了，内存没变</td><td>检查<a href="#formats">文件压缩与实际 GPU 格式</a>。看最终是否仍为同尺寸 RGBA8。</td></tr>
 <tr><td>特定手机白图、黑图或没有透明度</td><td>查看<a href="#creator">构建候选、真机支持和回退</a>，再查请求失败、Alpha 通道和材质。</td></tr>
@@ -326,7 +326,7 @@ Draw Call / 三角面 / 上传量 / 未测项及原因
 <tr><td>UI 边缘有黑线或邻图颜色</td><td>核对<a href="#assets">图集边距、边缘扩展、透明区颜色和混合约定</a>。</td></tr>
 <tr><td>第一次进关卡顿</td><td>沿<a href="#wx">关键路径</a>分离下载、解码、上传、程序编译和实例化时间。</td></tr>
 <tr><td>切关时突然退出</td><td>查看错误日志与<a href="#release">加载峰值</a>。排查内存告警、资源失败和程序异常，不能仅凭退出就确定是显存不足。</td></tr>
-<tr><td>纹理都很小，手机仍发热</td><td>查<a href="#targets">全屏分辨率、透明覆盖和后处理</a>，并结合<a href="04.html">第四册</a>检查阴影、角色、物理与脚本。</td></tr></table>
+<tr><td>纹理都很小，手机仍发热</td><td>查<a href="#targets">全屏分辨率、透明覆盖和后处理</a>，并结合<a href="04.html">第四册</a>检查阴影、角色、物理和脚本。</td></tr></table>
 <h3>合上答案，自己算一遍</h3>
 
 <details><summary>512 KB 的 PNG，怎么知道它进游戏后占多少？</summary>还缺宽高、运行格式、层级数和副本数量。若 2048²、RGBA8、只保留基础层，则约 16 MiB。文件的 512 KB 不能直接代入显存公式。</details>
@@ -335,24 +335,24 @@ Draw Call / 三角面 / 上传量 / 未测项及原因
 
 <details><summary>为什么 7×7 的 ASTC 6×6 不能直接按 3.56 bpp 得到答案？</summary>必须向上取整成 2×2 块，基础层就要 64 字节。含 3×3 与 1×1 后要 96 字节。可回到第 4 节验证。</details>
 
-<details><summary>第二次进场没有下载，为什么还会顿？</summary>文件缓存命中只减少网络工作。读文件、解析、GPU 上传、材质编译与创建节点可能仍然需要执行。检查时间线才能区分。</details>
+<details><summary>第二次进场没有下载，为什么还会顿？</summary>文件缓存命中只减少网络工作。读文件、解析、GPU 上传、材质编译和创建节点，可能仍然需要执行。检查时间线才能区分。</details>
 <aside><b>最值得带回项目的三个动作。</b> 按实际显示尺寸选纹理，按设备最终读取的格式算显存，按同一时刻仍在使用的资源算峰值。每次调整都留下原始对照和真实设备记录。</aside></section>
-<section id="ch14"><h2><span>第 14 步　展开像素</span>一张贴图从文件变成像素数据后多大？</h2><p>同样一张正方形图，若按 RGBA8 存储，四个通道各一字节。单通道八位数据则每个像素一字节。先按实际存储格式选字节数。</p>
-<p class="formula">基础层存储 = 边长² × 每像素字节 ÷ 1,048,576</p><p>这里假设像素紧密排列，没有行对齐、额外副本和缩略层。文件编码大小不参加这一步，实际平台也可能把三通道扩展到四通道。</p><h3>动手试一试</h3><p>将边长从 1024 改为 2048，保留四字节。再改为单通道，解释为什么又回到了原来的占用。</p>
+<section id="ch14"><h2><span>第 14 步　展开像素</span>一张贴图从文件变成像素数据后多大？</h2><p>同样一张正方形图，若按 RGBA8 存储，4 个通道各 1 字节。单通道 8 位数据则每个像素 1 字节。先按实际存储格式选字节数。</p>
+<p class="formula">基础层存储 = 边长² × 每像素字节 ÷ 1,048,576</p><p>这里假设像素紧密排列，没有行对齐、额外副本和缩略层。文件编码大小不参加这一步，实际平台也可能把三通道扩展到四通道。</p><h3>动手试一试</h3><p>将边长从 1024 改为 2048，保留 4 字节。再改为单通道，解释为什么又回到了原来的占用。</p>
 <div class="study" data-units='["方图边长像素","每像素字节","像素存储 MiB"]'>
 <figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为方图边长像素。绿线按当前每像素字节计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>方图边长像素 <output></output><input type="range" min="256" max="4096" value="2048" step="256"></label><label>每像素字节 <output></output><input type="range" min="1" max="4" value="4" step="1"></label></div><p role="status"></p><button type="button">还原参数</button><button type="button">保存为对照</button><button type="button">切换极值</button><table><thead><tr><th>试验</th><th>方图边长像素</th><th>每像素字节</th><th>像素存储 MiB</th></tr></thead><tbody></tbody></table></div>
-<details><summary>图片没有透明内容就一定省下一个通道吗？</summary><p>取决于构建和设备使用的实际格式。所有 Alpha 都是满值的 RGBA8 仍然每像素四字节。</p></details></section>
+<details><summary>图片没有透明内容就一定省下一个通道吗？</summary><p>取决于构建和设备使用的实际格式。所有 Alpha 都是满值的 RGBA8 仍然每像素 4 字节。</p></details></section>
 <section id="ch15"><h2><span>第 15 步　块压缩</span>不是整块大小的贴图，边缘怎样计费？</h2><p>按每块 16 字节的 ASTC 方块举例。一排纹素如果多出一点点，整排就要多存一块。宽高两个方向分别向上取整。</p>
 <p class="formula">单层字节 = 向上取整(边长/块宽)² × 16</p><p>例如 64 像素配 6×6 块，每边要 11 块，整层就是 121 块。越小的层级越容易看出整块对齐的开销。实验没有加入文件头或平台内存对齐。</p><h3>动手试一试</h3><p>把块宽设为 6，比较 60、62、66 与 68。找出图形上每一次突然增加的原因。</p>
 <div class="study" data-predict="66" data-units='["方图边长像素","方块边长像素","压缩字节"]'>
 <figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为方图边长像素。绿点按当前方块边长像素计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。只标滑块能选到的采样点，不跨跳变连线。</figcaption></figure><div class="cols"><label>方图边长像素 <output></output><input type="range" min="4" max="256" value="64" step="2"></label><label>方块边长像素 <output></output><input type="range" min="4" max="8" value="6" step="2"></label></div><p role="status"></p><button type="button">还原参数</button><button type="button">保存为对照</button><button type="button">切换极值</button><table><thead><tr><th>试验</th><th>方图边长像素</th><th>方块边长像素</th><th>压缩字节</th></tr></thead><tbody></tbody></table></div>
 <details><summary>为什么更大的块不一定更适合所有贴图？</summary><p>同样的比特要表达更多纹素。细小文字、法线和高反差边缘可能更容易失真，需要逐类看实际压缩结果。</p></details></section>
 <section id="ch16"><h2><span>第 16 步　缩略层累计</span>Mipmap 为什么只多约三分之一？</h2><p>正方形每降一级，宽高同时减半，纹素数量缩成四分之一。第二张图增加最多，越往后每级占用越少。</p>
-<p class="formula">总量 = 基础层 × (1 + 1/4 + … + 1/4ⁿ)</p><p>本例假定每层仍能精确减半且每纹素成本相同。非方图一边先缩到 1、压缩块最小尺寸、额外对齐都会使实际数值偏离。</p><h3>动手试一试</h3><p>从附加零层开始，依次加到三层。把每次新增的数与上一次比较，再看八层时是否接近基础层的四分之三，还是三分之四。</p>
+<p class="formula">总量 = 基础层 × (1 + 1/4 + … + 1/4ⁿ)</p><p>本例假定每层仍能精确减半且每纹素成本相同。非方图一边先缩到 1、压缩块最小尺寸、额外对齐都会使实际数值偏离。</p><h3>动手试一试</h3><p>从附加 0 层开始，依次加到 3 层。把每次新增的数与上一次比较，再看 8 层时是否接近基础层的四分之三，还是三分之四。</p>
 <div class="study" data-units='["附加层数","基础层 MiB","合计 MiB"]'>
 <figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为附加层数。绿线按当前基础层 MiB计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>附加层数 <output></output><input type="range" min="0" max="8" value="4" step="1"></label><label>基础层 MiB <output></output><input type="range" min="1" max="32" value="16" step="1"></label></div><p role="status"></p><button type="button">还原参数</button><button type="button">保存为对照</button><button type="button">切换极值</button><table><thead><tr><th>试验</th><th>附加层数</th><th>基础层 MiB</th><th>合计 MiB</th></tr></thead><tbody></tbody></table></div>
 <details><summary>最小层能无限缩小吗？</summary><p>纹理最终会到 1×1。块压缩还可能至少占一个完整块，精确估算要每层分别累加。</p></details></section>
-<section id="ch17"><h2><span>第 17 步　传输下界</span>首关少下载几 MB 能少等多久？</h2><p>移动网络测速常以每秒兆比特表示，下载体积常以兆字节表示。一字节等于八比特，这里两者都按十进制换算。</p>
+<section id="ch17"><h2><span>第 17 步　传输下界</span>首关少下载几 MB 能少等多久？</h2><p>移动网络测速常以每秒兆比特表示，下载体积常以兆字节表示。1 字节等于 8 比特，这里两者都按十进制换算。</p>
 <p class="formula">传输时间 = 文件大小 MB × 8 ÷ 有效速率 Mbps</p><p>只看连续有效传输，不计握手、排队、重试、解码和节点创建。若同时初始化其他内容，首玩时刻的变化还取决于哪项最晚完成。</p><h3>动手试一试</h3><p>设速率 16，比较 12 MB 和 6 MB。然后把速率也降一半，看下载体积变小能否抵消网络变化。</p>
 <div class="study" data-units='["需传输 MB","有效速率 Mbps","传输秒数"]'>
 <figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为需传输 MB。绿线按当前有效速率 Mbps计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>需传输 MB <output></output><input type="range" min="1" max="40" value="12" step="1"></label><label>有效速率 Mbps <output></output><input type="range" min="2" max="50" value="16" step="2"></label></div><p role="status"></p><button type="button">还原参数</button><button type="button">保存为对照</button><button type="button">切换极值</button><table><thead><tr><th>试验</th><th>需传输 MB</th><th>有效速率 Mbps</th><th>传输秒数</th></tr></thead><tbody></tbody></table></div>
@@ -364,15 +364,15 @@ Draw Call / 三角面 / 上传量 / 未测项及原因
 <details><summary>能不能为了省内存先释放所有公共纹理？</summary><p>先确认谁仍然在使用。优先清理退出场景的独占引用，共享资源由明确的持有者管理，并在真机观察重复切关后的低谷。</p></details></section>
 <section id="ch19"><h2><span>第 19 步　综合练习</span>从海岛贴图算到关卡切换</h2><p>把基础层和压缩结果分开计算。遇到 MiB、MB 与 Mbps 时先换算单位，切关时只计算同一时刻仍然存在的资源。</p><p>先独立计算，再核对答案。百分数直接填数字，整数答案请填准确值，非整数建议保留四位小数，允许约 0.5% 的相对误差。「载入实验」会重置对应图表，并填入本题条件。提交记录保存在当前浏览器，最近一次提交计分，可在总目录导出备份。</p><p class="grade" role="status"></p>
 <div class="solve" data-values="1536,4"><h3><small>1 / 5　展开像素</small>一张不带缩略层的 RGBA8 方图需要多少 MiB？</h3><!--learn:begin--><p class="given">本题采用　基础层存储 = 边长² × 每像素字节 ÷ 1,048,576。</p><!--learn:end--><p>方图边长像素 = 1536　·　每像素字节 = 4</p><label>像素存储 MiB <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>边长先平方，再乘四个字节，最后按二进制单位换算。</p></details></div>
-<div class="solve" data-values="98,8"><h3><small>2 / 5　块压缩</small>这张图按八乘八分块要多少字节？</h3><!--learn:begin--><p class="given">本题采用　单层字节 = 向上取整(边长/块宽)² × 16。</p><!--learn:end--><p>方图边长像素 = 98　·　方块边长像素 = 8</p><label>压缩字节 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>每行需要十三块，一共十三乘十三块。别忘了每块十六字节。</p></details></div>
+<details><summary>解题思路</summary><p>边长先平方，再乘 4 个字节，最后按二进制单位换算。</p></details></div>
+<div class="solve" data-values="98,8"><h3><small>2 / 5　块压缩</small>这张图按 8×8 分块要多少字节？</h3><!--learn:begin--><p class="given">本题采用　单层字节 = 向上取整(边长/块宽)² × 16。</p><!--learn:end--><p>方图边长像素 = 98　·　方块边长像素 = 8</p><label>压缩字节 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>每行需要 13 块，一共 13 × 13 块。别忘了每块 16 字节。</p></details></div>
 <div class="solve" data-values="3,16"><h3><small>3 / 5　缩略层累计</small>基础层再加三层一共多少 MiB？</h3><!--learn:begin--><p class="given">本题采用　总量 = 基础层 × (1 + 1/4 + … + 1/4ⁿ)。</p><!--learn:end--><p>附加层数 = 3　·　基础层 MiB = 16</p><label>合计 MiB <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>基础层十六，后面依次是四、一和四分之一。题中三层不包含基础层。</p></details></div>
+<details><summary>解题思路</summary><p>基础层 16，后面依次是 4、1 和 0.25。题中三层不包含基础层。</p></details></div>
 <div class="solve" data-values="15,24"><h3><small>4 / 5　传输下界</small>忽略额外开销需要传输几秒？</h3><!--learn:begin--><p class="given">本题采用　传输时间 = 文件大小 MB × 8 ÷ 有效速率 Mbps。</p><!--learn:end--><p>需传输 MB = 15　·　有效速率 Mbps = 24</p><label>传输秒数 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>十五兆字节先变成一百二十兆比特，再除以每秒二十四兆比特。</p></details></div>
+<details><summary>解题思路</summary><p>15 MB 先变成 120 兆比特，再除以每秒 24 兆比特。</p></details></div>
 <div class="solve" data-values="25,112"><h3><small>5 / 5　切关重叠</small>新关加载最忙时的估算占用是多少 MiB？</h3><!--learn:begin--><p class="given">本题采用　估算峰值 = 公共 32 + 旧关 80 × 残留率 + 新关独占 + 临时 24。</p><!--learn:end--><p>旧关独占残留 % = 25　·　新关独占 MiB = 112</p><label>重叠峰值 MiB <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>把公共三十二、旧关八十的四分之一、新关一百一十二和临时二十四相加。</p></details></div><p>关联阅读　<a href="20.html">第 20 册 · 微信小游戏启动、分包与发布</a></p></section><footer><div class="links"><a href="../index.html">全 25 册目录</a><a href="04.html">上一册</a><a href="06.html">下一册</a><a href="#ch14">参数实验</a><a href="#ch19">综合练习</a><span class="turn">05 / 25</span></div><h3>延伸阅读 · 官方资料（联网）</h3>
+<details><summary>解题思路</summary><p>把公共 32、旧关 80 × 0.25、新关 112 和临时 24 相加。</p></details></div><p>关联阅读　<a href="20.html">第 20 册 · 微信小游戏启动、分包与发布</a></p></section><footer><div class="links"><a href="../index.html">全 25 册目录</a><a href="04.html">上一册</a><a href="06.html">下一册</a><a href="#ch14">参数实验</a><a href="#ch19">综合练习</a><span class="turn">05 / 25</span></div><h3>延伸阅读 · 官方资料（联网）</h3>
 <a href="https://docs.cocos.com/creator/3.8/manual/zh/asset/compress-texture.html">Creator 3.8 · 压缩纹理与平台预设</a>
 <a href="https://docs.cocos.com/creator/3.8/manual/zh/asset/texture.html">Creator 3.8 · Texture2D 与 Mipmap 过滤</a>
 <a href="https://docs.cocos.com/creator/3.8/manual/zh/asset/cache-manager.html">Creator 3.8 · 缓存管理器</a>

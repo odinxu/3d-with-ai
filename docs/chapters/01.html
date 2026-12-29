@@ -32,32 +32,32 @@
 <details><summary>看完再揭晓</summary><p>箱体不变。若图片不动，同一宽度的箱面会把更窄的一段图案拉宽。应要求 AI 固定箱体尺寸、先贴方格图对照 UV 与原图比例，把月亮换成开篇图案原理也一样。</p><a href="#uv">读插图原文 →</a></details></details>
 <div class="judgment"><small>交付判断 · 选一项，可重试</small><p><b>AI 说已把原图放大四倍，印章依旧细长。你会请它做哪组对照？</b></p><button type="button" data-answer="0" data-why="提高清晰度和取消压缩只改善糊边，无法排查平面图映射时的横纵拉伸。">A　把原图重导出为 2K 无损格式，并在材质里关闭压缩</button><button type="button" data-answer="1" data-why="三张图依次隔离箱体轮廓、UV 映射和原图比例，能直接决定下一步改哪里。">B　固定机位，分别交付白模、方格版和原图版对照</button><button type="button" data-answer="0" data-why="靠修改平铺倍率硬凑视觉比例，会让同面木纹和其他图案一起变形错位。">C　在纹理设置里把横向重复调小，直到月亮目测变圆</button><p role="status" aria-live="polite"></p></div>
 <details><summary>看返工示例，复制任务单（含编程 Agent 工程护栏）</summary>
-<blockquote id="brief">输入与边界　[贴上你的文件或截图，例如 box.glb / game.html，或填写项目目录]；动手前先保留可回退的旧版本（用 Git 先记录提交点；没用 Git 先复制一份旧文件夹备份），本轮只改下面提到的最小范围。<br>目标　把木箱正面的红星换成月亮印章，保留锁扣、木纹与箱体尺寸。给我原图，以及同机位白模（纯色无贴图）、黑白方格版、成品三张对照图和一次开合预览，附模型文件和贴图清单。<br>复查　固定箱体尺寸，先给正视方格图。修完后再贴回印章，确认它没有变形，箱角的木纹也能接上。<br>验收　白模里看轮廓，棋盘看拉伸，转动灯光看凹凸。若只要换图案，不要顺便重建箱体。<br>执行要求　先说明你当前能直接做哪些步骤、不能做哪些步骤（无法操作软件或真机时，请列出最简手动步骤或可运行预览）；把「已实测 / 推测 / 待我复核」分开列出。</blockquote>
+<blockquote id="brief">输入与边界　[贴上你的文件或截图，例如 box.glb / game.html，或填写项目目录]。动手前先保留可回退的旧版本，用 Git 时先记录提交点，没用 Git 时先复制一份旧文件夹备份。本轮只改下面提到的最小范围。<br>目标　把木箱正面的红星换成月亮印章，保留锁扣、木纹与箱体尺寸。给我原图，再交同机位的白模（纯色无贴图）、黑白方格版与成品三张对照图，另附一次开合预览、模型文件和贴图清单。<br>复查　固定箱体尺寸，先给正视方格图。修完后再贴回印章，确认它没有变形，箱角的木纹也能接上。<br>验收　白模里看轮廓，棋盘看拉伸，转动灯光看凹凸。若只要换图案，不要顺便重建箱体。<br>执行要求　先说明你当前能直接做哪些步骤、不能做哪些步骤。无法操作软件或真机时，请列出最简手动步骤或可运行预览。最后把已实测、推测和待我复核分开列出。</blockquote>
 <button id="copy-task" type="button">复制通用人话版任务单</button> <small id="copy-status" role="status"></small>
 <details class="code-fold"><summary>给编程型 AI（Cursor / Claude Code / Codex）追加的工程与自动体检护栏</summary>
-<blockquote class="eng-brief">专项自动体检：先对输入 GLB 运行 <code>npx @gltf-transform/cli validate box.glb</code> 与 <code>inspect</code>；若环境可用 Blender CLI，再用无头 <code>bpy</code> 脚本导出白模、方格、成品三图与开合预览，否则输出检查报告与操作步骤。<br>工程护栏：开始前先确认 <code>git status</code> 干净或记录回退 commit，本轮仅改最小相关文件；禁止直接手改 <code>.scene</code>/<code>.prefab</code>/<code>.unity</code> 长序列化文件或无故删改 <code>.meta</code>；改 Cocos 3.8 TS 前先查 <code>temp/declarations/cc.d.ts</code> 并跑通 <code>tsc --noEmit</code>；代码/数据任务请贴出原始命令、CLI 输出与至少一条应触发失败的反向用例。</blockquote>
+<blockquote class="eng-brief">专项自动体检：先对输入 GLB 运行 <code>npx @gltf-transform/cli validate box.glb</code> 与 <code>inspect</code>。若环境可用 Blender CLI，再用无头 <code>bpy</code> 脚本导出白模、方格、成品三图与开合预览，否则输出检查报告与操作步骤。<br>工程护栏：开始前先确认 <code>git status</code> 干净或记录回退 commit，本轮仅改最小相关文件。禁止直接手改 <code>.scene</code>、<code>.prefab</code> 或 <code>.unity</code> 长序列化文件，也不要无故删改 <code>.meta</code>。改 Cocos 3.8 TS 前先查 <code>temp/declarations/cc.d.ts</code> 并跑通 <code>tsc --noEmit</code>。代码或数据任务请贴出原始命令、CLI 输出与至少一条应触发失败的反向用例。</blockquote>
 <button class="copy-eng" type="button">复制完整工程版（人话单 + 护栏）</button> <small id="copy-eng-status" role="status"></small></details>
 <small>提示：发给 AI 前，把开头 [ ] 里的字换成你的文件名或删掉并附图。若项目已配置 AGENTS.md / CLAUDE.md（见《第一局》8 条铁律），日常只需复制「目标 / 复查 / 验收」三行。</small></details>
-<small>零安装自查小窍门：没装 Blender 或 Cocos 也能验货——从 Tripo / Meshy / 腾讯混元 3D 下载 <code>.glb</code> 后，拖进浏览器免费在线 glTF 查看器即可 360° 检查背面、线框与贴图。</small><details class="bridge"><summary>换成月亮礼盒：如何验「木箱贴图」？</summary>
+<small>零安装自查小窍门：没装 Blender 或 Cocos 也能验货。从 Tripo、Meshy 或腾讯混元 3D 下载 <code>.glb</code> 后，拖进浏览器免费在线 glTF 查看器，就能 360° 检查背面、线框与贴图。</small><details class="bridge"><summary>换成月亮礼盒：如何验「木箱贴图」？</summary>
 <p>先把礼盒去色。只剩轮廓时看不出盖缝，就请 AI 在同一距离补出结构。若只有月亮歪，单独退回贴图。交新旧版时不要顺便改变碰撞范围。</p><a href="../first-game.html#checks">回到整关验收 →</a></details>
 <p class="go-on"><a href="../chapters/07.html#ai-task">下一课 · 07 镜头遮挡 →</a><a href="../start.html">回到纸盒实验</a></p>
 <b>学习记录</b><p id="progress-copy"></p><progress id="progress-bar" aria-label="全册已读进度"></progress>
 <div id="retry"></div><p><a id="resume-here" href="#start">读本册核心图文</a><a id="guided"></a></p>
-<small>小课按交付判断单独计分。按主题路线走请点上方「下一课」；页顶「上一册/下一册」按全书编号翻页。想追问背后原理？下方标「核心」的几节是精选图文（偶有括号里的程序/公式细节，看不懂直接跳过完全不影响理解），其余公式与计算题均可选读。</small>
+<small>小课按交付判断单独计分。按主题路线走请点上方「下一课」，页顶的「上一册」「下一册」按全书编号翻页。想追问背后原理？下方标「核心」的几节是精选图文（偶有括号里的程序或公式细节，看不懂直接跳过也不影响理解），其余公式与计算题均可选读。</small>
 <div class="related">相关章节　<a href="#start">1 · 资产结构</a><a href="#uv">2 · UV 展开</a><a href="#chest">6 · 木箱与 PBR</a><a href="#file">10 · GLB 与导入</a></div></div><!--learn:end-->
 <h3>从一块木头到游戏里的宝箱</h3>
-<p>假设你拿到一个 AI 生成的 GLB 宝箱。木板上有纹路，铜锁会反光。哪些细节来自模型本身？哪些来自图片？把灯移到另一边，哪些地方应该跟着变？</p>
+<p>假设你拿到一个 AI 生成的 GLB 宝箱，木板上有纹路，铜锁会反光。哪些细节来自模型本身，哪些来自图片？把灯移到另一边，哪些地方应该跟着变？</p>
 <p>先看轮廓，再看表面，最后移动光源。沿着这三步，你就能把一个模型拆开来看。</p>
 <b>看图提示</b>　点击插图可查看原尺寸。按 Esc 或点击图片关闭。查术语可用 ⌘ F 或 Ctrl F。<div class="meta">18 步讲解　·　13 幅图　·　6 个实验　·　5 道预测题　·　5 道计算题</div></header>
 
 <section id="start"><h2><span>第 1 步　资产结构</span>一件 3D 资产里有什么？</h2>
-<p>把宝箱所有贴图都拿掉，套上一层统一的白色材质，得到常说的<b>白模</b>。这时还能看到箱盖的弧度、锁扣的轮廓。木纹消失了，说明木纹可能来自贴图。「裸模」的用法因团队而异，交接时最好说清是否含 UV、材质、骨骼和动画。</p>
+<p>把宝箱所有贴图都拿掉，套上一层统一的白色材质，得到常说的<b>白模</b>。这时还能看到箱盖的弧度、锁扣的轮廓。木纹消失了，说明木纹可能来自贴图。「裸模」的用法因团队而异，交接时最好说清是否含 UV、材质、骨骼与动画。</p>
 <table><tr><th>组成</th><th>在宝箱上负责什么</th></tr>
 <tr><td>网格 Mesh</td><td>顶点 Vertex 记录位置，边 Edge 连接顶点，面 Face 围出表面。网格决定箱体的形状。</td></tr>
 <tr><td>UV 坐标</td><td>告诉引擎，锁扣中心应该去每张贴图的哪里取数据。</td></tr>
 <tr><td>纹理 Texture</td><td>储存颜色、方向或数值。图片中的一个采样单元叫纹素 Texel。</td></tr>
 <tr><td>材质 Material</td><td>选定着色方式，指定用哪些贴图、金属度系数和粗糙度系数。</td></tr>
-<tr><td>着色器 Shader</td><td>在 GPU 上运行的程序。计算表面朝向、光照、反射和最终颜色。</td></tr>
+<tr><td>着色器 Shader</td><td>在 GPU 上运行的程序。计算表面朝向、光照与反射，输出最终颜色。</td></tr>
 <tr><td>节点与动画</td><td>箱盖可作为子节点，绕铰链旋转。柔软的人物常用骨骼 Skeleton 带动网格，蒙皮 Skinning 的权重决定每个顶点受各根骨骼影响的比例。</td></tr></table>
 <aside>在 Cocos 中查看静态物件时，先找到节点的 MeshRenderer（网格渲染器），看它引用了哪个 Mesh 和哪些 Material，再打开材质找贴图和参数。</aside>
 </section>
@@ -74,9 +74,9 @@
 <section id="normal"><h2><span>第 3 步　法线与光照</span>为什么白球也有明暗？</h2>
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="平板上方的箭头竖直，球面箭头从球心方向向外发散。" src="../assets/images/01/02.png"><figcaption><b>图 02</b>　绿色箭头是法线。把手掌摊平，拇指垂直竖起。手掌倾斜时，拇指也跟着转。</figcaption></figure>
-<p><b>法线 Normal</b> 表示表面在某个点的朝向。几何法线垂直于局部表面。计算光照时通常把方向向量的长度设为 1。如果 Y 轴朝上，水平桌面向上的法线就是（0，1，0）。</p>
+<p><b>法线 Normal</b> 表示表面在某个点的朝向，几何法线垂直于局部表面。计算光照时通常把方向向量的长度设为 1，如果 Y 轴朝上，水平桌面向上的法线就是（0，1，0）。</p>
 <p>想象灯在球的正上方。球顶正对灯，球侧面几乎擦着光线。即便球是纯白色，球顶也会比侧面亮。</p>
-<aside><b>读懂一个光照公式（选读）</b>　最简单的直接漫反射方向因子为 max(0, N · L)（“·”是点积，对长度为 1 的两个方向向量，结果就等于夹角余弦 cos θ，正对为 1、垂直为 0，详见<a href="06.html">第 06 册</a>）。N 是法线，L 从表面指向光源。两个单位向量的夹角为 0°、60°、90° 时，这一项分别是 1、0.5、0。实际画面还会受到环境光、反射和阴影影响。</aside>
+<aside><b>读懂一个光照公式（选读）</b>　最简单的直接漫反射方向因子为 max(0, N · L)。这里的“·”是点积，对两个长度为 1 的方向向量，结果等于夹角余弦 cos θ，正对为 1、垂直为 0，详见<a href="06.html">第 06 册</a>。N 是法线，L 从表面指向光源。两个单位向量的夹角为 0°、60°、90° 时，这一项分别是 1、0.5、0。实际画面还会受到环境光、反射和阴影影响。</aside>
 <h3>为什么 Blender 的平滑着色不会增加面数？</h3>
 <p>平面着色（Flat）让同一三角面的各处使用相同的面法线，容易看出棱角。平滑着色（Smooth）在顶点法线之间插值，让亮度连续变化。把模型放大看外边缘，原有的折线还在。箱子的硬边可以保留法线断开，球体则适合平滑过渡。</p>
 </section>
@@ -84,7 +84,7 @@
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="两排橙色球，非金属在上、金属在下，粗糙度从左向右增加。" src="../assets/images/01/03.png"><figcaption><b>图 03</b>　先横着看窗框的倒影怎样变模糊，再竖着看窗框反射的颜色。光滑塑料也能映出清楚的窗框。</figcaption></figure>
 <p><b>金属度 Metallic</b> 决定怎样使用基础颜色。普通非金属通常取 0，基础颜色主要决定漫反射颜色，高光常接近光源颜色。裸金属通常取 1，基础颜色主要为镜面反射着色。油漆盖住铁皮时按油漆处理，露出的铁才按金属处理。交界处或混合区域可以出现中间值。</p>
-<p><b>粗糙度 Roughness</b> 决定微小表面的朝向有多分散。抛光表面反射集中，能看清窗框。磨砂表面把光分散到更多方向，窗框逐渐糊成一团亮斑。0 接近理想光滑，1 很粗糙。粗糙度决定反射的清晰程度，不能直接当成亮度开关。</p>
+<p><b>粗糙度 Roughness</b> 决定微小表面的朝向有多分散。抛光表面反射集中，能看清窗框，磨砂表面则把光分散到更多方向，窗框会逐渐糊成一团亮斑。0 接近理想光滑，1 很粗糙。记住，粗糙度决定反射的清晰程度，不能直接当成亮度开关。</p>
 <h3>动手试一试</h3>
 <p>先关掉纹路，把粗糙度从低调到高。再打开纹路并左右拖动光源。最后切到「只看法线 RGB」，这时移动灯光不会改变法线图本身。</p>
 <div id="mat-lab">
@@ -140,7 +140,7 @@ root.oninput=paint;paint()
 <section id="map"><h2><span>第 5 步　法线贴图</span>两个三角形，能画出一面砖墙吗？</h2>
 
 <figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="砖墙在基础色、OpenGL 切线空间法线与左上定向光着色下的三栏对照" src="../assets/images/01/04.svg"><figcaption><b>图 04</b>　找第一排砖的下边缘。三图砖缝在相同位置。中图平坦区朝外，四边分别倾斜。右图用同一组方向做简化明暗演示，未做色彩管理。</figcaption></figure>
-<p>只贴左图，灯光会把整块平面当作同一个朝向。再接上中图，着色器就可以让砖缝两侧参与光照计算的方向向不同侧倾斜。灯从左移到右，向光的一侧跟着改变。<b>几何平面仍然是平的。</b>侧看轮廓不会凸起，碰撞体也不会长出砖缝。</p>
+<p>只贴左图，灯光会把整块平面当作同一个朝向。再接上中图，着色器就可以让砖缝两侧参与光照计算的方向向不同侧倾斜，灯从左移到右，向光的一侧也会跟着改变。<b>几何平面仍然是平的。</b>侧看轮廓不会凸起，碰撞体也不会长出砖缝。</p>
 <h3>蓝紫色藏着什么？</h3>
 <p>常见的切线空间法线贴图（Normal Map）把局部方向 X、Y、Z 分别存入红、绿、蓝通道。可以把切线空间想成贴在模型上的小坐标系，前两条轴大致沿 UV 方向贴着表面，第三条轴指向表面外侧。注意不同软件对绿通道（V 轴朝向）有 OpenGL（+Y）和 DirectX（−Y）两种约定，混用会让凹槽看起来反成凸起。原本的朝外方向在这套坐标里是（0，0，1）。</p>
 <p>把 −1 到 1 映射到 0 到 255，0 就在 128 附近，1 对应 255。因此没有偏转的地方接近 <b>RGB（128，128，255）</b>。红绿变化表示朝不同方向倾斜。法线图里的蓝色不会把红砖染蓝。</p>
@@ -156,13 +156,13 @@ root.oninput=paint;paint()
 <tr><td>粗糙度<br>Roughness</td><td>黑色光滑，白色粗糙。常被手摸的锁扣可以比旧木板更光滑。</td></tr>
 <tr><td>环境遮蔽<br>AO</td><td>Ambient Occlusion。白色表示环境光较少受阻，缝隙偏黑代表四周遮挡多。烘焙 AO 固定在模型表面，实时投影则会随灯光移动。</td></tr></table>
 <h3>PBR 到底做了什么？</h3>
-<p><b>Physically Based Rendering，基于物理的渲染</b>，用光学规律近似计算材质在当前灯光和观察角度下的表现。着色器根据法线、光源方向、观察方向和材质数据，计算漫反射与镜面反射，并考虑环境照明和遮挡。</p>
+<p><b>Physically Based Rendering，基于物理的渲染</b>，用光学规律近似计算材质在当前灯光和观察角度下的表现。着色器结合法线、光源方向和观察方向，再读取材质数据，计算漫反射与镜面反射，同时考虑环境照明和遮挡。</p>
 <p>能量守恒约束表面可以反射多少入射光。菲涅尔效应（Fresnel）解释了为什么沿桌面斜看，常常比正面看更容易看到倒影。微表面模型（Microfacet）则用统计方式描述细小表面的方向分布，粗糙度就参与了这个计算。</p>
 <p>如果整枚金币都是同样的抛光金属，用统一的颜色、金属度和粗糙度就能做 PBR。等你想表现边缘磨损或局部锈斑，再用贴图让参数随位置变化。</p>
 <h3>为什么下载的文件里只有一张 ORM？</h3>
 <p>灰度值只需要一个通道。常见的 ORM 打包将 <b>R 存 AO，G 存粗糙度，B 存金属度</b>。例如（255，51，255）按 255 归一化后，表示 AO 为 1、粗糙度为 0.2、金属度为 1，符合一块较光滑且无遮挡的金属。</p>
 <p>glTF 的金属粗糙度纹理用 G 和 B，AO 另有引用，可以共用这张图的 R 通道。若材质没有引用 AO，空闲的 R 不一定存了遮蔽信息。不同来源的打包规则也可能不同。</p>
-<aside><b>导入检查</b>　零基础只需记住两句：颜色图给人眼看，凹凸/光滑图给电脑算光，别混用；若凹槽变凸起，就让 AI 翻转法线图绿通道。<br>基础色和常规自发光颜色图按 sRGB 解码（人眼对暗部更敏感，彩色图保存时做了非线性曲线压缩）。法线、金属度、粗糙度、AO 和 ORM 是纯数学参数，必须按线性数据读取。颜色转换会改变数值，误用在法线上会把方向也改掉。Cocos Creator 3.8、Blender 与 glTF 默认均使用 OpenGL（+Y 朝上）法线约定；若贴图按 DirectX（−Y 朝下）导出，需翻转绿通道（1 − G）。（Unity 对照：Unity 同样采用 OpenGL +Y 法线，但导入时须将 Texture Type 设为 Normal map 供 UnpackNormal 正确解包，不能仅取消勾选 sRGB。）</aside>
+<aside><b>导入检查</b>　零基础只需记住两句：颜色图给人眼看，凹凸和光滑图给电脑算光，别混用。若凹槽变凸起，就让 AI 翻转法线图绿通道。<br>因为人眼对暗部更敏感，彩色图保存时做了 sRGB 非线性曲线编码。采样时要按 sRGB 解码还原到线性空间，所以基础色和常规自发光颜色图都走这条路径。法线、金属度、粗糙度、AO 和 ORM 都是纯数学参数，必须按线性数据读取。颜色转换会改变数值，误用在法线上会把方向也改掉。Cocos Creator 3.8、Blender 与 glTF 默认均使用 OpenGL（+Y 朝上）法线约定。若贴图按 DirectX（−Y 朝下）导出，需翻转绿通道（1 − G）。Unity 同样采用 OpenGL +Y 法线，但导入时须将 Texture Type 设为 Normal map 供 UnpackNormal 正确解包，不能仅取消勾选 sRGB。</aside>
 </section>
 <section id="bake"><h2><span>第 7 步　高低模烘焙</span>怎样把盾牌的雕花留在低模上？</h2>
 
@@ -173,13 +173,13 @@ root.oninput=paint;paint()
 <section id="mesh"><h2><span>第 8 步　三角面与拓扑</span>为什么 6 个面会变成 12 个？</h2>
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="立方体每个四边面沿橙色对角线拆成两个三角形。" src="../assets/images/01/07.png"><figcaption><b>图 07</b>　右边只画出了看得见的三个面，背后的三个面也同样拆分。整个立方体共有 12 个三角面。</figcaption></figure>
-<p>四边面（Quad）便于沿着规则环线选取和编辑。游戏实时渲染通常把网格拆成三角面（Triangle）。如果全是四边面，25,000 个四边面通常变成 50,000 个三角面。比较 Tripo、Meshy、Rodin、腾讯混元 3D（含原生多边形拓扑路线 PolyGen 等）等常见 AI 3D 模型生成工具时，应在导入后统一按三角面统计。</p>
-<p><b>拓扑 Topology</b> 描述顶点、边和面的连接方式。做角色时，把肘部弯到 90° 看看轮廓会不会塌陷。关节附近要有合适的环线，也要检查蒙皮权重。单看四边面占比无法预测变形质量。</p>
+<p>四边面（Quad）便于沿着规则环线选取和编辑。游戏实时渲染通常把网格拆成三角面（Triangle）。如果全是四边面，25,000 个四边面通常变成 50,000 个三角面。比较 Tripo、Meshy、Rodin 和腾讯混元 3D（含 PolyGen 等原生多边形拓扑路线）这类常见 AI 3D 模型生成工具时，应在导入后统一按三角面统计。</p>
+<p><b>拓扑 Topology</b> 描述顶点、边和面的连接方式。做角色时，把肘部弯到 90° 看看轮廓会不会塌陷，除了关节附近要有合适的环线，也要检查蒙皮权重，单看四边面占比无法预测变形质量。</p>
 </section>
-<section id="alpha"><h2><span>第 9 步　透明度及其他贴图</span>树叶边缘必须逐齿建模吗？</h2><p>本册把用作遮罩的 Alpha 记为不透明度 α。0 表示完全透明，1 表示完全不透明。裁剪时还需要指定保留阈值。制作叶片颜色图时，建议将边缘绿色向外扩色（Edge Padding / Dilation），避免缩小 Mipmap 或双线性过滤（按周围 4 个相邻像素混合取值，详见<a href="05.html">第 05 册</a>）时把背景浅灰混入叶缘形成灰边。</p>
+<section id="alpha"><h2><span>第 9 步　透明度及其他贴图</span>树叶边缘必须逐齿建模吗？</h2><p>本册把用作遮罩的 Alpha 记为不透明度 α。0 表示完全透明，1 表示完全不透明。裁剪时还需要指定保留阈值。制作叶片颜色图时，建议将边缘绿色向外扩色（Edge Padding，也叫 Dilation），避免缩小 Mipmap 或双线性过滤时把背景浅灰混入叶缘形成灰边。双线性过滤会按周围 4 个相邻像素混合取值，详见<a href="05.html">第 05 册</a>。</p>
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="绿色枫叶、黑白透明度图以及裁剪后露出棋盘格背景的叶片。" src="../assets/images/01/08.png"><figcaption><b>图 08</b>　棋盘格代表透明区域。网格仍是矩形，真正画到屏幕上的部分沿着叶片边缘结束。</figcaption></figure>
-<p><b>不透明度 Alpha / Opacity</b> 可以单独存，也可以放在颜色图的 A 通道。透明裁剪（Alpha Test）把低于阈值的像素丢弃，适合叶片、草和铁丝网。半透明混合（Alpha Blend）按不透明度 α 与背景混色，适合烟雾，需要留意绘制顺序和多层重叠开销。</p>
+<p><b>不透明度（Alpha 或 Opacity）</b> 可以单独存，也可以放在颜色图的 A 通道。透明裁剪（Alpha Test）把低于阈值的像素丢弃，适合叶片、草和铁丝网。半透明混合（Alpha Blend）按不透明度 α 与背景混色，适合烟雾，需要留意绘制顺序和多层重叠开销。</p>
 <h3>还有哪些贴图？</h3>
 <table><tr><th>名称</th><th>用途和区别</th></tr>
 <tr><td>自发光 Emissive</td><td>让机器人的眼睛在暗处仍然亮。Bloom 负责周围的光晕。想让墙面也被照亮，通常还要加光源或使用支持发光贡献的全局光照。</td></tr>
@@ -190,36 +190,36 @@ root.oninput=paint;paint()
 </section>
 <section id="file"><h2><span>第 10 步　GLB 与导入</span>拿到一个 GLB，里面有什么？</h2>
 <p><b>glTF（GL Transmission Format）</b> 是面向实时渲染的 3D 资产传输格式。分离式的 .gltf 常由 JSON 描述节点、网格和材质关系，外部 .bin 保存数据，PNG 等图片保存贴图。<b>.glb</b> 是它的二进制容器形式，有文件头、JSON 块和可选的二进制块，通常能把模型与贴图装进一个文件，也允许引用外部资源。</p>
-<p>GLB 可以包含位置、索引、UV、法线、切线、材质、节点、骨骼、蒙皮和动画。文件扩展名无法保证这些内容都存在，也无法保证目标引擎支持全部材质扩展。</p>
+<p>GLB 可以包含位置、索引、UV、法线与切线等几何数据，也可以打包材质、节点，以及骨骼、蒙皮和动画。文件扩展名无法保证这些内容都存在，也无法保证目标引擎支持全部材质扩展。</p>
 <table><tr><th>格式</th><th>什么时候用</th></tr>
 <tr><td>.blend</td><td>在 Blender 中保留可编辑源工程、修改器和制作过程。</td></tr>
 <tr><td>.fbx</td><td>常用于游戏模型、骨骼与动画交换。导入后核对比例、轴向和材质。</td></tr>
 <tr><td>.obj</td><td>交换简单静态几何、UV 和法线，材质常通过配套 MTL 描述。</td></tr>
-<tr><td>.gltf / .glb</td><td>交换标准 PBR 资产。前者便于查看结构，后者便于整体传输。</td></tr>
+<tr><td>.gltf 与 .glb</td><td>交换标准 PBR 资产。前者便于查看结构，后者便于整体传输。</td></tr>
 <tr><td>.stl</td><td>常见于 3D 打印，主要描述几何表面。</td></tr></table>
 <h3>第一次在 Cocos 中检查模型</h3>
-<ol><li>保留原始 GLB，在 Blender 中检查模型比例、朝向、接缝和实际三角数。要修改时另存 .blend，确保外部贴图也一并保存。</li><li>按目标 Creator 版本支持的流程导入。先套简单白色材质，检查轮廓、破面与法线，再接回贴图。</li><li>以 Creator 3.8 的 <b>builtin-standard</b> 为例，逐项核对 albedoMap、normalMap、normalStrength、粗糙度和金属度系数。贴图数值会受材质系数影响，例如金属度系数为 0 时，白色金属区域也可能表现为非金属。</li><li>固定相机，移动主光源。换一个有清楚明暗区分的环境看反射。最后用游戏中的实际镜头距离复查。</li></ol>
+<ol><li>保留原始 GLB，在 Blender 中检查模型比例、朝向、接缝和实际三角数。要修改时另存 .blend，确保外部贴图也一并保存。</li><li>按目标 Creator 版本支持的流程导入。先套简单白色材质，检查轮廓、破面与法线，再接回贴图。</li><li>以 Creator 3.8 的 <b>builtin-standard</b> 为例，逐项核对 albedoMap、normalMap、normalStrength，以及粗糙度与金属度系数。贴图数值会受材质系数影响，例如金属度系数为 0 时，白色金属区域也可能表现为非金属。</li><li>固定相机，移动主光源。换一个有清楚明暗区分的环境看反射。最后用游戏中的实际镜头距离复查。</li></ol>
 </section>
 <section id="cost"><h2><span>第 11 步　性能与模型对比</span>面数低，游戏就一定更流畅吗？</h2>
-<p>一个 2,000 面、8 个材质、带多张大贴图和实时阴影的模型，可能比一个 5,000 面、1 个材质的简单模型更慢。要分开看几何、纹理、绘制提交和像素开销。</p>
+<p>一个 2,000 面、8 个材质，且带多张大贴图和实时阴影的模型，可能比一个 5,000 面、1 个材质的简单模型更慢。要分开看几何、纹理、绘制提交和像素开销。</p>
 <h3>先算一张贴图的显存</h3>
-<p>未压缩 RGBA8 每个像素 4 字节。1024 × 1024 × 4 字节约为 4 MiB。边长翻倍，像素数变成四倍。下表不含 Mipmap，也未计 GPU 纹理压缩。</p>
+<p>未压缩 RGBA8 每个像素占 4 字节，1024 × 1024 × 4 字节约为 4 MiB，边长翻倍时像素数会变成四倍。下表不含 Mipmap，也未计 GPU 纹理压缩。</p>
 <table><tr><th>正方形边长</th><th>1 张</th><th>3 张</th><th>5 张</th></tr>
 <tr><td>256</td><td>0.25 MiB</td><td>0.75 MiB</td><td>1.25 MiB</td></tr><tr><td>512</td><td>1 MiB</td><td>3 MiB</td><td>5 MiB</td></tr><tr><td>1024</td><td>4 MiB</td><td>12 MiB</td><td>20 MiB</td></tr><tr><td>2048</td><td>16 MiB</td><td>48 MiB</td><td>80 MiB</td></tr><tr><td>4096</td><td>64 MiB</td><td>192 MiB</td><td>320 MiB</td></tr></table>
 <p>Mipmap 是一系列逐级缩小的纹理，用于远处采样，能减少闪烁。完整链通常多占约三分之一。PNG 的磁盘大小不能代表显存，构建后还要看 ASTC、ETC2 等实际 GPU 格式和设备支持。</p>
 <h3>按游戏镜头分配资源</h3>
-<ul><li><b>远处的小道具</b>　从 256～512 的颜色图、Unlit（无光照）或简单光照试起。若把阴影直接画进颜色图，要留意动态光照下的冲突。</li><li><b>普通角色与建筑</b>　从 512～1024 试起，按需要加入法线、AO 或打包参数图。</li><li><b>主角和近景展示</b>　从 1024～2048 与完整 PBR 试起；面向微信轻度 3D 小游戏，主角通常 512～1024 即可，优先评估 Unlit / MatCap / 简版卡通光照 + 单张底色图以省显存并提高 AI 贴图容错率。以上是实验起点，不是项目验收标准。</li></ul>
-<p>Draw Call 是一次绘制调用。材质、子网格、阴影和渲染通道都可能影响次数。批处理（Batching）与 GPU 实例化（Instancing）可在条件合适时减少提交。LOD 根据观看距离或屏幕占比切换细节。树叶即便只有两个三角形，层层叠放也会重复处理大量像素。</p>
+<ul><li><b>远处的小道具</b>　从 256～512 的颜色图、Unlit（无光照）或简单光照试起。若把阴影直接画进颜色图，要留意动态光照下的冲突。</li><li><b>普通角色与建筑</b>　从 512～1024 试起，按需要加入法线、AO 或打包参数图。</li><li><b>主角和近景展示</b>　从 1024～2048 与完整 PBR 试起。面向微信轻度 3D 小游戏时，主角通常用 512～1024 即可，优先评估 Unlit、MatCap 或简版卡通光照搭配单张底色图，既省显存，对 AI 生成的贴图容错率也更高。以上是实验起点，不是项目验收标准。</li></ul>
+<p>Draw Call 是一次绘制调用。材质、子网格、阴影和渲染通道，都可能影响次数。批处理（Batching）与 GPU 实例化（Instancing）可在条件合适时减少提交。LOD 根据观看距离或屏幕占比切换细节。树叶即便只有两个三角形，层层叠放也会重复处理大量像素。</p>
 <h3>对比 Tripo 与 PolyGen 时怎么测？</h3>
 <p>选同一张参考图、相近的实际三角数、相同贴图预算，用同一台设备、同一场景和镜头分别测试。保留原始输出与手工修复后两份记录。</p>
-<ol><li>白模转一圈，检查背面、薄片、穿插、破面和轮廓。记录三角数、顶点数、材质与子网格数。</li><li>检查 UV 棋盘格和每张贴图。木头、铜锁能否分区？金属度图是不是整张纯黑？颜色里有没有固定投影？</li><li>切换法线图并移动灯光。确认刻痕、砖缝方向正确，检查法线约定与切线。角色再做屈膝、抬臂测试。</li><li>记录导入修复耗时、纹理显存、Draw Call 和真机帧时间。单个近景与多个同屏分别测，比较玩家实际能看到的差别。</li></ol>
+<ol><li>白模转一圈，检查背面、薄片、穿插、破面和轮廓，并记录三角数、顶点数、材质和子网格数。</li><li>检查 UV 棋盘格和每张贴图。木头、铜锁能否分区？金属度图是不是整张纯黑？颜色里有没有固定投影？</li><li>切换法线图并移动灯光。确认刻痕、砖缝方向正确，检查法线约定与切线。角色再做屈膝、抬臂测试。</li><li>记录导入修复耗时、纹理显存、Draw Call 和真机帧时间。单个近景与多个同屏分别测，比较玩家实际能看到的差别。</li></ol>
 </section>
 <section id="lookup"><h2><span>第 12 步　故障与术语速查</span>看到问题，先查哪里？</h2>
 <table><tr><th>现象</th><th>优先排查</th></tr>
-<tr><td>图案被拉长或串色</td><td><a href="#uv">UV</a> 的拉伸、重叠、岛边距与 Mipmap。</td></tr>
+<tr><td>图案被拉长或串色</td><td><a href="#uv">UV</a> 的拉伸、重叠、岛边距和 Mipmap。</td></tr>
 <tr><td>移动灯光，亮斑钉死不动</td><td><a href="#chest">Base Color</a> 是否画入了灯光，或使用了无光照材质。</td></tr>
 <tr><td>凹槽看起来向外鼓</td><td><a href="#map">Normal Map</a> 的线性读取、切线空间与绿色通道方向约定。</td></tr>
-<tr><td>铜锁像塑料或全黑</td><td><a href="#chest">ORM</a> 通道、金属度系数、环境反射与 IBL。</td></tr>
+<tr><td>铜锁像塑料或全黑</td><td><a href="#chest">ORM</a> 通道、金属度系数、环境反射和 IBL。</td></tr>
 <tr><td>整件物品像打了蜡</td><td><a href="#pbr">Roughness</a> 数值以及是否误用了光滑度图。</td></tr>
 <tr><td>轮廓仍然有棱角</td><td><a href="#normal">平滑着色</a> 只影响光照。检查网格和 LOD。</td></tr>
 <tr><td>树叶带着方形底色</td><td><a href="#alpha">Alpha</a> 通道是否存在，材质是否启用了裁剪与适当的阈值。</td></tr>
@@ -246,7 +246,7 @@ root.oninput=paint;paint()
 <div class="study" data-units='["红通道码值","分量倍率 %","缩放后切线 X"]'>
 <figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为红通道码值。绿线按当前分量倍率 %计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>红通道码值 <output></output><input type="range" min="0" max="255" value="128" step="1"></label><label>分量倍率 % <output></output><input type="range" min="0" max="100" value="100" step="5"></label></div><p role="status"></p><button type="button">还原参数</button><button type="button">保存为对照</button><button type="button">切换极值</button><table><thead><tr><th>试验</th><th>红通道码值</th><th>分量倍率 %</th><th>缩放后切线 X</th></tr></thead><tbody></tbody></table></div>
 <details><summary>中性法线的红色为何很难正好等于零分量？</summary><p>255 的一半是 127.5，整数码值只能近似。单个分量不能独自代表完整单位法线，仍需组合其他分量并按着色器要求处理。</p></details></section>
-<section id="ch16"><h2><span>第 16 步　三角化</span>五百个四边面为什么不能直接算五百个三角面？</h2><p>对一块没有孔洞的平面简单多边形，从一条合法对角线切下三角形，剩余边数减少一。切到最后三个点，就得到边数减二个三角形。</p>
+<section id="ch16"><h2><span>第 16 步　三角化</span>500 个四边面为什么不能直接算 500 个三角面？</h2><p>对一块没有孔洞的平面简单多边形，从一条合法对角线切下三角形，剩余边数减少 1。切到最后 3 个点，就得到边数减 2 个三角形。</p>
 <p class="formula">三角形总数 = (每面边数 − 2) × 同类面数</p><p>实验不插入新顶点。非平面四边形沿不同对角线切开时，虽然数量相同，表面形状和高光也可能不同。</p><h3>动手试一试</h3><p>先试三边、四边和六边，再固定边数改变面数。核对导出统计是否包含隐藏零件。</p>
 <div class="study" data-units='["单个多边形边数","同类面数量","拆分后三角面"]'>
 <figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为单个多边形边数。绿线按当前同类面数量计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>单个多边形边数 <output></output><input type="range" min="3" max="12" value="4" step="1"></label><label>同类面数量 <output></output><input type="range" min="10" max="1000" value="500" step="10"></label></div><p role="status"></p><button type="button">还原参数</button><button type="button">保存为对照</button><button type="button">切换极值</button><table><thead><tr><th>试验</th><th>单个多边形边数</th><th>同类面数量</th><th>拆分后三角面</th></tr></thead><tbody></tbody></table></div>
@@ -260,13 +260,13 @@ root.oninput=paint;paint()
 <div class="solve" data-values="75,512"><h3><small>1 / 5　UV 落点</small>铜锁中心落在从零起算的哪一列？</h3><!--learn:begin--><p class="given">本题采用　列号 = 向下取整(U × 纹理宽度)，U 先换成 0 到 1 的小数。</p><!--learn:end--><p>横坐标 U % = 75　·　纹理宽度像素 = 512</p><label>从零起算的列号 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
 <details><summary>解题思路</summary><p>把 75% 写成 0.75，再乘 512。这里要求列索引，不需要给结果加一。</p></details></div>
 <div class="solve" data-values="240,6"><h3><small>2 / 5　纹理重复</small>一块长板上的每段木纹有多长？</h3><!--learn:begin--><p class="given">本题采用　单个图案长度 = 木板全长 ÷ 完整重复次数。</p><!--learn:end--><p>板长厘米 = 240　·　沿长度重复次数 = 6</p><label>每段木纹厘米 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>把 240 厘米均分成六段。若另一块板长 120 厘米，设成三次重复就能保持同样的纹理尺度。</p></details></div>
+<details><summary>解题思路</summary><p>把 240 厘米均分成 6 段。若另一块板长 120 厘米，设成 3 次重复就能保持同样的纹理尺度。</p></details></div>
 <div class="solve" data-values="204,50"><h3><small>3 / 5　法线解码</small>按一半倍率读取后横向分量是多少？</h3><!--learn:begin--><p class="given">本题采用　切线 X = (2 × 红通道/255 − 1) × 倍率。倍率填 50% 时，乘数用 0.5。</p><!--learn:end--><p>红通道码值 = 204　·　分量倍率 % = 50</p><label>缩放后切线 X <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>204 除以 255 得 0.8，乘二减一还原为 0.6，最后再按一半强度缩放。</p></details></div>
+<details><summary>解题思路</summary><p>204 除以 255 得 0.8，乘 2 减 1 还原为 0.6，最后再按一半强度缩放。</p></details></div>
 <div class="solve" data-values="6,120"><h3><small>4 / 5　三角化</small>一批六边形金属片的正面会拆出多少三角面？</h3><!--learn:begin--><p class="given">本题采用　三角形总数 = (每面边数 − 2) × 同类面数。</p><!--learn:end--><p>单个多边形边数 = 6　·　同类面数量 = 120</p><label>拆分后三角面 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>每个六边形拆成四个三角形，乘片数。背面和厚度条没有计入这次统计。</p></details></div>
+<details><summary>解题思路</summary><p>每个六边形拆成 4 个三角形，乘片数。背面和厚度条没有计入这次统计。</p></details></div>
 <div class="solve" data-values="65,4000"><h3><small>5 / 5　透明裁剪</small>在均匀假设下预计留下多少个像素？</h3><!--learn:begin--><p class="given">本题采用　均匀分布假设下，保留数量期望 = 覆盖数 × (1 − 阈值)。</p><!--learn:end--><p>裁剪阈值 % = 65　·　叶片矩形覆盖像素 = 4000</p><label>预计保留像素 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>四千个采样中有 35% 通过。这个值是期望数量，不是运行时三角面减少量。</p></details></div><p>关联阅读　<a href="16.html">第 16 册 · Blender 建模、重拓扑与烘焙</a></p></section><footer><div class="links"><a href="../index.html">全 25 册目录</a><a href="02.html">下一册</a><a href="#ch13">参数实验</a><a href="#ch18">综合练习</a><span class="turn">01 / 25</span></div>插图为教学示意，不能直接当作模型的配套贴图。延伸阅读（联网）　<a href="https://docs.cocos.com/creator/3.8/manual/zh/shader/effect-builtin-pbr.html">Cocos Creator 3.8 PBR 材质</a> · <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">glTF 2.0 规范</a></footer></article></main>
+<details><summary>解题思路</summary><p>4000 个采样中有 35% 通过。这个值是期望数量，不是运行时三角面减少量。</p></details></div><p>关联阅读　<a href="16.html">第 16 册 · Blender 建模、重拓扑与烘焙</a></p></section><footer><div class="links"><a href="../index.html">全 25 册目录</a><a href="02.html">下一册</a><a href="#ch13">参数实验</a><a href="#ch18">综合练习</a><span class="turn">01 / 25</span></div>插图为教学示意，不能直接当作模型的配套贴图。延伸阅读（联网）　<a href="https://docs.cocos.com/creator/3.8/manual/zh/shader/effect-builtin-pbr.html">Cocos Creator 3.8 PBR 材质</a> · <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">glTF 2.0 规范</a></footer></article></main>
 
 <script>(()=>{const {sin,cos,tan,asin,atan,sqrt,hypot,abs,pow,log2,log10,exp,floor,ceil,round,min,max,PI}=Math,R=PI/180
 const models=[(x,y)=>floor(x*y/100),(x,y)=>x/y,(x,y)=>(2*x/255-1)*y/100,(x,y)=>(x-2)*y,(x,y)=>y*(1-x/100)],fmt=x=>String(+x.toFixed(4)),col=['#086955','#c04f19','#325e92']

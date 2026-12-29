@@ -31,10 +31,10 @@
 <details><summary>看完再揭晓</summary><p>背景和其他箱子都是参照物，甲和丙未随乙变色才说明参数独立。若三只一起亮，先让 AI 关掉全屏光晕与曝光变化，确认是否共用了同一份材质实例或参数。</p><a href="#instances">读插图原文 →</a></details></details>
 <div class="judgment"><small>交付判断 · 选一项，可重试</small><p><b>关掉光晕后仍然一起亮，怎样验证原因？</b></p><button type="button" data-answer="0" data-why="题干已关掉屏幕光晕，三只箱子仍一起变亮，说明问题不在光晕扩散。">A　先调低全局光晕阈值，把发光影响范围限制在箱体周边</button><button type="button" data-answer="0" data-why="改主光会影响场景里所有受光物件，无法单独突出被选中的这一只箱子。">B　把发光改成调节主光强度，避免自发光通道互相串扰</button><button type="button" data-answer="1" data-why="拆开共享材质后再逐个切换，才能验证三只箱子是否真正解除联动。">C　只给选中箱子分配独立材质参数，再依次轮流点选复查</button><p role="status" aria-live="polite"></p></div>
 <details><summary>看返工示例，复制任务单（含编程 Agent 工程护栏）</summary>
-<blockquote id="brief">输入与边界　[贴上你的文件或截图，例如 box.glb / game.html，或填写项目目录]；动手前先保留可回退的旧版本（用 Git 先记录提交点；没用 Git 先复制一份旧文件夹备份），本轮只改下面提到的最小范围。<br>目标　把同款箱子从左到右标为甲乙丙。固定灯光与曝光，依次选甲、选乙、取消。选中时只让当前箱子发亮，无需照亮地面。<br>复查　保留共用底色，只隔离选中状态。录下依次选中甲、乙、取消选择的过程，最后三个箱子都应恢复原貌。<br>验收　每一步都和未选中画面对比。切到乙时甲恢复，丙始终不变，取消时三只都恢复。另说明染色、自发光与光晕分别做了哪些。<br>执行要求　先说明你当前能直接做哪些步骤、不能做哪些步骤（无法操作软件或真机时，请列出最简手动步骤或可运行预览）；把「已实测 / 推测 / 待我复核」分开列出。</blockquote>
+<blockquote id="brief">输入与边界　[贴上你的文件或截图，例如 box.glb / game.html，或填写项目目录]。动手前先保留可回退的旧版本，用 Git 时先记录提交点，没用 Git 时先复制一份旧文件夹备份。本轮只改下面提到的最小范围。<br>目标　把同款箱子从左到右标为甲乙丙。固定灯光与曝光，依次选甲、选乙、取消。选中时只让当前箱子发亮，无需照亮地面。<br>复查　保留共用底色，只隔离选中状态。录下依次选中甲、乙、取消选择的过程，最后三个箱子都应恢复原貌。<br>验收　每一步都和未选中画面对比。切到乙时甲恢复，丙始终不变，取消时三只都恢复。另说明染色、自发光与光晕分别做了哪些。<br>执行要求　先说明你当前能直接做哪些步骤、不能做哪些步骤。无法操作软件或真机时，请列出最简手动步骤或可运行预览。最后把已实测、推测和待我复核分开列出。</blockquote>
 <button id="copy-task" type="button">复制通用人话版任务单</button> <small id="copy-status" role="status"></small>
 <details class="code-fold"><summary>给编程型 AI（Cursor / Claude Code / Codex）追加的工程与自动体检护栏</summary>
-<blockquote class="eng-brief">工程护栏：开始前先确认 <code>git status</code> 干净或记录回退 commit，本轮仅改最小相关文件；禁止直接手改 <code>.scene</code>/<code>.prefab</code>/<code>.unity</code> 长序列化文件或无故删改 <code>.meta</code>；改 Cocos 3.8 TS 前先查 <code>temp/declarations/cc.d.ts</code> 并跑通 <code>tsc --noEmit</code>；代码/数据任务请贴出原始命令、CLI 输出与至少一条应触发失败的反向用例。</blockquote>
+<blockquote class="eng-brief">工程护栏：开始前先确认 <code>git status</code> 干净或记录回退 commit，本轮仅改最小相关文件。禁止直接手改 <code>.scene</code>、<code>.prefab</code> 或 <code>.unity</code> 长序列化文件，也不要无故删改 <code>.meta</code>。改 Cocos 3.8 TS 前先查 <code>temp/declarations/cc.d.ts</code> 并跑通 <code>tsc --noEmit</code>。代码或数据任务请贴出原始命令、CLI 输出与至少一条应触发失败的反向用例。</blockquote>
 <button class="copy-eng" type="button">复制完整工程版（人话单 + 护栏）</button> <small id="copy-eng-status" role="status"></small></details>
 <small>提示：发给 AI 前，把开头 [ ] 里的字换成你的文件名或删掉并附图。若项目已配置 AGENTS.md / CLAUDE.md（见《第一局》8 条铁律），日常只需复制「目标 / 复查 / 验收」三行。</small></details>
 <details class="bridge"><summary>换成月亮礼盒：如何验「整排发亮」？</summary>
@@ -42,7 +42,7 @@
 <p class="go-on"><a href="../chapters/16.html#ai-task">下一课 · 16 武器轮廓 →</a><a href="../start.html">回到纸盒实验</a></p>
 <b>学习记录</b><p id="progress-copy"></p><progress id="progress-bar" aria-label="全册已读进度"></progress>
 <div id="retry"></div><p><a id="resume-here" href="#relations">读本册核心图文</a><a id="guided"></a></p>
-<small>小课按交付判断单独计分。按主题路线走请点上方「下一课」；页顶「上一册/下一册」按全书编号翻页。想追问背后原理？下方标「核心」的几节是精选图文（偶有括号里的程序/公式细节，看不懂直接跳过完全不影响理解），其余公式与计算题均可选读。</small>
+<small>小课按交付判断单独计分。按主题路线走请点上方「下一课」，页顶的「上一册」「下一册」按全书编号翻页。想追问背后原理？下方标「核心」的几节是精选图文（偶有括号里的程序或公式细节，看不懂直接跳过也不影响理解），其余公式与计算题均可选读。</small>
 <div class="related">相关章节　<a href="#relations">1 · 四者的关系</a><a href="#material">2 · Material 与槽位</a><a href="#bloom">9 · 自发光与后处理</a><a href="#instances">10 · 共享与独立实例</a></div></div><!--learn:end-->
 <h3>Material、Effect、Shader 和 PBR 到底是什么关系？</h3>
 <p>你在场景里放下一只木箱。美术希望铁皮更亮，策划要求靠近时高亮，程序发现改完一只，整排箱子都亮了。三个问题都与材质有关，却要从不同位置下手。</p>
@@ -52,9 +52,9 @@
 <section id="relations"><h2><span>第 1 步　四者的关系</span>先看一只宝箱怎样被画出来</h2>
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="白色线框、木质和金属质感的宝箱" src="../assets/images/03/01.png"><figcaption><b>图 01</b>　三只箱子是造型近似的概念图，局部结构有差别。找三只箱子共同的轮廓，再比较金属扣和箱盖的反光。实际制作时，保留同一份网格，换掉表面参数就能改变质感。</figcaption></figure>
-<p><b>Material（材质）是你给物件选用的一份外观配置。Effect（效果资源）规定这类材质能怎样画。Shader（着色程序）负责实际计算。PBR（基于物理的渲染）是计算光照时可以选择的一类方法。</b></p>
+<p><b>Material（材质）是你给物件选用的一份外观配置，Effect（效果资源）规定这类材质能怎样画，Shader（着色程序）负责实际计算，而 PBR（基于物理的渲染）是计算光照时可以选择的一类方法。</b></p>
 <p>在 Cocos 中，前三者有具体的资源或程序关系。PBR 属于方法层面。你不会在 Material、Effect、Shader 后面再接一个叫 PBR 的文件。</p>
-<div class="tree"><b>宝箱节点 · MeshRenderer</b><p>网格 Mesh 提供顶点、三角形、法线、UV。材质槽指定各部分使用的材质。</p>
+<div class="tree"><b>宝箱节点 · MeshRenderer</b><p>网格 Mesh 提供顶点、三角形、法线和 UV。材质槽指定各部分使用的材质。</p>
 <div><b>Material · 宝箱外壳.mtl</b><p>选择 builtin-standard，指定木纹图、法线图、金属度和粗糙度。</p>
 <div><b>Effect · builtin-standard</b><p>定义可选 Technique、各个 Pass、参数接口和渲染状态。</p>
 <div><b>某个绘制 Pass 引用的 Shader</b><p>顶点程序处理位置，片元程序计算表面颜色。这里的表面光照用到了 <strong>PBR</strong>。</p></div></div></div></div>
@@ -70,7 +70,7 @@
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="箱体、铁条与铜锁的部件分解" src="../assets/images/03/02.png"><figcaption><b>图 02</b>　按实物可以分成木头、铁和铜。游戏里可以为它们分别指定材质，也可以把不同区域写进同一套贴图。</figcaption></figure>
 <p>在 Creator 的资源管理器里创建材质，会得到一个 <b>.mtl</b> 资源。选中它，在属性检查器选择 Effect，再设置颜色、数值、贴图和功能开关。把材质指定到 MeshRenderer 的 Materials 槽位。<a href="02.html">上一册</a>的蒙皮角色则在 SkinnedMeshRenderer 上指定材质。</p>
-<p>通常一个子网格（SubMesh）记录一批需要一起绘制的三角形。渲染器用对应槽位选择材质。分好子网格以后，给木板槽换颜色，铜锁仍用原来的材质。若整个箱子只有一个子网格，往列表里多塞一份材质并不能自动识别哪一块是铜锁。</p>
+<p>子网格（SubMesh）通常对应一批三角形，引擎会把它们一起绘制。渲染器用对应槽位选择材质。分好子网格以后，给木板槽换颜色，铜锁仍用原来的材质。若整个箱子只有一个子网格，往列表里多塞一份材质并不能自动识别哪一块是铜锁。</p>
 <h3>做法一 · 分开设置</h3>
 <p>木板用原木材质，金属条用铁材质，锁扣用铜材质。方便定位与替换。假设三者是三个子网格，每个只在主颜色阶段画一次，忽略合批、额外灯光和阴影，此时一般有三次绘制提交。</p>
 <h3>做法二 · 用一张图描述多个区域</h3>
@@ -79,7 +79,7 @@
 </section>
 <section id="effect"><h2><span>第 3 步　Effect 的结构</span>打开 .effect 文件，先读哪一段？</h2>
 <p>Cocos 的 Effect 将<b>怎样安排绘制</b>和<b>怎样计算顶点与片元</b>组织在一起。它能定义普通木头、衣服、地面的画法，也能定义水面、溶解或描边。这里的 Effect 不专指爆炸、烟雾之类的游戏特效。</p>
-<p>先认两个关键字（以下 YAML 声明仅供程序选读，非技术读者可直接跳过）。<b>CCEffect</b> 是 YAML 风格的声明，说明有哪些技术、绘制过程、参数和状态。<b>CCProgram</b> 用 GLSL 语法写着色程序片段。引擎还可通过 include 复用公共代码，组织成目标平台可用的程序。</p>
+<p>先认两个关键字。<b>CCEffect</b> 是 YAML 风格的声明，说明有哪些技术、绘制过程、参数和状态。后面的 YAML 声明仅供程序选读，非技术读者可直接跳过。<b>CCProgram</b> 用 GLSL 语法写着色程序片段。引擎还可通过 include 复用公共代码，组织成目标平台可用的程序。</p>
 <pre><code>CCEffect %{
   techniques:
   - name: opaque
@@ -90,14 +90,14 @@
         tint: { value: [1, 1, 1, 1] }
 }%</code></pre>
 <p class="note">这是帮助阅读层级的节选。crateVS、crateFS 和 tint 为教学命名，省略了对应的 CCProgram、参数声明与实现，不能单独编译。</p>
-<ol><li><b>Technique</b> 是一套可选画法。例如同一 Effect 可以提供不透明和透明两种方案。一个材质实例同一时间选其中一种。</li><li><b>Pass</b> 是方案中的一个绘制过程。某个 Technique 可以列出多个 Pass。它们参与哪些渲染阶段，还要看当前管线与阶段筛选。</li><li><b>vert 与 frag</b> 引用程序片段和入口函数。crateVS:vert 可读作「找到 crateVS 这段程序，从 vert 开始」。</li><li><b>properties</b> 对外提供材质属性及默认值。tint 的四个数可表示红、绿、蓝和不透明度。要让颜色真的改变，着色程序还得读取并使用它。</li></ol>
+<ol><li><b>Technique</b> 是一套可选画法。例如同一 Effect 可以提供不透明和透明两种方案。一个材质实例同一时间选其中一种。</li><li><b>Pass</b> 是方案中的一个绘制过程。某个 Technique 可以列出多个 Pass。它们参与哪些渲染阶段，还要看当前管线与阶段筛选。</li><li><b>vert 与 frag</b> 引用程序片段和入口函数。crateVS:vert 可读作「找到 crateVS 这段程序，从 vert 开始」。</li><li><b>properties</b> 对外提供材质属性及默认值。tint 的 4 个数可表示红、绿、蓝三色和不透明度。要让颜色真的改变，着色程序还得读取并使用它。</li></ol>
 <h3>为什么有的选项是勾选框，有的是滑块？</h3>
 <table><tr><th>数据或开关</th><th>在哪里起作用</th></tr>
-<tr><td>Attribute 顶点属性</td><td>网格给每个顶点的位置、法线、UV、顶点色等。相邻顶点可以不同。</td></tr>
+<tr><td>Attribute 顶点属性</td><td>网格给每个顶点的位置、法线、UV 和顶点色等。相邻顶点可以不同。</td></tr>
 <tr><td>Uniform 统一参数</td><td>如这次绘制用的颜色、粗糙度、时间。一次绘制中各着色调用可以读到同一份值。</td></tr>
 <tr><td>纹理与采样器</td><td>同一张图配不同 UV，就能从不同位置读数据。过滤和寻址影响结果。</td></tr>
 <tr><td>宏 Define</td><td>编译前选择功能代码，例如 USE_NORMAL_MAP。开与关可能产生不同 Shader 变体。频繁变化的强度通常更适合连续数值参数。</td></tr>
-<tr><td>渲染状态</td><td>决定剔除、深度测试、写入和混合等固定流程。单靠片元输出一个半透明颜色，无法替代正确的混合状态。</td></tr></table>
+<tr><td>渲染状态</td><td>决定剔除、深度测试、写入与混合等固定流程。单靠片元输出一个半透明颜色，无法替代正确的混合状态。</td></tr></table>
 <aside>从现有材质读起。打开同一材质，先看 Effect 名字，再看 Technique，然后找功能开关和参数。换 Effect 后参数面板会变，因为两种效果公开的接口可能不同。</aside>
 </section>
 <section id="vs"><h2><span>第 4 步　顶点与片元</span>一块网格怎样变成屏幕上的颜色？</h2>
@@ -223,7 +223,7 @@ root.oninput=draw;root.querySelector('button').onclick=()=>{mode.selectedIndex=0
 <p class="note">实验用 CPU 计算球面，直接光采用 GGX 微表面分布、近似遮蔽项和 Schlick 菲涅尔，环境用解析亮斑模拟。为便于观察，PBR 模式另做亮度映射并限制最小粗糙度。这里只对比趋势，不复刻 Creator 的曝光、环境预过滤或色调映射。</p>
 
 <details><summary>进阶 · 经常在 Shader 里看到的 BRDF、D、F、G 是什么？</summary>
-<p>BRDF 描述给定入射和观察方向下表面怎样反射光。常见微表面镜面项写成 D × F × G / (4 × N·L × N·V)，这里的写法假设两个方向都在表面上方，实际实现还会防止除零。N 是法线，L 指向光源，V 指向相机，H 是 L 与 V 合成后归一化的半程向量（即光源方向与视线方向的角平分线，微表面恰好朝向 H 才能把光反射进眼睛）。</p>
+<p>BRDF 描述给定入射和观察方向下表面怎样反射光。常见微表面镜面项写成 D × F × G / (4 × N·L × N·V)，这里的写法假设两个方向都在表面上方，实际实现还会防止除零。N 是法线，L 指向光源，V 指向相机，H 是 L 与 V 合成后归一化的半程向量，也就是光源方向与视线方向的角平分线。微表面恰好朝向 H，才能把光反射进眼睛。</p>
 <p>D 描述有多少微小表面恰好朝向 H，F 描述不同角度反射多少光，G 描述微表面相互遮挡的程度。常见非金属从掠射角看反射更明显，这就是菲涅尔效应。能量守恒要求分配给反射和散射的能量有来源，不能无条件把两个完整亮度直接叠加。</p></details>
 </section>
 <section id="maps"><h2><span>第 7 步　贴图与参数</span>拿到一套 GLB 贴图，怎样接到材质上？</h2>
@@ -231,7 +231,7 @@ root.oninput=draw;root.querySelector('button').onclick=()=>{mode.selectedIndex=0
 <table><tr><th>面板或代码名</th><th>读法与验证方法</th></tr>
 <tr><td>albedo / mainColor</td><td>面板显示的固有色与脚本属性名可能不同。先用白色，让贴图保留原色。用黑色相乘会把基础色压黑。</td></tr>
 <tr><td>USE_ALBEDO_MAP<br>albedoMap</td><td>在 3.8.8 中面板名为 AlbedoMap，脚本设置 mainTexture，着色器采样器名为 albedoMap。底色与贴图相乘，albedoScale 还能调整强度。看木纹是否贴在正确位置。</td></tr>
-<tr><td>USE_NORMAL_MAP<br>normalMap</td><td>接切线空间法线（Creator 3.8 默认 OpenGL +Y 约定；DirectX −Y 贴图须反转绿通道），调 normalStrength。检查切线、UV、线性读取和凹凸方向。把强度降到零再做对照。</td></tr>
+<tr><td>USE_NORMAL_MAP<br>normalMap</td><td>接切线空间法线，并调 normalStrength。Creator 3.8 默认使用 OpenGL +Y 约定，DirectX −Y 贴图须翻转绿通道。检查切线、UV、线性读取和凹凸方向。把强度降到零再做对照。</td></tr>
 <tr><td>USE_PBR_MAP<br>pbrMap</td><td>常见 ORM 打包将 R 用于环境遮蔽、G 用于粗糙度、B 用于金属度。Creator 3.8.8 的默认 pbrMap 还用 A 乘 specularIntensity。这个通道不是物体透明度。确认来源的通道顺序，启用后也要看对应系数。</td></tr>
 <tr><td>USE_OCCLUSION_MAP<br>occlusionMap</td><td>3.8.8 默认通道配置下，独立遮蔽图读取 R，两个开关同时启用时会覆盖 pbrMap 的遮蔽结果。occlusion 默认为 0，此时遮蔽因子为 1。把它调到 1 才完整采用贴图值，中间值在二者间插值。AO 影响环境照明的遮挡感，不能替代物体投到地面的动态阴影。</td></tr>
 <tr><td>USE_EMISSIVE_MAP</td><td>自发光图控制哪些位置发亮。3.8.8 开启此图后，解码后的采样颜色取代 emissive 常量，再乘 emissiveScale。请核对贴图和倍率。</td></tr>
@@ -244,7 +244,7 @@ root.oninput=draw;root.querySelector('button').onclick=()=>{mode.selectedIndex=0
 <section id="pass"><h2><span>第 8 步　Pass 与渲染状态</span>给金币描边，需要把金币画两遍吗？</h2>
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="金色星章的普通、细轮廓与粗轮廓版本" src="../assets/images/03/06.png"><figcaption><b>图 06</b>　观察最外侧的深色边线。三枚星章表示三种视觉目标，不能从最终图片直接推断用了几个 Pass。</figcaption></figure>
-<p>一种常见方法叫<b>反向外壳描边</b>。在额外的绘制过程中，顶点程序沿法线把网格略微撑大，剔除正面，只用深色画外壳的背面。配合主体的深度与绘制顺序，让超出原轮廓的部分露出来。主体用原本材质绘制。</p>
+<p>一种常见方法叫<b>反向外壳描边</b>。在额外的绘制过程中，顶点程序沿法线把网格略微撑大，剔除正面，只用深色画外壳的背面，再配合主体的深度与绘制顺序，让超出原轮廓的部分露出来。主体仍用原本材质绘制。</p>
 <p>这套方法需要额外处理几何，法线在硬边断开时可能有裂缝，世界空间扩张也会让屏幕上的线宽随距离变化。若只是想在物体<b>内部</b>靠边缘处加亮，可以用视线与法线的夹角得到边缘光，常能并入原来的片元程序。屏幕空间边缘检测又是另一种方案。</p>
 <table><tr><th>状态</th><th>它回答的问题</th><th>常见现象</th></tr>
 <tr><td>Cull 剔除</td><td>按三角形正反面跳过哪些面？</td><td>单面叶片从背后看消失。检查绕序和双面配置。</td></tr>
@@ -253,7 +253,7 @@ root.oninput=draw;root.querySelector('button').onclick=()=>{mode.selectedIndex=0
 <tr><td>Blend 混合</td><td>新颜色如何与已有颜色合成？</td><td>同一张 RGBA 图用普通透明混合与加法混合，结果差异很大。</td></tr>
 <tr><td>Stencil 模板</td><td>根据缓冲区中的标记允许哪些区域绘制？</td><td>局部遮罩、门户和部分轮廓效果会使用它。</td></tr></table>
 <h3>为什么 Alpha 改成 0.5 还不透明？</h3>
-<p>不透明绘制通常直接覆盖目标颜色。标准材质里可以检查 Technique 的 <b>1-transparent</b> 选项。用最普通的非预乘 Alpha 混合举例，输出 RGB = 前景 RGB × 不透明度 α + 背景 RGB × (1 − α)（若纹理已预乘 Alpha，则混合式改为 <code>源 RGB + 背景 RGB × (1 − α)</code>，避免重复乘一次 α）。α 为 0.5 时各取一半，具体结果还受颜色空间和混合方式影响。</p>
+<p>不透明绘制通常直接覆盖目标颜色。标准材质里可以检查 Technique 的 <b>1-transparent</b> 选项。用最普通的非预乘 Alpha 混合举例，输出 RGB = 前景 RGB × 不透明度 α + 背景 RGB × (1 − α)。若纹理已预乘 Alpha，混合式就改为 <code>源 RGB + 背景 RGB × (1 − α)</code>，避免重复乘一次 α。α 为 0.5 时各取一半，具体结果还受颜色空间和混合方式影响。</p>
 <p>树叶边缘常用 USE_ALPHA_TEST 和 alphaThreshold，把不达阈值的片元直接丢弃。玻璃或烟雾一般需要保留中间透明度，常见做法是保留深度测试、关闭深度写入并从远到近画，遇到相互穿插时仍可能排序错误。</p>
 <aside><b>Technique、Pass、Draw Call 怎么数？</b> Technique 是选哪套方案，Pass 是方案里的绘制过程，Draw Call 是实际提交给图形 API 的绘制命令。同一物体还可能参与阴影、深度和其他相机绘制。只看材质数量或 Effect 里的 Pass 总数，都不能确定一帧的提交次数。</aside>
 </section>
@@ -262,7 +262,7 @@ root.oninput=draw;root.querySelector('button').onclick=()=>{mode.selectedIndex=0
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="水晶自身明亮、带泛光和照亮底座的对比" src="../assets/images/03/07.png"><figcaption><b>图 07</b>　先遮住水晶，只看它周围的空气和石台。中图边缘有亮雾，右图连石台和地面都呈现出橙色照明。</figcaption></figure>
 <p><b>自发光 Emissive</b> 是材质着色的一部分，能让水晶在黑暗处保持明亮。<b>泛光 Bloom</b> 是对画面的后处理，常见实现会提取亮部、模糊、再合成回画面。<b>照亮邻近物体</b> 则需要影响那些物体的照明，可以用合适的点光、烘焙照明或支持该效果的全局光照实现。</p>
 <p>如果看到水晶很亮却没有光晕，先检查渲染管线和相机是否启用相应后处理，再检查亮度、阈值、曝光与 HDR。若要证明石台真的受光，暂时关闭 Bloom，移动光源，看石头纹理和明暗是否随之改变。</p>
-<p><b>从场景到屏幕还有一步。</b> 在线性空间里，光照值可以大于 1。曝光会调节整体亮度，色调映射（Tone Mapping）把宽亮度范围压到屏幕可显示的范围。两个场景材质完全相同，曝光不同也会显得一亮一暗。</p>
+<p><b>从场景到屏幕还有一步：</b>在线性空间里，光照值可以大于 1。曝光会调节整体亮度，色调映射（Tone Mapping）则把宽亮度范围压到屏幕可显示的范围，所以两个场景材质完全相同，曝光不同也会显得一亮一暗。</p>
 </section>
 <section id="instances"><h2><span>第 10 步　共享与独立实例</span>为什么点亮一只箱子，整排都变色了？</h2>
 
@@ -272,7 +272,7 @@ root.oninput=draw;root.querySelector('button').onclick=()=>{mode.selectedIndex=0
 <tr><td>getSharedMaterial(0)<br>sharedMaterial<br>getRenderMaterial(0)</td><td>查看共享材质（<code>getMaterial(0)</code> 在 3.7.3 起已废弃）。<code>getRenderMaterial(0)</code> 返回当前实际渲染材质且不会新建实例。适合检查引用或明确需要共享的整体修改。</td></tr>
 <tr><td>getMaterialInstance(0)</td><td>按槽位获取材质实例。没有时按需创建。修改影响当前渲染器的该实例。</td></tr>
 <tr><td>material / materials</td><td>读这些属性也可能创建实例。仅为查看材质就大量访问，可能带来额外实例并影响合批。</td></tr></table>
-<p>记住一个生活比喻：共享材质就像三只箱子共看一张配方卡，改一个全改；想单亮乙就得给乙复印一张独立卡，取消选中时还得把独立卡还回去才能恢复合批。</p>
+<p>记住一个生活比喻：共享材质就像三只箱子共看一张配方卡，改一个全改。想单亮乙，就得给乙复印一张独立卡。取消选中时，还得把独立卡还回去才能恢复合批。</p>
 <details class="code-fold"><summary>程序选读 · Cocos 3.8 独立材质代码与 Unity 合批对照</summary>
 <pre><code>import { Color, MeshRenderer } from 'cc';
 
@@ -281,8 +281,8 @@ function tintChest(renderer: MeshRenderer) {
     if (!local) return;
     local.setProperty('mainColor', new Color(65, 230, 235, 255));
 }</code></pre>
-<p>示例假定第 0 槽使用带 mainColor 属性的 builtin-standard。若木板和铁条分属不同槽位，这段代码只改一处。取消选中时，若只改回原色，渲染器仍持有独立 <code>MaterialInstance</code>，合批不会自动恢复；需传入共享材质并强制更新（例如 <code>renderer.setSharedMaterial(sharedMat, 0, true)</code>）以销毁实例并还原共享引用。频繁更新参数时先缓存引用，别每帧创建材质。</p>
-<p><b>Unity 对照</b>：访问 <code>renderer.material</code> 同样会克隆实例且不会随物体自动回收；Built-in 常用 <code>MaterialPropertyBlock</code> 避开克隆，但在 URP/HDRP 中它会打断 SRP Batcher，应改用独立材质实例或每材质 CBUFFER。</p></details>
+<p>示例假定第 0 槽使用带 mainColor 属性的 builtin-standard。若木板和铁条分属不同槽位，这段代码只改一处。取消选中时，若只改回原色，渲染器仍持有独立 <code>MaterialInstance</code>，合批不会自动恢复。需传入共享材质并强制更新，例如 <code>renderer.setSharedMaterial(sharedMat, 0, true)</code>，才能销毁实例并还原共享引用。频繁更新参数时先缓存引用，别每帧创建材质。</p>
+<p><b>Unity 对照</b>　访问 <code>renderer.material</code> 同样会克隆实例，且不会随物体自动回收。Built-in 常用 <code>MaterialPropertyBlock</code> 避开克隆，但在 URP 和 HDRP 中它会打断 SRP Batcher，应改用独立材质实例或每材质 CBUFFER。</p></details>
 <aside><b>什么时候该写自定义 Effect？</b> 只是换颜色、换贴图、改光滑度，优先改参数。需要「从脚底向头顶逐渐溶解，边界留一道发光线」时，现有接口若没有所需算法，再考虑添加噪声采样、阈值比较与边缘着色。若还要投影同步溶解，相关阴影 Pass 也要处理裁剪。</aside>
 </section>
 <section id="practice"><h2><span>第 11 步　Creator 动手练习</span>用两个球做一次可复查的材质实验</h2>
@@ -312,10 +312,10 @@ function tintChest(renderer: MeshRenderer) {
 <tr><td>透明边缘挡住身后物体</td><td>检查<a href="#pass">混合、深度写入和排序</a>，明确需要裁剪还是半透明。</td></tr>
 <tr><td>物体发亮但没有光晕</td><td>分开确认<a href="#bloom">自发光、Bloom 与局部照明</a>。</td></tr>
 <tr><td>模型动了，阴影没跟着动</td><td>检查主颜色与投影阶段是否应用了相同的顶点位移和透明裁剪规则。</td></tr>
-<tr><td>自定义材质异常或不显示</td><td>先读控制台编译信息。用内置材质验证网格，再查 YAML 缩进、程序入口、参数类型、剔除及目标平台支持。</td></tr></table>
+<tr><td>自定义材质异常或不显示</td><td>先读控制台编译信息。用内置材质验证网格，再查 YAML 缩进、程序入口、参数类型、剔除和目标平台支持。</td></tr></table>
 <h3>能回答下面几题，就能把四个概念串起来</h3>
 
-<details><summary>一百只箱子颜色不同，要写一百份 Shader 吗？</summary>通常可以共享同一套着色程序。按需求选有限几份材质、独立实例、顶点色或引擎支持的逐实例数据，再验证合批与性能。</details>
+<details><summary>100 只箱子颜色不同，要写 100 份 Shader 吗？</summary>通常可以共享同一套着色程序。按需求选有限几份材质、独立实例、顶点色或引擎支持的逐实例数据，再验证合批与性能。</details>
 
 <details><summary>美术说「把铁锁改成旧铁」，先改哪几项？</summary>先判断磨损和锈蚀区域。增加粗糙度和划痕细节，锈蚀区域可降低金属度并改变颜色。原有标准 Effect 往往已经足够。</details>
 
@@ -329,7 +329,7 @@ function tintChest(renderer: MeshRenderer) {
 <div class="study" data-units='["底图线性红色 %","材质红色系数 %","乘色结果 %"]'>
 <figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为底图线性红色 %。绿线按当前材质红色系数 %计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>底图线性红色 % <output></output><input type="range" min="0" max="100" value="80" step="5"></label><label>材质红色系数 % <output></output><input type="range" min="0" max="100" value="50" step="5"></label></div><p role="status"></p><button type="button">还原参数</button><button type="button">保存为对照</button><button type="button">切换极值</button><table><thead><tr><th>试验</th><th>底图线性红色 %</th><th>材质红色系数 %</th><th>乘色结果 %</th></tr></thead><tbody></tbody></table></div>
 <details><summary>把材质颜色设成白色为什么还是看得到木纹？</summary><p>乘法中白色对应各通道系数为一，保留原贴图。要纯色检查模型，应换成纯白纹理或暂时关闭纹理取样。</p></details></section>
-<section id="ch14"><h2><span>第 14 步　顶点波形</span>顶点移动了多少，为什么边缘仍像折纸？</h2><p>顶点程序在原始位置上增加高度。一个完整周期依次经过零、正峰、零、负峰和零，相邻顶点之间仍然由三角形连接。</p>
+<section id="ch14"><h2><span>第 14 步　顶点波形</span>顶点移动了多少，为什么边缘仍像折纸？</h2><p>顶点程序在原始位置上增加高度。一个完整周期依次经过 0、正峰、0、负峰，最后回到 0，相邻顶点之间仍然由三角形连接。</p>
 <p class="formula">偏移 = 振幅 × sin(2π × 周期进度)</p><p>实验观察一个顶点。让不同顶点根据横坐标增加相位偏移，整排顶点才像波浪。所有点相位相同只会一起上下移动。</p><h3>动手试一试</h3><p>把进度依次设成 25、50 和 75。对照原来的波形网格，把网格分段调得很少，观察轮廓能否保留波峰。</p>
 <div class="study" data-units='["周期进度 %","振幅厘米","高度偏移厘米"]'>
 <figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为周期进度 %。绿线按当前振幅厘米计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>周期进度 % <output></output><input type="range" min="0" max="100" value="25" step="5"></label><label>振幅厘米 <output></output><input type="range" min="1" max="30" value="10" step="1"></label></div><p role="status"></p><button type="button">还原参数</button><button type="button">保存为对照</button><button type="button">切换极值</button><table><thead><tr><th>试验</th><th>周期进度 %</th><th>振幅厘米</th><th>高度偏移厘米</th></tr></thead><tbody></tbody></table></div>
@@ -353,13 +353,13 @@ function tintChest(renderer: MeshRenderer) {
 <div class="solve" data-values="60,75"><h3><small>1 / 5　材质乘色</small>乘色以后还剩百分之多少红色？</h3><!--learn:begin--><p class="given">本题采用　基础色分量 = 贴图线性分量 × 材质颜色系数。</p><!--learn:end--><p>底图线性红色 % = 60　·　材质红色系数 % = 75</p><label>乘色结果 % <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
 <details><summary>解题思路</summary><p>先将两项化成小数相乘，再换回百分比。结果尚未包含高光。</p></details></div>
 <div class="solve" data-values="75,16"><h3><small>2 / 5　顶点波形</small>四分之三个周期时顶点偏移多少厘米？</h3><!--learn:begin--><p class="given">本题采用　偏移 = 振幅 × sin(2π × 周期进度)。</p><!--learn:end--><p>周期进度 % = 75　·　振幅厘米 = 16</p><label>高度偏移厘米 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>四分之三个周期对应 270°，正弦是负一。振幅乘它后保留负号。</p></details></div>
-<div class="solve" data-values="60,3"><h3><small>3 / 5　高光分布</small>偏角六十度时示例高光占峰值的百分之几？</h3><!--learn:begin--><p class="given">本题采用　示例高光 = max(0，N·H) 的指数次方。这里 N·H 为夹角的余弦。</p><!--learn:end--><p>偏离半角向量 ° = 60　·　高光指数 = 3</p><label>示例高光 % <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>六十度余弦是二分之一，连乘三次得到八分之一。把它写成百分数。</p></details></div>
+<details><summary>解题思路</summary><p>0.75 个周期对应 270°，正弦是 −1。振幅乘它后保留负号。</p></details></div>
+<div class="solve" data-values="60,3"><h3><small>3 / 5　高光分布</small>偏角 60° 时示例高光占峰值的百分之几？</h3><!--learn:begin--><p class="given">本题采用　示例高光 = max(0，N·H) 的指数次方。这里 N·H 为夹角的余弦。</p><!--learn:end--><p>偏离半角向量 ° = 60　·　高光指数 = 3</p><label>示例高光 % <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>60° 余弦是 0.5，连乘 3 次得到 0.125。把它写成百分数。</p></details></div>
 <div class="solve" data-values="25,30"><h3><small>4 / 5　混合因子</small>护盾线性蓝色为 90%，不透明度为 25%，混合后蓝色百分比是多少？</h3><!--learn:begin--><p class="given">本题采用　输出 = 护盾蓝色 90% × α + 墙面蓝色 × (1−α)。</p><!--learn:end--><p>护盾不透明度 % = 25　·　墙面线性蓝色 % = 30</p><label>输出蓝色 % <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>前景贡献 90 的四分之一，背景贡献 30 的四分之三。把二者相加。</p></details></div>
-<div class="solve" data-values="80,30"><h3><small>5 / 5　材质复用</small>八十只宝箱里三成独立闪白共用多少组参数？</h3><!--learn:begin--><p class="given">本题采用　每个独立对象一组，剩余对象共用一组。</p><!--learn:end--><p>宝箱数量 = 80　·　需要独立变化的比例 % = 30</p><label>使用中的参数组数 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
-<details><summary>解题思路</summary><p>独立组数为八十乘三成，余下五十六只再共享一组。</p></details></div><p>关联阅读　<a href="18.html">第 18 册 · 自定义 Shader 与风格化渲染</a></p></section><footer><div class="links"><a href="../index.html">全 25 册目录</a><a href="02.html">上一册</a><a href="04.html">下一册</a><a href="#ch13">参数实验</a><a href="#ch18">综合练习</a><span class="turn">03 / 25</span></div><h3>延伸阅读 · Creator 3.8 官方文档（联网）</h3>
+<details><summary>解题思路</summary><p>前景贡献 90 × 0.25，背景贡献 30 × 0.75。把二者相加。</p></details></div>
+<div class="solve" data-values="80,30"><h3><small>5 / 5　材质复用</small>80 只宝箱里 30% 独立闪白共用多少组参数？</h3><!--learn:begin--><p class="given">本题采用　每个独立对象一组，剩余对象共用一组。</p><!--learn:end--><p>宝箱数量 = 80　·　需要独立变化的比例 % = 30</p><label>使用中的参数组数 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button type="button">核对答案</button> <button type="button">载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>独立组数为 80 × 0.3，余下 56 只再共享 1 组。</p></details></div><p>关联阅读　<a href="18.html">第 18 册 · 自定义 Shader 与风格化渲染</a></p></section><footer><div class="links"><a href="../index.html">全 25 册目录</a><a href="02.html">上一册</a><a href="04.html">下一册</a><a href="#ch13">参数实验</a><a href="#ch18">综合练习</a><span class="turn">03 / 25</span></div><h3>延伸阅读 · Creator 3.8 官方文档（联网）</h3>
 <a href="https://docs.cocos.com/creator/3.8/manual/zh/shader/effect-syntax.html">着色器语法 · CCEffect、CCProgram 与 Pass</a>
 <a href="https://docs.cocos.com/creator/3.8/manual/zh/shader/effect-builtin-pbr.html">标准 PBR · 贴图通道与系数</a>
 <a href="https://docs.cocos.com/creator/3.8/manual/zh/shader/effect-builtin-unlit.html">无光照材质</a>
