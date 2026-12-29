@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 01 册 · 3D基础图解 · Cocos 3D</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;background:#f7f6f0;color:#202e39;font:17px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(1120px,93%);margin:auto;display:grid;grid-template-columns:215px minmax(0,810px);gap:5%}article{min-width:0}nav{position:sticky;top:22px;align-self:start;max-height:94vh;overflow:auto}summary{font-weight:700;cursor:pointer}nav a{display:block;padding:5px 10px;font-size:15px;text-decoration:none;color:#415462;border-left:2px solid #d5ded9}nav a.active,nav a:hover{background:#dfede7;color:#005c50;border-color:#007264}a,b,strong,output{color:#00665a}header{padding:50px 0 32px}small,h2 span{color:#9b461a;font-weight:650;letter-spacing:.12em;font-size:14px}h1,h2,h3{line-height:1.35;margin:14px 0}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.04em}h2{font-size:clamp(24px,3vw,33px)}h2 span{display:block;margin-bottom:10px}h3{margin-top:28px;font-size:21px}section{border-top:1px solid #bbc9c4;padding:25px 0 42px}p{margin:14px 0}figure{margin:24px 0}img{width:100%;height:auto;display:block;border-radius:10px;cursor:zoom-in}figcaption{color:#465868;font-size:15px;margin:10px 0}aside,#mat-lab,section details{background:#e7f0eb;padding:16px 20px;border-radius:10px;margin:20px 0}aside{border-left:4px solid #228271}ul,ol{padding-left:1.4em}li{margin-bottom:8px}table{border-collapse:collapse;width:100%;font-size:16px;overflow-wrap:anywhere}td,th{padding:10px;text-align:left;border-bottom:1px solid #cdd8d5;vertical-align:top}th{background:#e5ece8}td:first-child{font-weight:600;width:29%}input{accent-color:#00665a}input[type=range]{display:block;width:100%}.viz-controls,.viz-row{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.form-label{flex:1 1 180px}hr{border:0;border-top:1px solid #b4c9bf}dialog{padding:0;max-width:96vw;max-height:94vh;border:0;background:white}dialog::backdrop{background:#101922dd}dialog img{width:1536px;max-width:none;cursor:zoom-out}button{font:inherit;background:#005e53;color:white;border:0;padding:6px 15px;border-radius:6px;cursor:pointer}dialog button{position:fixed;top:2vh;right:3vw}footer{padding-bottom:60px;font-size:15px}#toplink{position:fixed;right:12px;bottom:14px;background:#005e53;color:white;text-decoration:none;padding:5px 12px;border-radius:20px;font-size:14px}
+@media(max-width:850px){main{display:block;width:91%}nav{position:static;max-height:none;padding-top:16px}nav a{display:inline-block;padding:4px 8px;font-size:14px}header{padding:24px 0}td,th{padding:7px;font-size:14px}body{font-size:16px}aside,#mat-lab{padding:12px}}
+@media print{nav,#toplink,dialog,#mat-lab{display:none}main{display:block;width:100%}body{font-size:11pt;background:white}section{break-before:page}figure,tr,aside{break-inside:avoid}h2,h3{break-after:avoid}figure img{max-height:45vh;object-fit:contain}details>*{display:block}}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}.links a,button{border-radius:6px;font-size:15px}.links a{padding:4px 12px;text-decoration:none;background:#e2eee7}.links a:hover{background:#cae5dc}h1{font-size:clamp(32px,4vw,47px)}.meta,footer{color:#50656d;font-size:14px}.demo{background:#e4efeb;padding:18px;margin:24px 0;border-radius:14px;break-inside:avoid}.demo canvas{width:100%;display:block;border-radius:8px}.demo h3{margin:0 0 15px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:16px 0}.cols label{font-size:15px}.cols output{font-weight:700;float:right}.cols input{margin:0;height:32px}.demo p{font-variant-numeric:tabular-nums}.demo button{padding:7px 14px}article{overflow-wrap:anywhere}nav summary{padding:8px}dialog img{width:auto;max-width:none}header{padding-top:26px}footer{border-top:1px solid #ccd8d0;padding-top:22px}@media(max-width:540px){.demo{padding:10px}.links a{font-size:14px}.cols{gap:6px}.links{gap:6px}}@media print{.links,button,input{display:none}}.study{background:#eef3f1;border-radius:13px;padding:20px;margin:24px 0}.study figure{margin:6px 0}.study button{margin:4px 4px 4px 0}.study label{font-weight:600}.study td:first-child{width:22%}.study td,.study th{font-size:15px}.study input{min-height:30px}.formula{font-size:18px;border-left:3px solid #ba591b;padding:12px 16px;background:#fcf1dd}.study p{font-variant-numeric:tabular-nums}.study figcaption{font-size:14px}section h3 small{display:block}.study img{background:white}section .exam{background:#f2ecdf}dialog img{min-width: min(1100px,145vw)}@media(max-width:600px){.study{padding:9px}.study td,.study th{font-size:13px;padding:5px 2px}.study button{font-size:13px;padding:7px 8px}}.plate{border:1px solid #d5dfd9;padding:8px;border-radius:12px}.plate figcaption{padding:0 10px}.predict,.ear{border:1px solid #ccd9d3;border-radius:12px;padding:16px;background:#fffdf7}.predict h3,.ear h3{margin:0}.predict button,.ear button{font-size:15px;padding:5px 14px}.predict button:hover,.ear button:hover{background:#164556}.predict p,.ear p{font-size:16px}button{cursor:pointer}@media print{.predict button,.ear button{display:none}}.solve{margin-top:28px;border-top:1px dashed #9bb7ae;padding-bottom:6px}.solve input{display:block;padding:8px 12px;width:100%;max-width:270px;font:inherit;border:1px solid #7b9994;background:white;border-radius:6px;margin:6px 0 12px}.solve button,.return{padding:7px 13px;font-size:15px;margin:3px 0}.solve [role=status]{color:#005648;font-weight:600}.solve h3 small{margin-bottom:9px}.return{background:#2f5885}.plate{overflow:hidden}
+:root{--green:#00665a;--rust:#92421a}body{background:#f7f6f0;color:#202e39;font:17px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(1180px,94%);grid-template-columns:236px minmax(0,835px);gap:5%}header{padding:26px 0 28px}header>small{display:block;margin:20px 0 6px;color:var(--rust);font-size:14px;letter-spacing:.08em}h1{font-size:clamp(31px,4vw,46px);line-height:1.25;letter-spacing:-.035em}h2 span{line-height:1.7}nav a{font-size:14px;padding:4px 9px}nav summary{font-size:16px}article{min-width:0;overflow-wrap:anywhere}section{padding:28px 0 40px}.links{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 18px}.links a,.links a:visited{display:inline-block;font-size:14px;padding:5px 11px;border-radius:6px;color:var(--green);background:#e2eee7;text-decoration:none}.links a:first-child{background:var(--green);color:white}.links a:hover{background:#cae5dc;color:#153f37}.links .turn{margin-left:auto;color:#50656d;font-size:14px}.meta{margin:20px 0 0;padding:10px 0;border-top:1px solid #c8d9d1;color:#415762;font-size:14px}.grade{border-left:4px solid var(--green);background:#e1eee8;padding:11px 16px;font-weight:650}.study,.demo,.lab,#mat-lab{border-radius:12px;background:#e7f0eb}.study table{table-layout:fixed}.study label{display:block}.study button,.solve button,.predict button{cursor:pointer}footer{font-size:14px;color:#50656d}footer a:not(.links a){display:inline}footer>a{display:block!important}footer .links a{display:inline-block}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ba591b;outline-offset:3px}#toplink{font-size:14px}dialog img{max-width:none;width:auto}figure img{height:auto}
+@media(max-width:850px){main{display:block;width:91%}body{font-size:16px}nav a{padding:3px 7px;font-size:14px}header{padding:20px 0}.links .turn{display:none}td,th{font-size:14px;padding:6px}}@media(max-width:540px){.links{gap:5px}.links a,.links a:visited{padding:4px 8px;font-size:13px}.study button,.solve button{white-space:normal}.study input{min-width:0}table{max-width:100%}.solve input{box-sizing:border-box}pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}#toplink{font-size:12px}}@media print{.links,.grade,button,input{display:none!important}}
+@media(max-width:540px){.links{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.links a,.links a:visited{grid-column:span 2;text-align:center;padding:6px 1px}.links a[href^="#"]{grid-column:span 3}.links a:first-child:nth-last-child(5){grid-column:span 4}nav:not(:has(details[open])){padding-top:5px}header>small{letter-spacing:0;font-size:13px}.study td,.study th{font-size:13px}}@media print{.links{display:none}}</style><!--learn:begin--><link rel="stylesheet" href="../assets/reader.css"><!--learn:end-->
+<body id="top" data-volume="1"><main><nav><details open><summary>第 01 册　阅读目录</summary><a href="#start">01　资产结构</a>
+<a href="#uv">02　UV 展开</a>
+<a href="#normal">03　法线与光照</a>
+<a href="#pbr">04　金属度与粗糙度</a>
+<a href="#map">05　法线贴图</a>
+<a href="#chest">06　木箱与 PBR</a>
+<a href="#bake">07　高低模烘焙</a>
+<a href="#mesh">08　三角面与拓扑</a>
+<a href="#alpha">09　透明度及其他贴图</a>
+<a href="#file">10　GLB 与导入</a>
+<a href="#cost">11　性能与模型对比</a>
+<a href="#lookup">12　故障与术语速查</a>
+<a href="#ch13">13　UV 落点</a><a href="#ch14">14　纹理重复</a><a href="#ch15">15　法线解码</a><a href="#ch16">16　三角化</a><a href="#ch17">17　透明裁剪</a><a href="#ch18">18　综合练习</a></details></nav>
+<script>(()=>{const menu=document.querySelector('nav details'),small=matchMedia('(max-width:850px)');menu.open=!small.matches;small.addEventListener?.('change',()=>menu.open=!small.matches)})()</script>
+<article><header><div class="links"><a href="../index.html">全 25 册目录</a><a href="02.html">下一册</a><a href="#ch13">参数实验</a><a href="#ch18">综合练习</a><span class="turn">01 / 25</span></div><small>COCOS CREATOR 3.8　/　模型、材质与性能　·　第 01 册</small>
+<h1>3D 基础图解</h1><!--learn:begin--><div id="save-warning" hidden></div>
+<div class="book-progress" id="ai-task">
+<small>无公式小课　/　初次交付　1 / 5　 ·　<a href="../index.html">换路线</a></small>
+<h3>这个木箱是形状不对，还是花纹贴错了？</h3><p><b>现场</b>　把红星换成月亮后，木箱正面的月亮印章又瘦又长，转到侧面看，箱子轮廓仍然方正。</p><p>白模去掉花纹，只看形状。UV 像裁纸样，规定每块表面从平面图的哪里取色。把印章换成规则方格，正对箱面看，方格也变长就先查映射，方格正常再查原图。</p>
+<details class="observe" data-ref="uv"><summary>看图试一试 · 沿着红星找到展开图里那块纸样。假如把纸样压窄，箱体会跟着变窄吗？</summary><div></div>
+<details><summary>看完再揭晓</summary><p>箱体不变。若图片不动，同一宽度的箱面会把更窄的一段图案拉宽。把红星换成开篇的月亮，原理也一样。</p><a href="#uv">读插图原文 →</a></details></details>
+<div class="judgment"><small>交付判断 · 选一项，可重试</small><p><b>AI 说已把原图放大四倍，印章依旧细长。你会请它做哪组对照？</b></p><button type="button" data-answer="0" data-why="只能说明存储变化，不能解释长宽比例。">A　比较两张图的文件大小</button><button type="button" data-answer="1" data-why="三张图分别隔离轮廓、映射和图案，能决定下一步改哪里。">B　同一机位交付白模、方格版和原图版</button><button type="button" data-answer="0" data-why="其他面和碰撞范围也可能跟着变。">C　把整个箱子横向拉宽</button><p role="status" aria-live="polite"></p></div>
+<details><summary>看返工示例，复制完整任务单</summary>
+<blockquote id="brief">目标　把木箱正面的红星换成月亮印章。给我原图，以及同机位白模、方格、成品三张图和开合录像。交付装模型的 GLB 文件及外部依赖清单，保留锁扣与木纹。<br>复查　固定箱体尺寸，先给正视方格图。修完后再贴回印章，确认它没有变形，箱角的木纹也能接上。<br>验收　白模里看轮廓，棋盘看拉伸，转动灯光看凹凸。若只要换图案，别让 AI 顺便重建箱体。<br>请先确认可用工具与输入文件。把实测结果、推断和待验证事项分开列出。</blockquote>
+<button id="copy-task" type="button">复制任务单</button> <small id="copy-status" role="status"></small></details>
+<details class="bridge"><summary>换成月亮礼盒这一关，你会怎么验？</summary>
+<p>先把礼盒去色。只剩轮廓时看不出盖缝，就请 AI 在同一距离补出结构。若只有月亮歪，单独退回贴图。交新旧版时不要顺便改变碰撞范围。</p><a href="../first-game.html#checks">回到整关验收 →</a></details>
+<p class="go-on"><a href="../chapters/07.html#ai-task">下一课 · 07 镜头遮挡 →</a><a href="../start.html">回到纸盒实验</a></p>
+<b>学习记录</b><p id="progress-copy"></p><progress id="progress-bar" aria-label="全册已读进度"></progress>
+<div id="retry"></div><p><a id="resume-here" href="#start">选读正文</a><a id="guided"></a></p>
+<small>小课按交付判断单独计分。以下正文、软件步骤和计算题都可选读。节末可标记已读。</small>
+<div class="related">相关章节　<a href="#start">1 · 资产结构</a><a href="#uv">2 · UV 展开</a><a href="#chest">6 · 木箱与 PBR</a><a href="#file">10 · GLB 与导入</a></div></div><!--learn:end-->
+<h3>从一块木头到游戏里的宝箱</h3>
+<p>假设你拿到一个 AI 生成的 GLB 宝箱。木板上有纹路，铜锁会反光。哪些细节来自模型本身？哪些来自图片？把灯移到另一边，哪些地方应该跟着变？</p>
+<p>先看轮廓，再看表面，最后移动光源。沿着这三步，你就能把一个模型拆开来看。</p>
+<b>看图提示</b>　点击插图可查看原尺寸。按 Esc 或点击图片关闭。查术语可用 ⌘ F 或 Ctrl F。<div class="meta">18 步讲解　·　13 幅图　·　6 个实验　·　5 道预测题　·　5 道计算题</div></header>
+
+<section id="start"><h2><span>第 1 步　资产结构</span>一件 3D 资产里有什么？</h2>
+<p>把宝箱所有贴图都拿掉，套上一层统一的白色材质，得到常说的<b>白模</b>。这时还能看到箱盖的弧度、锁扣的轮廓。木纹消失了，说明木纹可能来自贴图。“裸模”的用法因团队而异，交接时最好说清是否含 UV、材质、骨骼和动画。</p>
+<table><tr><th>组成</th><th>在宝箱上负责什么</th></tr>
+<tr><td>网格 Mesh</td><td>顶点 Vertex 记录位置，边 Edge 连接顶点，面 Face 围出表面。网格决定箱体的形状。</td></tr>
+<tr><td>UV 坐标</td><td>告诉引擎，锁扣中心应该去每张贴图的哪里取数据。</td></tr>
+<tr><td>纹理 Texture</td><td>储存颜色、方向或数值。图片中的一个采样单元叫纹素 Texel。</td></tr>
+<tr><td>材质 Material</td><td>选定着色方式，指定用哪些贴图、金属度系数和粗糙度系数。</td></tr>
+<tr><td>着色器 Shader</td><td>在 GPU 上运行的程序。计算表面朝向、光照、反射和最终颜色。</td></tr>
+<tr><td>节点与动画</td><td>箱盖可作为子节点，绕铰链旋转。柔软的人物常用骨骼 Skeleton 带动网格，蒙皮 Skinning 的权重决定每个顶点受各根骨骼影响的比例。</td></tr></table>
+<aside>在 Cocos 中查看静态物件时，先找到节点的 MeshRenderer（网格渲染器），看它引用了哪个 Mesh 和哪些 Material，再打开材质找贴图和参数。</aside>
+</section>
+<section id="uv"><h2><span>第 2 步　UV 展开</span>木块正面的星星怎么贴上去？</h2>
+<p>把一个纸盒沿着几条边剪开、摊平。现在能在平面上给它的每个面画图了。做 UV 展开（Unwrap）时，模型仍保持三维形状，软件另外记录一份二维排布。</p>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="木块正面红星、右面蓝圆、顶面绿三角与展开图逐一对应。" src="../assets/images/01/01.png"><figcaption><b>图 01</b>　试着只把右图的蓝圆涂成黄色。折回去后，只有木块右侧的圆变黄，正面的红星不变。</figcaption></figure>
+<h3>U 和 V 是图片上的横、纵坐标</h3>
+<p>模型用 X、Y、Z 表示三维位置。贴图常用 0 到 1 的 U、V 表示相对位置。以左上角为原点，U 向右、V 向下，<b>（0.25，0.5）</b>在图宽的四分之一、图高的一半。换成 1024 × 1024 的图片，大约在（256，512），换成 2048 图就在（512，1024）。图案仍在原处。只有新图本身包含更多细节，才有机会变清晰。单纯放大原图不会找回细节。不同软件的 V 轴方向可能不同。</p>
+<p>一个三角形的三个角各有 UV。GPU 渲染三角形内部时，会根据三个角的 UV 插值，算出当前像素该到哪里采样。沿剪开的边，同一个空间位置可能对应两处 UV，导出时会拆成多个渲染顶点。</p>
+<h3>怎么看 AI 生成的 UV 好不好？</h3>
+<p>把黑白棋盘格暂时当成颜色贴图。正对表面看，格子变成长条说明发生拉伸，在同一方格图、相同观察角度和相同实物比例尺下，脸上的格子比鞋底大很多，说明脸部分到的纹理精度可能不够。分开的每一块叫 <b>UV 岛</b>。看岛之间是否留了防串色的间距、有没有浪费大片空间。镜像部位可以有意重叠，但想单独画一侧伤疤时就要分开。</p>
+</section>
+<section id="normal"><h2><span>第 3 步　法线与光照</span>为什么白球也有明暗？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="平板上方的箭头竖直，球面箭头从球心方向向外发散。" src="../assets/images/01/02.png"><figcaption><b>图 02</b>　绿色箭头是法线。把手掌摊平，拇指垂直竖起。手掌倾斜时，拇指也跟着转。</figcaption></figure>
+<p><b>法线 Normal</b> 表示表面在某个点的朝向。几何法线垂直于局部表面。计算光照时通常把方向向量的长度设为 1。如果 Y 轴朝上，水平桌面向上的法线就是（0，1，0）。</p>
+<p>想象灯在球的正上方。球顶正对灯，球侧面几乎擦着光线。即便球是纯白色，球顶也会比侧面亮。</p>
+<aside><b>读懂一个光照公式</b>　最简单的直接漫反射方向因子为 max(0, N · L)。N 是法线，L 从表面指向光源。两个单位向量的夹角为 0°、60°、90° 时，这一项分别是 1、0.5、0。实际画面还会受到环境光、反射和阴影影响。</aside>
+<h3>为什么 Blender 的平滑着色不会增加面数？</h3>
+<p>平面着色（Flat）让同一三角面的各处使用相同的面法线，容易看出棱角。平滑着色（Smooth）在顶点法线之间插值，让亮度连续变化。把模型放大看外边缘，原有的折线还在。箱子的硬边可以保留法线断开，球体则适合平滑过渡。</p>
+</section>
+<section id="pbr"><h2><span>第 4 步　金属度与粗糙度</span>同样的橙色，为什么一个像塑料，一个像铜？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="两排橙色球，非金属在上、金属在下，粗糙度从左向右增加。" src="../assets/images/01/03.png"><figcaption><b>图 03</b>　先横着看窗框的倒影怎样变模糊，再竖着看窗框反射的颜色。光滑塑料也能映出清楚的窗框。</figcaption></figure>
+<p><b>金属度 Metallic</b> 决定怎样使用基础颜色。普通非金属通常取 0，基础颜色主要决定漫反射颜色，高光常接近光源颜色。裸金属通常取 1，基础颜色主要为镜面反射着色。油漆盖住铁皮时按油漆处理，露出的铁才按金属处理。交界处或混合区域可以出现中间值。</p>
+<p><b>粗糙度 Roughness</b> 决定微小表面的朝向有多分散。抛光表面反射集中，能看清窗框。磨砂表面把光分散到更多方向，窗框逐渐糊成一团亮斑。0 接近理想光滑，1 很粗糙。粗糙度决定反射的清晰程度，不能直接当成亮度开关。</p>
+<h3>动手试一试</h3>
+<p>先关掉纹路，把粗糙度从低调到高。再打开纹路并左右拖动光源。最后切到「只看法线 RGB」，这时移动灯光不会改变法线图本身。</p>
+<div id="mat-lab">
+<canvas width="640" height="288" style="display:block;width:100%" aria-label="相同底色的两个球，左侧非金属，右侧金属"></canvas>
+<div style="display:flex;text-align:center"><span style="flex:1">非金属 · 0</span><span style="flex:1">金属 · 1</span></div>
+<hr>
+<div class="viz-controls">
+<label class="form-label">光源方向　<output></output><input class="form-range" type="range" min="-85" max="85" value="-42"></label>
+<label class="form-label">粗糙度　<output></output><input class="form-range" type="range" min="0" max="100" value="32"></label>
+</div>
+<div class="viz-row">
+<label class="form-check"><input type="checkbox" class="form-check-input" checked><span class="form-check-label">纹路法线贴图</span></label>
+<label class="form-check"><input type="checkbox" class="form-check-input"><span class="form-check-label">只看法线 RGB</span></label>
+</div>
+</div>
+
+<script>
+(()=>{
+const root=document.getElementById('mat-lab'),ctx=root.querySelector('canvas').getContext('2d'),[light,rough,bump,raw]=root.querySelectorAll('input'),out=root.querySelectorAll('output')
+const {sin,cos,sqrt,max,pow,hypot}=Math
+function paint(){
+const a=light.value*Math.PI/180,r=rough.value/100
+out[0].value=light.value+'°';out[1].value=r.toFixed(2)
+const lx=.9165*sin(a),lz=.9165*cos(a),h=hypot(lx,.4,1+lz),p=4+500*(1-r)**5
+const im=ctx.createImageData(640,288),d=im.data,base=[.72,.29,.074]
+for(let j=0;j<288;j++)for(let i=0;i<320;i++){
+let x=(i-159.5)/134,y=(143.5-j)/134,z=sqrt(1-x*x-y*y)
+if(!z)continue
+let u=Math.atan2(x,z),v=Math.asin(y),t=36*v+2*sin(6*u)
+let b=bump.checked?.19*cos(t)+.05*cos(3*t):0,c=bump.checked?.06*cos(t)*cos(6*u):0
+let k=1/hypot(1,b,c),X=(x+c*cos(u)-b*y*sin(u))*k,Y=(y+b*cos(v))*k,Z=(z-c*sin(u)-b*y*cos(u))*k
+let nl=max(0,X*lx+Y*.4+Z*lz),nh=max(0,(X*lx+Y*.4+Z*(1+lz))/h)
+let spec=pow(nh,p)*(p+8)/8*nl,sky=2*Y*Z
+let env=.045+.45*(sky+1)/2+.65*(1-r)*Math.tanh(sky/(.05+r))*.34+.6*pow(max(0,1-Z),4)
+for(let m=0;m<2;m++){
+let q=(j*640+i+320*m)*4
+for(let n=0;n<3;n++){
+let val=m?base[n]*(env+spec):base[n]*(.14+.85*nl)+.04*(spec+env)
+d[q+n]=raw.checked?127.5*(1+[c,b,1][n]*k):255*pow(val/(.85+val),.4545)
+}
+d[q+3]=255
+}}
+ctx.putImageData(im,0,0)
+}
+root.oninput=paint;paint()
+})()
+</script>
+<figcaption>教学演示采用简化光照计算，帮助观察变量变化。球体与图 03 的布光不同，实际效果以引擎渲染为准。</figcaption>
+<h3>给材质一个起点</h3>
+<p>试着在同一个球上依次设置下面的值，保持环境和灯光不变。数值供练习，具体外观还要结合基础颜色和环境反射调整。</p>
+<table><tr><th>材质</th><th>金属度</th><th>粗糙度</th></tr><tr><td>抛光铜</td><td>1</td><td>0.15</td></tr><tr><td>磨砂铜</td><td>1</td><td>0.60</td></tr><tr><td>亮面塑料</td><td>0</td><td>0.20</td></tr><tr><td>原木</td><td>0</td><td>0.70</td></tr><tr><td>石头、布料</td><td>0</td><td>0.85～0.95</td></tr></table>
+</section>
+<section id="map"><h2><span>第 5 步　法线贴图</span>两个三角形，能画出一面砖墙吗？</h2>
+
+<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="找第一排砖的下边缘。三图砖缝在相同位置。中图平坦区朝外，四边分别倾斜。右图用同一组方向做简化明暗演示，未做色彩管理。" src="../assets/images/01/04.svg"><figcaption><b>图 04</b>　找第一排砖的下边缘。三图砖缝在相同位置。中图平坦区朝外，四边分别倾斜。右图用同一组方向做简化明暗演示，未做色彩管理。</figcaption></figure>
+<p>只贴左图，灯光会把整块平面当作同一个朝向。再接上中图，着色器就可以让砖缝两侧参与光照计算的方向向不同侧倾斜。灯从左移到右，向光的一侧跟着改变。<b>几何平面仍然是平的。</b>侧看轮廓不会凸起，碰撞体也不会长出砖缝。</p>
+<h3>蓝紫色藏着什么？</h3>
+<p>常见的切线空间法线贴图（Normal Map）把局部方向 X、Y、Z 分别存入红、绿、蓝通道。可以把切线空间想成贴在模型上的小坐标系，前两条轴沿表面，第三条轴指向表面外侧。原本的朝外方向在这套坐标里是（0，0，1）。</p>
+<p>把 −1 到 1 映射到 0 到 255，0 就在 128 附近，1 对应 255。因此没有偏转的地方接近 <b>RGB（128，128，255）</b>。红绿变化表示朝不同方向倾斜。法线图里的蓝色不会把红砖染蓝。</p>
+<aside><b>粗糙度和法线怎么区分？</b> 把砖面从磨砂换成上釉，主要调粗糙度。想让一条刻痕两边出现不同的亮暗，改法线。想从侧面看见伸出墙外的砖块，就要改网格。</aside>
+</section>
+<section id="chest"><h2><span>第 6 步　木箱与 PBR</span>四张图如何共同描述一把铜锁？</h2>
+
+<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="同一木板、铁条、黄铜铆钉与锁扣。基础色未画高光。裸金属在金属度图里为白，AO 只示意接触处的遮蔽。" src="../assets/images/01/05.svg"><figcaption><b>图 05</b>　同一木板、铁条、黄铜铆钉与锁扣。基础色未画高光。裸金属在金属度图里为白，AO 只示意接触处的遮蔽。</figcaption></figure>
+
+<table><tr><th>贴图</th><th>从同一个 UV 位置读到的含义</th></tr>
+<tr><td>基础颜色<br>Base Color</td><td>记录木纹、油漆、金属的基础色。也常见 Albedo 这个名称。检查时移动灯光，留意有没有亮斑固定在物体上。</td></tr>
+<tr><td>金属度<br>Metallic</td><td>黑色为非金属，白色为金属。木板黑，裸露铜锁白。</td></tr>
+<tr><td>粗糙度<br>Roughness</td><td>黑色光滑，白色粗糙。常被手摸的锁扣可以比旧木板更光滑。</td></tr>
+<tr><td>环境遮蔽<br>AO</td><td>Ambient Occlusion。白色表示环境光较少受阻，缝隙偏黑代表四周遮挡多。烘焙 AO 固定在模型表面，实时投影则会随灯光移动。</td></tr></table>
+<h3>PBR 到底做了什么？</h3>
+<p><b>Physically Based Rendering，基于物理的渲染</b>，用光学规律近似计算材质在当前灯光和观察角度下的表现。着色器根据法线、光源方向、观察方向和材质数据，计算漫反射与镜面反射，并考虑环境照明和遮挡。</p>
+<p>能量守恒约束表面可以反射多少入射光。菲涅尔效应（Fresnel）解释了为什么沿桌面斜看，常常比正面看更容易看到倒影。微表面模型（Microfacet）则用统计方式描述细小表面的方向分布，粗糙度就参与了这个计算。</p>
+<p>如果整枚金币都是同样的抛光金属，用统一的颜色、金属度和粗糙度就能做 PBR。等你想表现边缘磨损或局部锈斑，再用贴图让参数随位置变化。</p>
+<h3>为什么下载的文件里只有一张 ORM？</h3>
+<p>灰度值只需要一个通道。常见的 ORM 打包将 <b>R 存 AO，G 存粗糙度，B 存金属度</b>。例如（255，51，255）按 255 归一化后，表示 AO 为 1、粗糙度为 0.2、金属度为 1，符合一块较光滑且无遮挡的金属。</p>
+<p>glTF 的金属粗糙度纹理用 G 和 B，AO 另有引用，可以共用这张图的 R 通道。若材质没有引用 AO，空闲的 R 不一定存了遮蔽信息。不同来源的打包规则也可能不同。</p>
+<aside><b>导入检查</b>　基础色和常规自发光颜色图按 sRGB 解码。法线、金属度、粗糙度、AO 和 ORM 按线性数据读取。颜色转换会改变数值，误用在法线上会把方向也改掉。</aside>
+</section>
+<section id="bake"><h2><span>第 7 步　高低模烘焙</span>怎样把盾牌的雕花留在低模上？</h2>
+
+<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="比较中、右两块盾牌。两者外圈是完全相同的十二边形。右图以亮暗模拟凸纹，不能把边缘变圆。" src="../assets/images/01/06.svg"><figcaption><b>图 06</b>　比较中、右两块盾牌。两者外圈是完全相同的十二边形。右图以亮暗模拟凸纹，不能把边缘变圆。</figcaption></figure>
+<ol><li><b>做高模 High Poly。</b> 雕出叶脉、花纹和小划痕。</li><li><b>做低模 Low Poly。</b> 保留圆盾外圈、厚度和中央大凸起，给低模展开 UV。</li><li><b>烘焙 Bake。</b> 对齐两个模型，按低模 UV 查找对应的高模表面，把朝向差异写入法线图。接触遮蔽也可以另烘焙成 AO。</li><li><b>在游戏里验证。</b> 给低模接上法线图，移动灯光检查花纹是否正确，再从侧面检查轮廓。烘焙和渲染的切线空间、三角划分应保持一致。</li></ol>
+<p>法线图省下了细花纹的几何成本，同时需要显存与纹理采样。小道具缩到实际游戏尺寸后，如果开关法线图都看不出区别，可以测试省掉这张图。</p>
+</section>
+<section id="mesh"><h2><span>第 8 步　三角面与拓扑</span>为什么 6 个面会变成 12 个？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="立方体每个四边面沿橙色对角线拆成两个三角形。" src="../assets/images/01/07.png"><figcaption><b>图 07</b>　右边只画出了看得见的三个面，背后的三个面也同样拆分。整个立方体共有 12 个三角面。</figcaption></figure>
+<p>四边面（Quad）便于沿着规则环线选取和编辑。游戏实时渲染通常把网格拆成三角面（Triangle）。如果全是四边面，25,000 个四边面通常变成 50,000 个三角面。比较 Tripo 和 PolyGen 时，应在导入后统一按三角面统计。</p>
+<p><b>拓扑 Topology</b> 描述顶点、边和面的连接方式。做角色时，把肘部弯到 90° 看看轮廓会不会塌陷。关节附近要有合适的环线，也要检查蒙皮权重。单看四边面占比无法预测变形质量。</p>
+</section>
+<section id="alpha"><h2><span>第 9 步　透明度及其他贴图</span>树叶边缘必须逐齿建模吗？</h2><p>本册把用作遮罩的 Alpha 记为不透明度 α。0 表示完全透明，1 表示完全不透明。裁剪时还需要指定保留阈值。</p>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="绿色枫叶、黑白透明度图以及裁剪后露出棋盘格背景的叶片。" src="../assets/images/01/08.png"><figcaption><b>图 08</b>　棋盘格代表透明区域。网格仍是矩形，真正画到屏幕上的部分沿着叶片边缘结束。</figcaption></figure>
+<p><b>不透明度 Alpha / Opacity</b> 可以单独存，也可以放在颜色图的 A 通道。透明裁剪（Alpha Test）把低于阈值的像素丢弃，适合叶片、草和铁丝网。半透明混合（Alpha Blend）按不透明度 α 与背景混色，适合烟雾，需要留意绘制顺序和多层重叠开销。</p>
+<h3>还有哪些贴图？</h3>
+<table><tr><th>名称</th><th>用途和区别</th></tr>
+<tr><td>自发光 Emissive</td><td>让机器人的眼睛在暗处仍然亮。Bloom 负责周围的光晕。想让墙面也被照亮，通常还要加光源或使用支持发光贡献的全局光照。</td></tr>
+<tr><td>高度 Height<br>置换 Displacement</td><td>高度图记录相对高低。用它生成法线或视差效果时，轮廓仍可不变。用它真正移动顶点时，足够密的网格可以表现起伏的山脊。</td></tr>
+<tr><td>高光 Specular<br>光滑度 Glossiness</td><td>另一类材质工作流用高光颜色或强度描述镜面反射。常见光滑度约等于 1 减粗糙度，转换前检查来源约定。</td></tr>
+<tr><td>光照图 Lightmap</td><td>把静态场景的光照预先算好。常用第一套 UV0 贴材质，第二套 UV1 存烘焙光照坐标，通常要求各岛不重叠并留边。</td></tr>
+<tr><td>环境图 Environment Map</td><td>用 HDR 全景图或 Cubemap 记录四周环境。IBL（基于图像的光照）用它提供环境照明与反射。金属发黑时要检查有没有可反射的环境。</td></tr></table>
+</section>
+<section id="file"><h2><span>第 10 步　GLB 与导入</span>拿到一个 GLB，里面有什么？</h2>
+<p><b>glTF（GL Transmission Format）</b> 是面向实时渲染的 3D 资产传输格式。分离式的 .gltf 常由 JSON 描述节点、网格和材质关系，外部 .bin 保存数据，PNG 等图片保存贴图。<b>.glb</b> 是它的二进制容器形式，有文件头、JSON 块和可选的二进制块，通常能把模型与贴图装进一个文件，也允许引用外部资源。</p>
+<p>GLB 可以包含位置、索引、UV、法线、切线、材质、节点、骨骼、蒙皮和动画。文件扩展名无法保证这些内容都存在，也无法保证目标引擎支持全部材质扩展。</p>
+<table><tr><th>格式</th><th>什么时候用</th></tr>
+<tr><td>.blend</td><td>在 Blender 中保留可编辑源工程、修改器和制作过程。</td></tr>
+<tr><td>.fbx</td><td>常用于游戏模型、骨骼与动画交换。导入后核对比例、轴向和材质。</td></tr>
+<tr><td>.obj</td><td>交换简单静态几何、UV 和法线，材质常通过配套 MTL 描述。</td></tr>
+<tr><td>.gltf / .glb</td><td>交换标准 PBR 资产。前者便于查看结构，后者便于整体传输。</td></tr>
+<tr><td>.stl</td><td>常见于 3D 打印，主要描述几何表面。</td></tr></table>
+<h3>第一次在 Cocos 中检查模型</h3>
+<ol><li>保留原始 GLB，在 Blender 中检查模型比例、朝向、接缝和实际三角数。要修改时另存 .blend，确保外部贴图也一并保存。</li><li>按目标 Creator 版本支持的流程导入。先套简单白色材质，检查轮廓、破面与法线，再接回贴图。</li><li>以 Creator 3.8 的 <b>builtin-standard</b> 为例，逐项核对 albedoMap、normalMap、normalStrength、粗糙度和金属度系数。贴图数值会受材质系数影响，例如金属度系数为 0 时，白色金属区域也可能表现为非金属。</li><li>固定相机，移动主光源。换一个有清楚明暗区分的环境看反射。最后用游戏中的实际镜头距离复查。</li></ol>
+</section>
+<section id="cost"><h2><span>第 11 步　性能与模型对比</span>面数低，游戏就一定更流畅吗？</h2>
+<p>一个 2,000 面、8 个材质、带多张大贴图和实时阴影的模型，可能比一个 5,000 面、1 个材质的简单模型更慢。要分开看几何、纹理、绘制提交和像素开销。</p>
+<h3>先算一张贴图的显存</h3>
+<p>未压缩 RGBA8 每个像素 4 字节。1024 × 1024 × 4 字节约为 4 MiB。边长翻倍，像素数变成四倍。下表不含 Mipmap，也未计 GPU 纹理压缩。</p>
+<table><tr><th>正方形边长</th><th>1 张</th><th>3 张</th><th>5 张</th></tr>
+<tr><td>256</td><td>0.25 MiB</td><td>0.75 MiB</td><td>1.25 MiB</td></tr><tr><td>512</td><td>1 MiB</td><td>3 MiB</td><td>5 MiB</td></tr><tr><td>1024</td><td>4 MiB</td><td>12 MiB</td><td>20 MiB</td></tr><tr><td>2048</td><td>16 MiB</td><td>48 MiB</td><td>80 MiB</td></tr><tr><td>4096</td><td>64 MiB</td><td>192 MiB</td><td>320 MiB</td></tr></table>
+<p>Mipmap 是一系列逐级缩小的纹理，用于远处采样，能减少闪烁。完整链通常多占约三分之一。PNG 的磁盘大小不能代表显存，构建后还要看 ASTC、ETC2 等实际 GPU 格式和设备支持。</p>
+<h3>按游戏镜头分配资源</h3>
+<ul><li><b>远处的小道具</b>　从 256～512 的颜色图、Unlit（无光照）或简单光照试起。若把阴影直接画进颜色图，要留意动态光照下的冲突。</li><li><b>普通角色与建筑</b>　从 512～1024 试起，按需要加入法线、AO 或打包参数图。</li><li><b>主角和近景展示</b>　从 1024～2048 与完整 PBR 试起。以上是实验起点，不是项目验收标准。</li></ul>
+<p>Draw Call 是一次绘制调用。材质、子网格、阴影和渲染通道都可能影响次数。批处理（Batching）与 GPU 实例化（Instancing）可在条件合适时减少提交。LOD 根据观看距离或屏幕占比切换细节。树叶即便只有两个三角形，层层叠放也会重复处理大量像素。</p>
+<h3>对比 Tripo 与 PolyGen 时怎么测？</h3>
+<p>选同一张参考图、相近的实际三角数、相同贴图预算，用同一台设备、同一场景和镜头分别测试。保留原始输出与手工修复后两份记录。</p>
+<ol><li>白模转一圈，检查背面、薄片、穿插、破面和轮廓。记录三角数、顶点数、材质与子网格数。</li><li>检查 UV 棋盘格和每张贴图。木头、铜锁能否分区？金属度图是不是整张纯黑？颜色里有没有固定投影？</li><li>切换法线图并移动灯光。确认刻痕、砖缝方向正确，检查法线约定与切线。角色再做屈膝、抬臂测试。</li><li>记录导入修复耗时、纹理显存、Draw Call 和真机帧时间。单个近景与多个同屏分别测，比较玩家实际能看到的差别。</li></ol>
+</section>
+<section id="lookup"><h2><span>第 12 步　故障与术语速查</span>看到问题，先查哪里？</h2>
+<table><tr><th>现象</th><th>优先排查</th></tr>
+<tr><td>图案被拉长或串色</td><td><a href="#uv">UV</a> 的拉伸、重叠、岛边距与 Mipmap。</td></tr>
+<tr><td>移动灯光，亮斑钉死不动</td><td><a href="#chest">Base Color</a> 是否画入了灯光，或使用了无光照材质。</td></tr>
+<tr><td>凹槽看起来向外鼓</td><td><a href="#map">Normal Map</a> 的线性读取、切线空间与绿色通道方向约定。</td></tr>
+<tr><td>铜锁像塑料或全黑</td><td><a href="#chest">ORM</a> 通道、金属度系数、环境反射与 IBL。</td></tr>
+<tr><td>整件物品像打了蜡</td><td><a href="#pbr">Roughness</a> 数值以及是否误用了光滑度图。</td></tr>
+<tr><td>轮廓仍然有棱角</td><td><a href="#normal">平滑着色</a> 只影响光照。检查网格和 LOD。</td></tr>
+<tr><td>树叶带着方形底色</td><td><a href="#alpha">Alpha</a> 通道是否存在，材质是否启用了裁剪与适当的阈值。</td></tr>
+<tr><td>文件小，显存却很高</td><td><a href="#cost">纹理分辨率</a>、运行时压缩格式、Mipmap 和重复资源。</td></tr></table>
+<h3>合上答案，自己试一遍</h3>
+
+<details><summary>只把木箱的铜锁改成磨砂铜，先改哪张图？</summary>提高粗糙度图中锁扣区域的值。裸铜仍是金属，金属度保持接近 1。观察环境倒影是否变模糊。</details>
+
+<details><summary>宝箱从侧面看没有凸出的锁扣，增强法线有用吗？</summary>法线只能改变受光效果。要看见凸出的轮廓，应该在网格中做出锁扣的厚度。</details>
+
+<details><summary>换成同样排布的 2K 贴图，原来的 UV 要重做吗？</summary>不用。相对坐标没变。如果从 1K 升到 2K，相同格式下纹理内存约变成四倍。</details></section>
+<section id="ch13"><h2><span>第 13 步　UV 落点</span>木箱上的铜锁取到了哪一列颜色？</h2><p>沿着铜锁中心画一条水平切线，先只看贴图的一行。把这一行等分成与像素列数相同的格子，第 0 格从最左边开始。</p>
+<p class="formula">列号 = 向下取整(U × 纹理宽度)，U 先换成 0 到 1 的小数</p><p>实验按点采样并把每格的左边界归到本格。U=1 会遇到包裹规则，暂时不取。实际开启双线性过滤后，最终颜色还可能来自相邻的纹素。</p><h3>动手试一试</h3><p>固定宽度 1024，把 U 从 25% 调到 75%。再把宽度减半，铜锁在模型上的位置会变吗？</p>
+<div class="study" data-units='["横坐标 U %","纹理宽度像素","从零起算的列号"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为横坐标 U %。绿点按当前纹理宽度像素计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。只标滑块能选到的采样点，不跨跳变连线。</figcaption></figure><div class="cols"><label>横坐标 U % <output></output><input type="range" min="0" max="99" value="25" step="1"></label><label>纹理宽度像素 <output></output><input type="range" min="128" max="2048" value="1024" step="128"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>横坐标 U %</th><th>纹理宽度像素</th><th>从零起算的列号</th></tr></thead><tbody></tbody></table></div>
+<details><summary>第 0 列的中心是否就在 U=0？</summary><p>中心在 0.5/宽度。落在边界时要留意过滤和重复采样，尤其是把多个 UV 岛塞进同一张图时。</p></details></section>
+<section id="ch14"><h2><span>第 14 步　纹理重复</span>同样一张木纹，为什么长木板上纹理被拉长？</h2><p>把一张木纹从 U=0 铺到 U=1，图案刚好出现一次。若纹理允许重复，把终点改到 U=4，就会出现四次相同图案。</p>
+<p class="formula">单个图案长度 = 木板全长 ÷ 完整重复次数</p><p>想让两块不同长度的板子保留相同的木纹尺度，就让重复次数随长度成比例变化。模型缩放与 UV 数值是独立数据。</p><h3>动手试一试</h3><p>对照 200 厘米重复 4 次与 300 厘米重复 6 次。注意相同花纹宽度不代表接缝一定对齐。</p>
+<div class="study" data-units='["板长厘米","沿长度重复次数","每段木纹厘米"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为板长厘米。绿线按当前沿长度重复次数计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>板长厘米 <output></output><input type="range" min="20" max="400" value="200" step="10"></label><label>沿长度重复次数 <output></output><input type="range" min="1" max="10" value="4" step="1"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>板长厘米</th><th>沿长度重复次数</th><th>每段木纹厘米</th></tr></thead><tbody></tbody></table></div>
+<details><summary>图案拉成一片颜色该先查哪里？</summary><p>检查超出 0 到 1 时是否采用边缘夹紧。再检查图集是否允许整图平铺，否则会把别的图案一起卷进来。</p></details></section>
+<section id="ch15"><h2><span>第 15 步　法线解码</span>一张偏蓝的图片怎样表示方向？</h2><p>用 8 位无符号纹理存方向时，需要把负一到正一映射到零到一。读取后把范围拉宽两倍，再减一，就能恢复正负方向。</p>
+<p class="formula">切线 X = (2 × 红通道/255 − 1) × 倍率</p><p>此处只看切线空间的横向分量，保留到归一化之前。蓝通道通常偏亮，是因为许多表面方向接近局部正 Z。把数据当底色做颜色转换会改变解码结果。</p><h3>动手试一试</h3><p>比较码值 127 和 128，留意横向分量从微负变微正，整条法线并未反向。再把倍率设为零，观察正负两端。</p>
+<div class="study" data-units='["红通道码值","分量倍率 %","缩放后切线 X"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为红通道码值。绿线按当前分量倍率 %计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>红通道码值 <output></output><input type="range" min="0" max="255" value="128" step="1"></label><label>分量倍率 % <output></output><input type="range" min="0" max="100" value="100" step="5"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>红通道码值</th><th>分量倍率 %</th><th>缩放后切线 X</th></tr></thead><tbody></tbody></table></div>
+<details><summary>中性法线的红色为何很难正好等于零分量？</summary><p>255 的一半是 127.5，整数码值只能近似。单个分量不能独自代表完整单位法线，仍需组合其他分量并按着色器要求处理。</p></details></section>
+<section id="ch16"><h2><span>第 16 步　三角化</span>五百个四边面为什么不能直接算五百个三角面？</h2><p>对一块没有孔洞的平面简单多边形，从一条合法对角线切下三角形，剩余边数减少一。切到最后三个点，就得到边数减二个三角形。</p>
+<p class="formula">三角形总数 = (每面边数 − 2) × 同类面数</p><p>实验不插入新顶点。非平面四边形沿不同对角线切开时，虽然数量相同，表面形状和高光也可能不同。</p><h3>动手试一试</h3><p>先试三边、四边和六边，再固定边数改变面数。核对导出统计是否包含隐藏零件。</p>
+<div class="study" data-units='["单个多边形边数","同类面数量","拆分后三角面"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为单个多边形边数。绿线按当前同类面数量计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>单个多边形边数 <output></output><input type="range" min="3" max="12" value="4" step="1"></label><label>同类面数量 <output></output><input type="range" min="10" max="1000" value="500" step="10"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>单个多边形边数</th><th>同类面数量</th><th>拆分后三角面</th></tr></thead><tbody></tbody></table></div>
+<details><summary>四边形是不是永远更浪费？</summary><p>四边形便于布线和变形。评估实时成本应看最终三角化结果、顶点属性与绘制方式。</p></details></section>
+<section id="ch17"><h2><span>第 17 步　透明裁剪</span>树叶贴图的阈值改变了什么？</h2><p>把不透明度 α 当成一组考试分数。达到阈值的片元留下，低于阈值的丢弃。先假定矩形里的 Alpha 在 0 到 1 之间连续均匀分布，便于计算。</p>
+<p class="formula">均匀分布假设下，保留数量期望 = 覆盖数 × (1 − 阈值)</p><p>真实贴图可能绝大部分只有全透明和全不透明。这时调节中间阈值主要改变叶缘。裁剪也不能自动省去已经执行的采样。</p><h3>动手试一试</h3><p>记录 40% 和 80% 的结果。再设想一张只有黑白两色的遮罩，解释为什么结果未必沿直线变化。</p>
+<div class="study" data-units='["裁剪阈值 %","叶片矩形覆盖像素","预计保留像素"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为裁剪阈值 %。绿线按当前叶片矩形覆盖像素计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>裁剪阈值 % <output></output><input type="range" min="0" max="100" value="40" step="5"></label><label>叶片矩形覆盖像素 <output></output><input type="range" min="100" max="10000" value="2000" step="100"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>裁剪阈值 %</th><th>叶片矩形覆盖像素</th><th>预计保留像素</th></tr></thead><tbody></tbody></table></div>
+<details><summary>阈值能代替半透明玻璃吗？</summary><p>不能。裁剪决定保留还是丢弃，玻璃需要计算透过背景的颜色贡献。</p></details></section>
+<section id="ch18"><h2><span>第 18 步　综合练习</span>检查宝箱的贴图与网格</h2><p>把木板、金属件和透明装饰逐项拆开算。先写下单位，再判断题目要的是纹理坐标、真实尺寸还是渲染数量。</p><p>先独立计算，再核对答案。百分数直接填数字，整数答案请填准确值，非整数建议保留四位小数，允许约 0.5% 的相对误差。「载入实验」会重置对应图表，并填入本题条件。提交记录保存在当前浏览器，最近一次提交计分，可在总目录导出备份。</p><p class="grade" role="status"></p>
+<div class="solve" data-values="75,512"><h3><small>1 / 5　UV 落点</small>铜锁中心落在从零起算的哪一列？</h3><!--learn:begin--><p class="given">本题采用　列号 = 向下取整(U × 纹理宽度)，U 先换成 0 到 1 的小数。</p><!--learn:end--><p>横坐标 U % = 75　·　纹理宽度像素 = 512</p><label>从零起算的列号 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>把 75% 写成 0.75，再乘 512。这里要求列索引，不需要给结果加一。</p></details></div>
+<div class="solve" data-values="240,6"><h3><small>2 / 5　纹理重复</small>一块长板上的每段木纹有多长？</h3><!--learn:begin--><p class="given">本题采用　单个图案长度 = 木板全长 ÷ 完整重复次数。</p><!--learn:end--><p>板长厘米 = 240　·　沿长度重复次数 = 6</p><label>每段木纹厘米 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>把 240 厘米均分成六段。若另一块板长 120 厘米，设成三次重复就能保持同样的纹理尺度。</p></details></div>
+<div class="solve" data-values="204,50"><h3><small>3 / 5　法线解码</small>按一半倍率读取后横向分量是多少？</h3><!--learn:begin--><p class="given">本题采用　切线 X = (2 × 红通道/255 − 1) × 倍率。倍率填 50% 时，乘数用 0.5。</p><!--learn:end--><p>红通道码值 = 204　·　分量倍率 % = 50</p><label>缩放后切线 X <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>204 除以 255 得 0.8，乘二减一还原为 0.6，最后再按一半强度缩放。</p></details></div>
+<div class="solve" data-values="6,120"><h3><small>4 / 5　三角化</small>一批六边形金属片的正面会拆出多少三角面？</h3><!--learn:begin--><p class="given">本题采用　三角形总数 = (每面边数 − 2) × 同类面数。</p><!--learn:end--><p>单个多边形边数 = 6　·　同类面数量 = 120</p><label>拆分后三角面 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>每个六边形拆成四个三角形，乘片数。背面和厚度条没有计入这次统计。</p></details></div>
+<div class="solve" data-values="65,4000"><h3><small>5 / 5　透明裁剪</small>在均匀假设下预计留下多少个像素？</h3><!--learn:begin--><p class="given">本题采用　均匀分布假设下，保留数量期望 = 覆盖数 × (1 − 阈值)。</p><!--learn:end--><p>裁剪阈值 % = 65　·　叶片矩形覆盖像素 = 4000</p><label>预计保留像素 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>四千个采样中有 35% 通过。这个值是期望数量，不是运行时三角面减少量。</p></details></div><p>关联阅读　<a href="16.html">第 16 册 · Blender建模、重拓扑与烘焙</a></p></section><footer><div class="links"><a href="../index.html">全 25 册目录</a><a href="02.html">下一册</a><a href="#ch13">参数实验</a><a href="#ch18">综合练习</a><span class="turn">01 / 25</span></div>插图为教学示意，不能直接当作模型的配套贴图。延伸阅读（联网）　<a href="https://docs.cocos.com/creator/3.8/manual/zh/shader/effect-builtin-pbr.html">Cocos Creator 3.8 PBR 材质</a> · <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">glTF 2.0 规范</a></footer></article></main>
+
+<script>(()=>{const {sin,cos,tan,asin,atan,sqrt,hypot,abs,pow,log2,log10,exp,floor,ceil,round,min,max,PI}=Math,R=PI/180
+const models=[(x,y)=>floor(x*y/100),(x,y)=>x/y,(x,y)=>(2*x/255-1)*y/100,(x,y)=>(x-2)*y,(x,y)=>y*(1-x/100)],fmt=x=>String(+x.toFixed(4)),col=['#086955','#c04f19','#325e92']
+document.querySelectorAll('.study').forEach((el,i)=>{
+ const [x,y]=el.querySelectorAll('input'),[ox,oy]=el.querySelectorAll('output'),[reset,keep,compare]=el.querySelectorAll('button'),msg=el.querySelector('[role=status]'),pic=el.querySelector('img'),[u,v,w]=JSON.parse(el.dataset.units),calc=models[i],lo=+x.min,hi=+x.max,step=+x.step,n=round((hi-lo)/step)
+ let A=+x.defaultValue,B=+y.defaultValue
+ function draw(){let a=+x.value,b=+y.value,z=calc(a,b),ref=calc(A,B),m=calc(a,B)
+ ox.value=fmt(a);oy.value=fmt(b)
+ let data=Array.from({length:n+1},(_,j)=>+((lo+j*step).toFixed(6))),ys=data.flatMap(t=>[calc(t,B),calc(t,b)]),L=min(...ys),H=max(...ys)
+ if(H===L){L--;H++}
+ const X=t=>108+614*(t-lo)/(hi-lo),Y=t=>310-226*(t-L)/(H-L),txt=(x,y,t,k='#21374a',side='middle',size=19)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+side+'" fill="'+k+'" font-size="'+size+'">'+t+'</text>',line=(x,y,a,b,k='#ccdbda')=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+k+'"/>'
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="600" viewBox="0 0 760 400" font-family="system-ui,sans-serif"><rect width="760" height="400" fill="#fffefa"/>'+txt(28,37,w,col[0],'start',22)+txt(730,37,'当前 '+fmt(z),col[1],'end',22)
+ for(let j=0;j<=4;j++){let t=L+j*(H-L)/4;s+=line(108,Y(t),722,Y(t))+txt(97,Y(t)+6,fmt(t),'#4e6271','end',16)}
+ for(let j=0;j<=min(4,n);j++){let t=data[round(n*j/min(4,n))];s+=txt(X(t),341,fmt(t))}
+ s+=txt(416,379,u)
+ for(let [k,h,j] of [[B,A,2],[b,a,0]]){s+=([1].includes(i+1)?data.map(t=>'<circle cx="'+X(t)+'" cy="'+Y(calc(t,k))+'" r="2.3" fill="'+col[j]+'"/>').join(''):'<polyline fill="none" stroke="'+col[j]+'" stroke-width="4" '+(j?'':'opacity=".85"')+' points="'+data.map(t=>X(t)+','+Y(calc(t,k))).join(' ')+'"/>')+line(X(h),310,X(h),Y(calc(h,k)),col[j])+'<circle cx="'+X(h)+'" cy="'+Y(calc(h,k))+'" r="'+(j?10:7)+'" fill="'+(j?col[2]:col[1])+'" stroke="white" stroke-width="2"/>'}
+ pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s+'</svg>');pic.alt=u+'与'+w+'的关系，当前值'+fmt(z)
+ msg.textContent='对照组 '+fmt(ref)+'，当前 '+fmt(z)+'，相差 '+fmt(z-ref)+'。'
+ el.querySelector('tbody').innerHTML=[[A,B,ref,'对照'],[a,B,m,'先改横轴'],[a,b,z,'再改条件']].map(([p,q,r,name])=>'<tr><td>'+name+'</td><td>'+fmt(p)+'</td><td>'+fmt(q)+'</td><td>'+fmt(r)+'</td></tr>').join('')
+ }
+ el.oninput=draw;reset.onclick=()=>{x.value=A=x.defaultValue;y.value=B=y.defaultValue;A=+A;B=+B;draw()};keep.onclick=()=>{A=+x.value;B=+y.value;draw()};compare.onclick=()=>{x.value=+x.value===hi?lo:hi;y.value=+y.value===+y.max?y.min:y.max;draw()};draw()
+});
+document.querySelectorAll('.study').forEach((el,i)=>{
+let [x,y]=el.querySelectorAll('input'),[u,v,w]=JSON.parse(el.dataset.units),fn=models[i],a=+x.defaultValue,b=+y.defaultValue,start=fn(a,b),values=Array.from({length:Math.round((+x.max-x.min)/x.step)+1},(_,j)=>+(+x.min+j*x.step).toFixed(5)),points=[values[0],a,values.at(-1)],choose=values.reduce((old,t)=>Math.abs(fn(t,b)-start)>Math.abs(fn(old,b)-start)?t:old,a)
+let fixed=fn(choose,b),prediction=el.nextElementSibling,widget=document.createElement('div');widget.className='predict';widget.innerHTML='<h3>先预测，再用读数核对</h3><p>保持「'+v+'」为 '+fmt(b)+'。当「'+u+'」从 '+fmt(a)+' 调到 '+fmt(choose)+' 时，「'+w+'」会怎样变化？</p><div><button>增大</button> <button>减小</button> <button>不变</button></div><p role="status">起始读数为 '+fmt(start)+'。选择后会自动在图中重现这次比较。</p>';prediction.before(widget)
+widget.querySelectorAll('button').forEach((key,j)=>key.onclick=()=>{el.querySelector('button').click();x.value=choose;x.dispatchEvent(new Event('input',{bubbles:true}));let k=fixed>start?0:fixed<start?1:2;key.dataset.right=j===k?'1':'0';widget.querySelector('[role=status]').textContent=(j===k?'判断正确。':'再看一次两点的高低。')+'结果'+['增大','减小','不变'][k]+'，从 '+fmt(start)+' 变到 '+fmt(fixed)+'，改变量为 '+fmt(fixed-start)+'。'+(Math.abs(start)>.0001&&start>0&&fixed>=0?'新读数约为原来的 '+fmt(fixed/start)+' 倍。':'')})
+});
+document.querySelectorAll('.solve').forEach((parent,i)=>{
+let [x,y]=parent.dataset.values.split(',').map(Number),answer=models[i](x,y),input=parent.querySelector('input'),state=parent.querySelector('[role=status]'),[check,open]=parent.querySelectorAll('button')
+check.onclick=()=>{let v=input.valueAsNumber;if(!Number.isFinite(v)){parent.dataset.correct='0';state.textContent='请填写一个数值。';return}
+let good=Math.abs(v-answer)<=(Math.abs(answer-Math.round(answer))<1e-9?1e-9:Math.max(.000051,Math.abs(answer)*.005));parent.dataset.correct=good?'1':'0'
+state.textContent=(good?'计算正确。':'请核对单位和取整方式。')+'参考值为 '+fmt(answer)+'，你的结果与它相差 '+fmt(Math.abs(v-answer))+'。';parent.querySelector('details').open=true}
+input.onkeydown=e=>{if(e.key==='Enter')check.click()}
+open.onclick=()=>{let el=document.querySelectorAll('.study')[i],fields=el.querySelectorAll('input');el.querySelector('button').click();fields[0].value=x;fields[1].value=y;fields[0].dispatchEvent(new Event('input',{bubbles:true}));el.scrollIntoView({block:'center'});el.querySelector('.return').hidden=false}
+let el=document.querySelectorAll('.study')[i],back=document.createElement('button');back.className='return';back.textContent='返回本题';back.hidden=true;back.onclick=()=>parent.scrollIntoView({block:'center'});el.appendChild(back)
+});
+})();</script>
+<script>(()=>{const qs=[...document.querySelectorAll('.solve')],meter=document.querySelector('.grade')
+function refresh(){let n=qs.filter(e=>e.dataset.correct==='1').length;meter.textContent='本册计算题　'+n+' / '+qs.length+' 道正确'+(n===qs.length?'　全部答对，试试用自己的项目数据复算。':'')}
+qs.forEach(q=>{q.querySelector('input').addEventListener('input',()=>{q.dataset.correct='0';q.querySelector('[role=status]').textContent='';refresh()});q.querySelector('button').addEventListener('click',refresh)});refresh()})()</script><a id="toplink" href="#top">↑ 页首</a>
+<dialog aria-label="原图"><button>关闭 ×</button><img alt=""></dialog>
+
+<script>
+const modal=document.querySelector('dialog'),pic=modal.querySelector('img')
+for(const img of document.querySelectorAll('figure img')){
+ img.onclick=()=>{pic.src=img.src;pic.alt=img.alt;modal.showModal();modal.scrollTop=0;modal.scrollLeft=0}
+ img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}}
+}
+modal.onclick=()=>modal.close()
+const links=[...document.querySelectorAll('nav a')]
+function mark(){let current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<105).pop();links.forEach(a=>a.classList.toggle('active',a===current))}
+window.addEventListener('scroll',mark);mark()
+</script><!--learn:begin--><script type="application/json" id="course-data">[{"file":"chapters/01.html","sections":["start","uv","normal","pbr","map","chest","bake","mesh","alpha","file","cost","lookup","ch13","ch14","ch15","ch16","ch17","ch18"],"basic":["start","uv","chest","file"],"track":[1,7,8,14,25],"search":"木箱贴图 这个木箱是形状不对，还是花纹贴错了？ 把红星换成月亮后，木箱正面的月亮印章又瘦又长，转到侧面看，箱子轮廓仍然方正。"},{"file":"chapters/02.html","sections":["overview","topology","bones","bind","weights","ik","time","walk","socket","game","blender","cocos","debug","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["overview","bind","weights","socket"],"track":[16,2,17,3,18,19],"search":"袖子拉丝 为什么角色能挥手，袖子却像被夹住？ 袖子在抬手时被腰带拽出了一根尖刺。"},{"file":"chapters/03.html","sections":["relations","material","effect","vs","models","pbr","maps","pass","bloom","instances","practice","fix","ch13","ch14","ch15","ch16","ch17","ch18"],"basic":["instances","relations","material","bloom"],"track":[16,2,17,3,18,19],"search":"整排发亮 我只想让选中的宝箱发光，为什么全场都亮了？ 三个箱子共用一种外观，点亮其中一个，另外两个也发光了。"},{"file":"chapters/04.html","sections":["overview","frame","draw","batch","inst","lod","combined","culling","pixels","shadow","other","measure","check","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["overview","combined","pixels","check"],"track":[15,4,5,20,13,24],"search":"森林卡顿 树已经很简单了，为什么一整片森林还会卡？ 一棵树很流畅，一百棵树就卡。"},{"file":"chapters/05.html","sections":["life","vram","formats","calc","mips","sampling","assets","creator","targets","wx","release","devices","trouble","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["life","release","devices"],"track":[15,4,5,20,13,24],"search":"切关退出 下载变小了，为什么切关还是退出？ 更新包小了，切第二关时手机仍会退出。"},{"file":"chapters/06.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch1","ch5","ch10"],"track":[6,9,12,11,21,10,22,23],"search":"车灯转向 车转弯后，灯还会跟着车吗？ 车停在原地向左转，车灯却仍照着原来的墙。"},{"file":"chapters/07.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch10","ch3","ch5"],"track":[1,7,8,14,25],"search":"镜头遮挡 镜头怎么才能既看清主角又不挡路？ 镜头跟着主角跑，贴墙拐弯时突然只看见一堵墙。"},{"file":"chapters/08.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch12","ch1","ch2"],"track":[1,7,8,14,25],"search":"落地阴影 为什么角色像漂在地上？ 角色像浮在石板路上，鞋底下有一条亮缝。"},{"file":"chapters/09.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch6","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"卡在门口 为什么看着能过门，角色却卡住？ 门比角色宽，走到门前却过不去。"},{"file":"chapters/10.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch12","ch1"],"track":[6,9,12,11,21,10,22,23],"search":"打空误报 攻击有没有打中，玩家能一眼看出来吗？ 刀还没碰到敌人，画面就闪白，玩家以为打中了。"},{"file":"chapters/11.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch12","ch9","ch8"],"track":[6,9,12,11,21,10,22,23],"search":"路标难找 玩家怎样一眼看出要往哪儿走？ 岔路尽头有宝箱，但第一次玩的人总往死胡同走。"},{"file":"chapters/12.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch9","ch12","ch3"],"track":[6,9,12,11,21,10,22,23],"search":"人群堵塞 敌人都知道出口，为什么还会堵住？ 一群敌人挤在门口，谁都不肯进去。"},{"file":"chapters/13.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch8","ch12","ch3"],"track":[15,4,5,20,13,24],"search":"重复发奖 为什么重进一关后奖励变成两份？ 第一次通关领一次金币，重进后却领了两次。"},{"file":"chapters/14.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch4","ch12"],"track":[1,7,8,14,25],"search":"敌我辨认 风格很漂亮，为什么看不清敌我？ 暗树林里，敌人和队友都成了同样的小黑点。"},{"file":"chapters/15.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch4","ch1","ch9","ch12"],"track":[15,4,5,20,13,24],"search":"换壳手感 如何换美术而不把玩法改掉？ 赛车换了外壳，玩家说刹车变迟了。"},{"file":"chapters/16.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch9","ch12"],"track":[16,2,17,3,18,19],"search":"武器轮廓 哪些细节要真实建出来，哪些交给表面？ 战斧正面刻花精致，侧过来斧身像一张纸。"},{"file":"chapters/17.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch4","ch12"],"track":[16,2,17,3,18,19],"search":"脚底打滑 换了身高后，为什么脚底滑、手够不着？ 长腿角色单独走路没问题，从慢走切到跑步时脚底向后滑。"},{"file":"chapters/18.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12"],"basic":["ch4","ch11","ch2"],"track":[16,2,17,3,18,19],"search":"护盾残影 如何描述一个逐渐碎掉的护盾？ 护盾碎掉时边缘发亮，播放结束地上却有一块完整的盾影。"},{"file":"chapters/19.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch9","ch12","ch2"],"track":[16,2,17,3,18,19],"search":"玻璃穿插 为什么透明玻璃后面的东西不见了？ 隔着两片交叉的玻璃看透明贴字路牌，转动镜头时一半文字忽然消失。"},{"file":"chapters/20.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch1","ch5","ch12"],"track":[15,4,5,20,13,24],"search":"首屏点不动 玩家真正能开始玩的那一刻有多晚？ 加载画面一秒就消失，点跳跃却要等好几秒才有反应。"},{"file":"chapters/21.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch11","ch12","ch9"],"track":[6,9,12,11,21,10,22,23],"search":"双指冲突 同一个按钮在不同手机上都好按吗？ 左手按着摇杆，右手松开技能键，角色也停住了。"},{"file":"chapters/22.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch2","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"声音方向 转身时，声音能帮人找到目标吗？ 角色站定，钟楼起初在镜头左边，镜头转到钟楼位于画面右边，钟声的方向跟着变了。"},{"file":"chapters/23.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch2","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"断桥太难 这一跳难，是手慢还是提示太晚？ 新手总在断桥前掉下去，熟悉路线的人却轻松通过。"},{"file":"chapters/24.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch9","ch12"],"track":[15,4,5,20,13,24],"search":"广告效果 看完复活广告的人次日回来更多，就表示入口有效吗？ 看完复活广告的玩家第二天回来得更多，团队准备据此增加广告。"},{"file":"chapters/25.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch13","ch1","ch12"],"track":[1,7,8,14,25],"search":"礼盒验收 月亮礼盒能交给游戏使用了吗？ 月亮礼盒正面图很漂亮，打开盖子却连着底座一起翻起来。"}]</script><script src="../assets/progress.js"></script><!--learn:end--></body></html>

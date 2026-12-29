@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>零基础开篇 · 纸盒上的星星</title>
+<style>*{box-sizing:border-box}body{background:#f7f6f0;color:#203946;font:17px/1.85 system-ui,"PingFang SC",sans-serif;margin:0}main{width:min(860px,92%);margin:30px auto 100px}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a,b{color:#086657}header{margin:38px 0 22px}h1,h2,h3{line-height:1.35}h1{font-size:clamp(34px,5vw,50px);margin:10px 0}h2{font-size:clamp(24px,4vw,31px);margin:50px 0 12px}small{color:#965124;font-size:15px;font-weight:650}figure,aside{padding:20px;margin:22px 0;background:#e5efeb;border-radius:16px}canvas{display:block;width:100%;background:#fffefa;border-radius:10px;touch-action:pan-y}button{font:inherit;cursor:pointer;padding:6px 14px;border:1px solid #196e62;border-radius:8px;background:white;color:#086657;margin:4px}button[aria-pressed=true],button.primary{color:white;background:#096653}input{accent-color:#086657;width:100%;display:block}label{display:block;flex:1 1 180px;font-size:15px}.row{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}figcaption{font-size:16px}aside{background:#f6ead6}details{padding:12px 0;border-bottom:1px solid #becfc8}summary{cursor:pointer;font-weight:600}blockquote{border-left:4px solid #086657;padding-left:20px;margin:15px 0}footer{margin-top:40px}@media(max-width:540px){body{font-size:16px}figure{padding:10px}button{font-size:14px;margin:3px;padding:6px 9px}.row{gap:8px}}</style></head>
+<body><main><nav><a href="index.html">← 全 25 册目录</a><a href="preface.html">读前言</a><a href="chapters/01.html">进入第一册 →</a></nav>
+<header><small>零基础开篇　/　约 8 分钟　·　不用软件，不用计算</small><h1>一颗星星，怎样贴到纸盒上？</h1><p>你想让 AI 把一只游戏补给箱改成礼物盒。星星要留在正面，箱盖能掀开，箱角稍微圆一点。听起来只是改个外观，实际上涉及三种不同的工作。先来拆一个纸盒。本次用文字标出顶面，第一册的木块用绿色三角形标记同一个面。</p></header>
+<h2>1　用手指摸一圈盒子</h2><p>手指点到纸盒的一个角，那是<b>顶点</b>。沿着折痕划过去，那条连接两个角的线叫<b>边</b>。把手掌放到一整块纸板上，那片区域叫<b>面</b>。电脑记住每个角在哪里、哪些角连起来，便能描述盒子的外壳。这组连接关系和位置合起来叫<b>网格</b>。</p>
+<figure><canvas id="cube" width="1440" height="810" aria-label="纸盒展开、折叠与三角网格"></canvas>
+<div class="row"><label>折起纸盒 <output id="pct"></output><input id="fold" type="range" min="0" max="100" value="100"></label><label>左右转动 <input id="turn" type="range" min="-180" max="180" value="32"></label><label>上下转动 <input id="pitch" type="range" min="-70" max="70" value="22"></label></div>
+<div id="modes"><button>顶点</button><button>边</button><button>面</button><button>三角形</button><button>贴图</button></div>
+<button id="flat" class="primary">完全展开</button><button id="reset">折回盒子</button><figcaption id="readout" aria-live="polite"></figcaption></figure>
+<p>数学课里说立方体有六个面。游戏里为了方便绘制，常把每个方形沿对角线拆成两块三角形。刚才的六块纸板就变成了十二个三角形，盒子的外观没有变化。试着用三根牙签首尾相接，再用四根试一次。三个不在同一直线上的点总能确定一个平面，四个角却可以扭成不平的一片。</p>
+<aside><b>给 AI 提要求时</b>，先说清想改的是轮廓还是图案。把星星换成月亮只需要改表面的图。希望箱角从侧面看也圆润，就要改边缘形状。希望箱盖能打开，还要让箱盖可以绕后边的铰链单独转动。</aside>
+<h2>2　先把六张纸板摊开画画</h2><p>点上面的「贴图」，再点「完全展开」。正面有星星，右边有蓝色圆。慢慢折回去，它们始终留在原来的纸板上。想象美术在平铺的图纸上作画，那张图就是<b>贴图</b>。用来标记图纸横向、纵向位置的两个名字是 <b>U 和 V</b>。</p>
+<p>现实里剪开纸盒才画得方便。电脑里可以让模型保持原状，同时另存一份平面排布，这叫 <b>UV 展开</b>。上面折纸是帮助理解的演示，实际游戏不需要每一帧把盒子拆开。把美术在展开图里切开的地方叫做<b>接缝</b>。沿接缝分开的纸片可以在图片里重新排布。</p>
+<p>盒子的角在空间里只有一个位置，摊开后却可能分别出现在几块纸板上。每块纸板都需要自己那一侧的图案。因此同一位置可以对应几个取图地址，也就能解释为什么游戏统计的顶点记录有时比你数出来的角多。</p>
+<h2>3　三角形里面没有顶点，颜色怎么贴满？</h2><p>看下面两块区域。左边是带有彩色格子的图片，右边是模型上的一块三角形表面。两边的 A、B、C 一一对应。<b>点右边三角形内部任意位置</b>，左图会指出对应的取色位置。再点左图三角形内部，试着把它反过来找。</p>
+<figure><canvas id="uv" width="1440" height="760" aria-label="在平面图片与模型表面之间联动的取色点"></canvas>
+<label>在图片上移动 B 的取图位置 <input id="shift" type="range" min="100" max="275" value="260"></label>
+<button id="center">看三角形中心</button><button id="near">靠近角 A</button><button id="undo">恢复取图范围</button><figcaption id="sample" aria-live="polite"></figcaption></figure>
+<p>一块面只需给三个角标好取图地址。靠 A 越近，A 的地址影响越大。沿着 AB 边走时，只需要 A 和 B 的地址。移到内部，三个角一起起作用。按这种相对位置推算中间取值，叫<b>插值</b>。到图片上读取颜色叫<b>采样</b>。每一个被画出来的位置都可以这样找颜色。</p>
+<p>拖动 B 的取图位置。右边三角形的形状完全没动，可格子被拉长了。遇到衣服上的字变形、木纹跨过箱角突然断掉，可以请 AI 检查 UV 和接缝。实验使用平面映射和单点取色，透视镜头与平滑过滤会多做几步，不影响这个直觉。</p>
+<h2>4　把一句「做得好看点」改成可以验收的任务</h2>
+<blockquote id="task">第二轮只换图案并修整箱角。请保留补给箱的大小、开启方式和碰撞范围（挡住角色的隐形外壳）。把正面的星星换成月亮，右侧保留圆形。圆润处理外轮廓，铰链仍在箱盖后缘。先给我无贴图的正侧面、棋盘格检查图和带最终图案的绕箱子一圈的预览录像，再演示一次开合。指出改动了哪些网格、UV、图片和挂点（连接其他物件的位置）。如果你不能直接操作工程，请先说明缺少什么。</blockquote>
+<button id="copy">复制这段任务</button><span id="notice" role="status"></span>
+<p>拿到结果后，先看白模的外形，再对照棋盘格，最后看带图案的成品。下面三种情况，你会让 AI 先改哪里？</p>
+<details><summary>正面看起来很圆，转到侧面仍然像直角</summary>先查真实轮廓。表面明暗可以模拟弧度，却不会让直边在侧面变圆。请 AI 补做倒角并保留同角度对照。</details>
+<details><summary>月亮像被拉扁了，箱子本身比例正确</summary>先看原始贴图。原图没问题就换棋盘格，检查对应面上的格子是否被拉成长方形，再修正 UV。</details>
+<details><summary>箱盖能抬起来，整只箱子也跟着翻倒</summary>检查哪个对象在转，以及旋转支点在哪里。让箱体留在原地，只让盖子绕后缘铰链转动。</details>
+<footer><nav><a href="first-game.html">先做一局能玩的游戏 →</a><a href="index.html">回目录选择学习路线</a><a href="chapters/01.html#ai-task">继续看宝箱的网格与材质 →</a></nav></footer></main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),ctx=id=>{let g=$(id).getContext('2d');g.scale(2,2);return g},g=ctx('cube'),h=ctx('uv'),{sin,cos,PI}=Math;
+function polygon(g,ps,col,stroke='#254656',w=2){g.beginPath();ps.forEach(p=>g.lineTo(...p));g.closePath();if(col){g.fillStyle=col;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}}
+function dot(g,p,k,r){g.fillStyle=k;g.beginPath();g.arc(...p,r,0,2*PI);g.fill()}
+function text(g,t,x,y,k='#1d414b'){g.textAlign='center';g.font='bold 19px system-ui';g.fillStyle=k;g.fillText(t,x,y)}
+const faces=['正面','右面','背面','左面','顶面','底面'],colors=['#ffdda3','#b4dcdc','#e8c6ae','#dce5bd','#8bd2b5','#b1c5e3'];let mode=4
+function draw(){
+ let p=+$('fold').value/100,r=PI*p/2,u=r*2,yaw=+$('turn').value*PI/180*p,phi=+$('pitch').value*PI/180*p
+ const shape=[(a,b)=>[a,b,1],(a,b)=>[1+(a+1)*cos(r),b,1-(a+1)*sin(r)],(a,b)=>[1+2*cos(r)+(a+1)*cos(u),b,1-2*sin(r)-(a+1)*sin(u)],(a,b)=>[-1+(a-1)*cos(r),b,1+(a-1)*sin(r)],(a,b)=>[a,1+(b+1)*cos(r),1-(b+1)*sin(r)],(a,b)=>[a,-1+(b-1)*cos(r),1+(b-1)*sin(r)]]
+ function proj([x,y,z]){let d=x*sin(yaw)+z*cos(yaw);return [x*cos(yaw)-z*sin(yaw),d*sin(phi)-y*cos(phi),y*sin(phi)+d*cos(phi)]}
+ let planes=shape.map((f,i)=>{let pts=[[-1,1],[1,1],[1,-1],[-1,-1]].map(q=>proj(f(...q)));return {pts,i,z:proj(f(0,0))[2]}}).sort((a,b)=>a.z-b.z)
+ let all=planes.flatMap(f=>f.pts),bounds=[0,1].map(i=>[Math.min(...all.map(a=>a[i])),Math.max(...all.map(a=>a[i]))]),s=Math.min(...bounds.map(([l,r],i)=>(i?330:635)/(r-l))),P=v=>bounds.map(([l,r],i)=>(v[i]-(l+r)/2)*s+(i?216:360))
+ g.clearRect(0,0,720,405)
+ for(let {pts,i} of planes){let arr=pts.map(P),[a,b,c,d]=arr;polygon(g,arr,mode>1?colors[i]:'#eef2ed','#294552',mode===1?5:2)
+ if(mode===0)arr.forEach(p=>dot(g,p,'#be4d24',7))
+ if(mode===3)polygon(g,[a,b,c],'#ffffff77','#304f63')
+ if(mode===4||mode===2){g.save();g.transform((b[0]-a[0])/100,(b[1]-a[1])/100,(d[0]-a[0])/100,(d[1]-a[1])/100,...a);
+ if(mode===4&&i===0)polygon(g,Array.from({length:10},(_,j)=>[50+sin(j*PI/5)*(j%2?13:32),50-cos(j*PI/5)*(j%2?13:32)]),'#bd461f',null)
+ else if(mode===4&&i===1)dot(g,[50,50],'#245887',24)
+ else text(g,faces[i],50,57)
+ g.restore()}
+ }
+ $('pct').value=Math.round(p*100)+'%';$('readout').textContent=['转动合起的盒子，数一数 8 个角。被挡住的角也存在。','合起时共有 12 条棱。折开后，有的棱会分开。','色块代表 6 块纸板。转动盒子，看平时被挡住的面。','每张纸板分成两个三角形，共 12 个。','星星在正面，圆形在右面。把纸盒展开，再折回去。'][mode]
+ Array.from($('modes').children).forEach((v,i)=>v.setAttribute('aria-pressed',String(mode===i)))
+}
+for(let id of ['fold','turn','pitch'])$(id).oninput=draw
+Array.from($('modes').children).forEach((v,i)=>v.onclick=()=>{mode=i;draw()})
+$('flat').onclick=()=>{$('fold').value=0;draw()};$('reset').onclick=()=>{$('fold').value=100;$('pitch').value=22;$('turn').value=32;draw()};draw()
+let tri=[[430,287],[681,230],[499,77]],tex,weights=[.33,.34,.33],pal=['#f8d17d','#b9e1d3','#ee9771','#73b3ce'],names=['金黄','浅绿','橙红','蓝色'];
+function blend(ps,w){return [0,1].map(k=>ps.reduce((s,v,j)=>s+v[k]*w[j],0))}
+function bary([a,b,c],[x,y]){let det=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]),u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/det,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/det;return [u,v,1-u-v]}
+function paint(){
+ tex=[[55,292],[+$('shift').value,261],[80,83]];h.clearRect(0,0,720,380)
+ text(h,'图片上的取色范围',167,35);text(h,'模型上的三角形',548,35)
+ function tile(i,j){return (i+2*j)%4}
+ function coord(x,y){return [36+x*32,60+y*32]}
+ let map=(x,y)=>blend(tri,bary(tex,coord(x,y)))
+ for(let k=0;k<2;k++){let arr=k?tri:tex,pt=k?map:coord;h.save();if(k){polygon(h,tri,'#fff',null);h.clip()}
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++){let color=pal[tile(i,j)];polygon(h,[pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1)],color,color,1)}
+ h.restore();polygon(h,arr,null,'#193b4b',3)
+ arr.forEach((v,i)=>{dot(h,v,'#1f394a',13);text(h,'ABC'[i],v[0],v[1]+6,'white')})
+ let p=blend(arr,weights);dot(h,p,'white',10);dot(h,p,'#102b35',7);dot(h,p,'white',3)}
+ let [x,y]=blend(tex,weights),i=Math.floor((x-36)/32),j=Math.floor((y-60)/32)
+ text(h,'第 '+(j+1)+' 行 · 第 '+(i+1)+' 列',164,354);text(h,'取到'+names[tile(i,j)],547,354)
+ $('sample').textContent='两个圆点对应同一处。现在从图片左上角数，第 '+(j+1)+' 行、第 '+(i+1)+' 列的'+names[tile(i,j)]+'格给模型上的这个点提供颜色。'
+}
+$('uv').onclick=e=>{let r=e.target.getBoundingClientRect(),p=[(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*380/r.height];let w=bary(p[0]<360?tex:tri,p);if(Math.min(...w)>=-1e-5){weights=w;paint()}else $('sample').textContent='请点在左侧黑色边框内，或右侧三角形的内部。'}
+$('shift').oninput=paint;$('center').onclick=()=>{weights=[1/3,1/3,1/3];paint()};$('near').onclick=()=>{weights=[.8,.1,.1];paint()};$('undo').onclick=()=>{$('shift').value=260;$('center').click()};paint()
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('task').textContent);$('notice').textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents($('task'));getSelection().removeAllRanges();getSelection().addRange(r);$('notice').textContent='已选中，请复制'}}
+})()</script></body></html>

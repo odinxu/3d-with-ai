@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一局 · 跳过断桥，打开月亮礼盒</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px;max-width:900px;background:#f8f7f1;color:#203742;font:17px/1.82 system-ui,sans-serif}a{color:#066757;font-weight:600}nav,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}header{border-top:4px solid #086958;margin-top:22px;padding-top:23px}small{color:#526967}h1,h2,h3{line-height:1.38;text-wrap:balance}h1{font-size:clamp(29px,5vw,46px);margin:10px 0}h2{margin:40px 0 12px}section{border-top:1px solid #c7d2cc;margin-top:28px}article,blockquote,.lab,details{margin:15px 0;background:#e1eee7;padding:18px;border-radius:13px}article{background:#ffedcf}summary{cursor:pointer;font-weight:700}button,select,textarea{border:1px solid #a0b9b4;border-radius:8px;font:inherit;padding:8px 13px;background:white;color:#153737;max-width:100%}button{cursor:pointer;touch-action:manipulation}button.primary{background:#096555;color:white;border-color:#096555}button:disabled{opacity:.5;cursor:default}canvas{display:block;width:100%;background:#18344b;border-radius:10px;touch-action:manipulation;margin:12px 0}#log{background:#18344b;color:#f6f8ef;font:15px/1.8 ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:88px}#hint{font-weight:bold;min-height:2em;color:#075848}textarea{display:block;width:100%;resize:vertical}label{display:block;margin:9px 0}input{accent-color:#096555;width:19px;height:19px;vertical-align:middle}li{margin:7px 0}code{color:#864017}#save{color:#714516}#grade{display:block;padding:9px 0}#checks{scroll-margin:10px}@media(max-width:560px){body{padding:14px;font-size:16px}.lab{padding:10px}.row{justify-content:flex-start;gap:6px}button,select{padding:8px;font-size:15px}}
+</style>
+<nav><a href="index.html">← 手册目录</a><a href="start.html">纸盒与贴图</a><a href="#lab">直接试玩 ↓</a></nav>
+<header><small>实战篇　/　从一句想法到一次可复测的交付</small><h1>跳过断桥，打开月亮礼盒</h1>
+<p>你想让 AI 做一款单手能玩的 3D 小游戏。第一版只有一条路、一处缺口、一只礼盒。先说清玩家能做什么，亲自试两版，再决定能不能让朋友试玩。</p></header>
+<h2>01　把想法写成可以检查的规则</h2>
+<p>“帮我做一款好玩的跳跃游戏”留下了很多空白。试着回答三个问题。谁让角色往前跑？掉下去从哪儿再来？反复点箱子能拿几颗星？答案不同，AI 做出的会是完全不同的游戏。</p>
+<blockquote id="brief">请用 Cocos Creator 做一关竖屏 3D 跳岛。开始后角色自动前进，点一下跳跃，空中再点不二段跳。落水立即判失败，不发星，可以重开。到达终点停住，点开盖键打开月亮礼盒，本局只到账一星。重复点击、重复收到同一开盖消息都不能多发。重新开局清零本局星数。切后台暂停，回来由玩家确认继续。<br><br>先用方块做能操作的原型，固定斜侧镜头，始终看见起跳位置和对岸。不做商城、联网或广告。保留可回退版本。请先说明能使用的工程、工具和设备，交付可直接打开的试玩入口、源工程、运行方法、版本号和未测项。不能运行时只给实施方案，不能把推测写成实测。</blockquote>
+<button id="copy">复制首轮委托</button> <small id="note" role="status"></small>
+<p>拿到入口后，先按 AI 给出的说明在目标设备打开。若只能看到录像、入口需要你没有的权限，或者只能在开发者电脑打开，就请它补一份你能运行的版本。未确认工具权限前，不要把私人密钥发给它。</p>
+<section id="lab"><h2>02　先玩一局，再试着把它弄坏</h2>
+<p>灰盒是用简单形状做出的可玩草稿。下方是横构图的离线网页教学实验，用斜视画面演示规则。到达后点击画面任意位置或下方开盖键，未测试竖屏布局和箱体点击范围。它能检验操作与结算逻辑，不能替代 Cocos 工程、手机触控或性能实测。</p>
+<div class="lab">
+<div class="row"><label>交付版本 <select id="version"><option value="a">A · 初稿</option><option value="b">B · 返工</option></select></label><label><input type="checkbox" id="art"> 换上美术</label></div>
+<canvas width="960" height="460" id="scene" aria-label="斜视断桥，左边是跑者，右边是礼盒。黄条内起跳。也可用下方按钮操作。"></canvas>
+<div class="row"><button class="primary" id="action">开始跑</button><button id="restart">重新开局</button><button id="pause">暂停</button><button id="assist">演示一次成功跳跃</button></div>
+<div id="hint" aria-live="polite"></div>
+<pre id="log"></pre><small>记录只显示本局最近几件事。演示会自动选好起跳点，仍由你亲自开盖。切换版本会重开，换美术只改外观。</small>
+</div>
+<p>第一次故意不跳，看失败时有没有星。第二次看到脚下黄条变亮就跳。跑到箱子旁，连续点两次开盖，核对上面的记录。只看盖子有没有打开，会漏掉什么？</p>
+<details><summary>查看判定依据和返工指令</summary>
+<p>A 的盖子看起来正常，但第二次点击把一星变成两星。请只改结算规则，保留镜头、跳距和美术。用本局编号加礼盒编号识别同一笔奖励。重发同一请求时返回已有结果，不能再次增加余额。给我第一次开盖、重复请求、重开后再开盖的记录。</p>
+<p>换到 B 做同样操作，第二次应显示新增零星。还要试重开，防止 AI 把所有新局的奖励一起锁掉。网页只在内存中模拟本局，联机版需要另测断线重试和持久账本。</p></details>
+<section id="checks"><h2>03　填写一张能复现问题的验收单</h2>
+<p>完成下列操作再勾选。操作清单是自评，下面的裁决题单独计分。记录和草稿在本地保存，可通过总目录备份。</p>
+<div id="list"></div>
+<label>给 AI 的返工说明<textarea id="memo" maxlength="1800" rows="5" placeholder="我用了哪个版本？按什么顺序操作？预期与实际各是什么？哪些内容不允许改？要交什么证据？"></textarea></label>
+<small id="save"></small>
+<article><b>模拟交付包</b><p>A 附一段通关录像，同局流水却有两次到账。B 的网页试验中同局只发一次、重开能再领。对方没有提供 Cocos 工程，也没有目标手机录像。你会怎么回？</p>
+<div id="answers"><button>直接发布 B</button> <button>只确认 B 的网页规则，补交工程与真机证据</button> <button>要求先重画礼盒</button></div><strong id="grade" role="status"></strong></article>
+</section>
+<section><h2>04　从能玩到可以交给别人</h2>
+<ol><li><b>锁定原型。</b> 把通过的版本叫“灰盒 B”。保留入口、工程副本、关卡参数和同一组操作记录。先要求 AI 演示如何恢复这一版。</li>
+<li><b>一次只换一项。</b> 先换礼盒，再换场景，最后加声音。黄条位置、跳距、判定和发奖都不变。在同一次跑动里切换上面的美术开关，观察脚下位置与落点。</li>
+<li><b>真机复验。</b> 请 AI 写明手机型号、系统、版本和测试日期。新装首次进入、连续失败重试、切后台再回来、连点开盖各录一遍，画面和到账记录按局号对齐。无法测的项目留空。</li>
+<li><b>做决定。</b> 若换场景后看不见对岸，保留问题录像和操作时刻，恢复灰盒 B 复跑。灰盒正常就只返工场景。复现后再交朋友试一次，记录他第一次停在哪里。</li></ol>
+<p>现在改一条规则试试。若改成“一人永久只领一次”，跨局与重装后的预期都变了。先请 AI 写明如何识别同一玩家、保存领奖记录、处理离线状态，再决定是否值得加入账号系统。</p>
+<nav><a href="index.html">回到学习记录</a><a href="chapters/01.html#ai-task">下一课 · 检查木箱贴图 →</a></nav></section>
+<script>
+(()=>{
+const $=s=>document.getElementById(s),ctx=$('scene').getContext('2d'),key='cocos3d-handbook.v1.lab'
+let d={}
+try{d=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function save(){d.t=Date.now();try{localStorage.setItem(key,JSON.stringify(d));$('save').textContent='已保存到此浏览器'}catch{$('save').textContent='本页无法保存，请另存草稿'}}
+const checks=['不跳落水，本局零星。','空中再次点击，不能再次起跳。','在 A 连点开盖，核对本局流水。','在 B 重复刚才的点击，再重开复查。','切换美术、暂停和恢复，核对位置与奖励。']
+checks.forEach((s,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!d.checks?.[i];l.append(c,' '+s);$('list').append(l);c.onchange=()=>{d.checks=[...$('list').querySelectorAll('input')].map(v=>v.checked);save()}})
+$('memo').value=d.memo||'';$('memo').oninput=()=>{d.memo=$('memo').value;save()}
+const feedback=['工程和手机表现仍未知，不能发布。','正确。只通过已验证的范围。A 退回，B 需要补齐目标环境的证据。','外观无法解决重复发奖。先核对局号和流水。']
+const choices=[...$('answers').children]
+function score(i){$('grade').textContent=feedback[i];choices.forEach((b,j)=>b.style.borderColor=i===j?'#064c41':'')}
+choices.forEach((b,i)=>b.onclick=()=>{(d.answers??=[]).push({i,t:Date.now()});save();score(i)})
+if(d.answers?.length)score(d.answers.at(-1).i)
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('brief').innerText);$('note').textContent='已复制'}catch{$('note').textContent='请手动选中上面的委托复制'}}
+let state,stars,round=0,x,y,jump,auto,paused,history,last,frame
+const paint=(c,pts)=>{ctx.fillStyle=c;ctx.beginPath();for(let p of pts)ctx.lineTo(...p);ctx.closePath();ctx.fill()}
+function block(a,b,w,h,z,c,side,top){
+ paint(side,[[a+w,b],[a+w+z,b-z*.48],[a+w+z,b-z*.48+h],[a+w,b+h]])
+ paint(c,[[a,b],[a+w,b],[a+w,b+h],[a,b+h]])
+ paint(top,[[a,b],[a+z,b-z*.48],[a+w+z,b-z*.48],[a+w,b]])
+}
+function circle(a,b,r,c){ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function label(t,a,b,c='#fff'){ctx.font='bold 25px system-ui';ctx.fillStyle=c;ctx.fillText(t,a,b)}
+function draw(){
+ const art=$('art').checked
+ ctx.fillStyle=art?'#173047':'#233d51';ctx.fillRect(0,0,960,460)
+ if(art){for(let k=0;k<37;k++)circle(k*71%935,65+(k*79)%123,k%3+1,'#f6dc99');circle(710,92,38,'#ffdc83');circle(725,80,34,'#173047')}
+ for(let i=0;i<16;i++){ctx.fillStyle='#395e73';ctx.fillRect(i*109%960,355+i*43%100,67,4)}
+ for(let [a,w] of [[0,390],[590,298]]){
+  block(a,318,w,135,72,art?'#85533f':'#546c7b',art?'#653d37':'#354c60',art?'#7acf93':'#abc1c5')
+  if(art)block(a,318,w,16,72,'#41987a','#29695e','#7acf93')
+ }
+ paint(x>=306&&x<=426?'#fff59b':'#e6ab43',[[270,318],[342,283.44],[462,283.44],[390,318]])
+ label('起跳区',286,353)
+ block(800,244,82,61,24,art?'#c86c34':'#c9ab73','#815c41','#624128')
+ // 斜投影下每个深度单位映到 (1,-0.48)。绕后下缘转直时，原来的深度成为高度，厚度朝后。
+ const hingeX=800+24,hingeY=244-24*.48
+ if(stars) block(hingeX,hingeY-24,82,24,18,'#c78246','#916338','#ffdc92')
+ else block(800,226,82,18,24,'#efb84d','#946630','#ffdb81')
+ if(art){circle(842,274,18,'#ffe69b');circle(850,268,16,'#c86c34')}
+ if(stars)label('★',843,188,'#ffe385')
+ if(state!=='lost'){
+  let h=301-y
+  block(x-23,h-42,37,42,12,'#128e89','#08635f','#50cec2')
+  block(x-27,h-87,49,43,12,'#f1f5e9','#aec8c5','#fff')
+  ctx.fillStyle='#234257';ctx.fillRect(x-9,h-75,31,19);circle(x+11,h-66,5,'#62ffdf')
+ }
+ label($('version').value.toUpperCase()+'  /  第 '+round+' 局',28,43);label('★ '+stars,860,43,'#ffe385')
+ if(paused||state==='lost')label(paused?'已暂停':'落水 · 请重试',399,159)
+}
+function log(t){history.unshift('第 '+round+' 局 · '+t);$('log').textContent=history.slice(0,4).join('\n')}
+function ui(){
+ $('action').textContent=paused?'继续':({ready:'开始跑',run:'跳跃',lost:'再试一局',box:stars?'再点开盖':'点击开盖'})[state]
+ $('hint').textContent=paused?'已暂停，确认后继续。':({ready:'开始后，在黄条上点跳跃。',run:'看脚底，进入黄条点一下。',lost:'没有得星。重试时留意脚下的黄条。',box:'连续点两次开盖，查看每一次到账。'})[state]
+ $('pause').disabled=state!=='run';$('pause').textContent=paused?'继续':'暂停';draw()
+}
+function reset(){
+ cancelAnimationFrame(frame);round++;x=88;y=0;jump=null;state='ready';stars=0;history=[];paused=auto=false;log('重开，本局 0 星');ui()
+}
+function tick(now){
+ const dx=Math.max(0,Math.min(60,now-last))*.16;last=now;x+=dx
+ if(auto&&jump===null&&x>=364&&x<400){jump=364;log('演示起跳')}
+ if(jump!==null){
+  const t=(x-jump)/320;y=Math.max(0,520*t*(1-t));if(t>=1){
+   const landing=jump+320;jump=null;y=0
+   if(landing>426&&landing<626){x=landing;state='lost';log('落水，不发星');ui();return}
+   log('落地')
+  }
+ }
+ if(jump===null&&x>426&&x<626){state='lost';log('落水，不发星');ui();return}
+ if(x>=746){state='box';log('到达礼盒');ui();return}
+ draw();frame=requestAnimationFrame(tick)
+}
+function start(){state='run';paused=false;last=performance.now();ui();frame=requestAnimationFrame(tick)}
+function pause(){if(state!=='run')return;if(paused)return start();paused=true;cancelAnimationFrame(frame);log('已暂停');ui()}
+function action(){
+ if(paused||state==='ready')return start()
+ if(state==='lost')return reset()
+ if(state==='box'){
+  let award=$('version').value==='a'||stars===0?1:0;stars+=award;log('月亮盒 · 新增 '+award+' 星 · 本局 '+stars+' 星');ui();return
+ }
+ if(jump!==null){log('空中输入，跳过');return}
+ if(!auto){jump=x;log('起跳')}
+}
+$('version').onchange=reset;$('art').onchange=draw;$('action').onclick=action;$('pause').onclick=pause;$('restart').onclick=reset
+$('assist').onclick=()=>{reset();auto=true;start()}
+$('scene').onclick=action
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused)pause()})
+reset()
+})()
+</script></html>

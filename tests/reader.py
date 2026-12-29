@@ -1,0 +1,97 @@
+"""用隔离的浏览器模拟从离线目录迁移到项目子路径。可传入旧版 index.html。"""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+import json
+import sys
+from playwright.sync_api import sync_playwright
+
+docs = Path(__file__).resolve().parents[1]/'docs'
+source = (Path(sys.argv[1]) if len(sys.argv)>1 else docs/'index.html').resolve().as_uri()
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+with TemporaryDirectory() as tmp, sync_playwright() as pw:
+    root = Path(tmp)
+    public = root/'site'
+    public.mkdir()
+    (public/'book').symlink_to(docs, target_is_directory=True)
+    browser = pw.chromium.launch(channel='chrome')
+    errors = []
+    def page(offline):
+        q = browser.new_page(offline=offline)
+        q.set_default_timeout(6000)
+        q.on('pageerror', lambda e: errors.append(str(e)))
+        return q
+
+    q = page(True)
+    q.goto(source)
+    cards = 'main>section>a'
+    urls = q.locator(cards).evaluate_all('els=>els.map(e=>e.href)')
+    game = q.locator('.intro-link a').nth(1).evaluate('a=>a.href')
+    assert len(urls)==25
+    for url in urls:
+        q.goto(url)
+        q.locator('.read-action button').first.evaluate('b=>b.click()')
+        q.locator('.judgment button[data-answer="0"]').first.evaluate('b=>b.click()')
+    q.goto(game)
+    q.fill('#memo','迁移演练')
+    q.locator('#list input').first.check()
+    q.locator('#answers button').nth(1).click()
+    q.goto(source)
+    q.locator('.hub details').last.locator('summary').click()
+    with q.expect_download() as event:
+        q.click('#export')
+    backup = root/'test.json'
+    event.value.save_as(backup)
+    data = json.loads(backup.read_text())
+    assert len(data['books'])==25 and all(b['read'] and b['answers'] for b in data['books'])
+    assert data['lab']['memo']=='迁移演练'
+    q.close()
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(public))) as server:
+        Thread(target=server.serve_forever,daemon=True).start()
+        home = f'http://127.0.0.1:{server.server_port}/book/'
+        q = page(False)
+        q.goto(home)
+        q.locator('.jacket img').evaluate('img=>img.decode()')
+        for w in [320,390,1280]:
+            q.set_viewport_size({'width':w,'height':900})
+            assert q.evaluate('document.documentElement.scrollWidth')<=w
+        for _ in range(2):
+            q.reload()
+            q.set_input_files('#import',backup)
+            q.wait_for_function("document.querySelector('#transfer').textContent.includes('已按时间合并')")
+            assert q.inner_text('#wrongcount').endswith('25')
+            assert q.inner_text('#historycount').endswith('26')
+        q.set_input_files('#import',{'name':'test.json','mimeType':'application/json','buffer':b'{}'})
+        q.wait_for_function("document.querySelector('#transfer').textContent.includes('未能导入')")
+        q.click('#wrongcount')
+        q.locator('#mistakes a').first.click()
+        q.locator('.judgment button[data-answer="1"]').click()
+        q.goto(home)
+        assert q.inner_text('#wrongcount').endswith('24')
+        q.fill('#find','不应匹配的搜索词XYZ123')
+        assert q.locator(cards+':visible').count()==0
+        q.fill('#find','')
+        assert q.locator(cards+':visible').count()==25
+        for url in q.locator(cards).evaluate_all('els=>els.map(e=>e.href)'):
+            q.goto(url)
+            assert q.locator('.study').count()==5
+            q.evaluate("async()=>Promise.all([...document.querySelectorAll('img[src]')].map(i=>{i.loading='eager';return i.decode().catch(()=>{throw Error(i.src)})}))")
+        q.goto(home+'first-game.html')
+        assert q.input_value('#memo')=='迁移演练' and q.locator('#list input').first.is_checked()
+        q.goto(home+'start.html')
+        q.click('#flat')
+        assert q.input_value('#fold')=='0'
+        q.click('#near')
+        q.click('#center')
+        server.shutdown()
+    browser.close()
+    assert not errors,errors
+print('离线导出、跨站合并、去重、错题重做、搜索、全书图片加载、实战草稿及开篇通过。')

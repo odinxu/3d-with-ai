@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 04 册 · 3D游戏性能优化图解 · Cocos 3D</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;background:#f7f6f0;color:#202e39;font:17px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(1120px,93%);margin:auto;display:grid;grid-template-columns:215px minmax(0,810px);gap:5%}article{min-width:0}nav{position:sticky;top:22px;align-self:start;max-height:94vh;overflow:auto}summary{font-weight:700;cursor:pointer}nav a{display:block;padding:5px 10px;font-size:15px;text-decoration:none;color:#415462;border-left:2px solid #d5ded9}nav a.active,nav a:hover{background:#dfede7;color:#005c50;border-color:#007264}a,b,strong,output{color:#00665a}header{padding:50px 0 32px}small,h2 span{color:#9b461a;font-weight:650;letter-spacing:.12em;font-size:14px}h1,h2,h3{line-height:1.35;margin:14px 0}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.04em}h2{font-size:clamp(24px,3vw,33px)}h2 span{display:block;margin-bottom:10px}h3{margin-top:28px;font-size:21px}section{border-top:1px solid #bbc9c4;padding:25px 0 42px}p{margin:14px 0}figure{margin:24px 0}img{width:100%;height:auto;display:block;border-radius:10px;cursor:zoom-in}figcaption{color:#465868;font-size:15px;margin:10px 0}aside,#mat-lab,section details{background:#e7f0eb;padding:16px 20px;border-radius:10px;margin:20px 0}aside{border-left:4px solid #228271}ul,ol{padding-left:1.4em}li{margin-bottom:8px}table{border-collapse:collapse;width:100%;font-size:16px;overflow-wrap:anywhere}td,th{padding:10px;text-align:left;border-bottom:1px solid #cdd8d5;vertical-align:top}th{background:#e5ece8}td:first-child{font-weight:600;width:29%}input{accent-color:#00665a}input[type=range]{display:block;width:100%}.viz-controls,.viz-row{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.form-label{flex:1 1 180px}hr{border:0;border-top:1px solid #b4c9bf}dialog{padding:0;max-width:96vw;max-height:94vh;border:0;background:white}dialog::backdrop{background:#101922dd}dialog img{width:1536px;max-width:none;cursor:zoom-out}button{font:inherit;background:#005e53;color:white;border:0;padding:6px 15px;border-radius:6px;cursor:pointer}dialog button{position:fixed;top:2vh;right:3vw}footer{padding-bottom:60px;font-size:15px}#toplink{position:fixed;right:12px;bottom:14px;background:#005e53;color:white;text-decoration:none;padding:5px 12px;border-radius:20px;font-size:14px}
+@media(max-width:850px){main{display:block;width:91%}nav{position:static;max-height:none;padding-top:16px}nav a{display:inline-block;padding:4px 8px;font-size:14px}header{padding:24px 0}td,th{padding:7px;font-size:14px}body{font-size:16px}aside,#mat-lab{padding:12px}}
+@media print{nav,#toplink,dialog,#mat-lab{display:none}main{display:block;width:100%}body{font-size:11pt;background:white}section{break-before:page}figure,tr,aside{break-inside:avoid}h2,h3{break-after:avoid}figure img{max-height:45vh;object-fit:contain}details>*{display:block}}
+.lab,.tree{padding:18px;background:#e7f0eb;border-radius:14px;margin:24px 0}.tree div{border-left:3px solid #368675;padding-left:14px;margin-left:6px}.tree p{margin:5px 0 12px}.lab h3{margin-top:0}.lab canvas{display:block;width:100%;background:#fffefa;border-radius:9px}.status,.note{font-size:15px;color:#445968}.lab label{display:block;margin:12px 0}.lab output{font-variant-numeric:tabular-nums;font-weight:bold}.lab input{min-height:26px;margin:0;vertical-align:middle}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions a,select{font:inherit;padding:5px 11px;border:1px solid #94b4af;border-radius:7px;background:#fffefa;color:#005e53;text-decoration:none}.actions a:hover{background:#e1eee7}h2 span{line-height:1.7}nav a{padding:4px 8px;font-size:14px}article{overflow-wrap:anywhere}td{font-size:16px}figure img{height:auto}dialog img{width:auto;max-width:none}footer a{display:block}pre{font:15px/1.7 monospace;white-space:pre-wrap;background:#143438;color:#e3f5f0;padding:18px;border-radius:10px} @media(max-width:550px){td,th{font-size:14px;padding:6px}.lab,.tree{padding:10px}.tree div{padding-left:8px;margin-left:0}.actions,pre{font-size:14px}}@media print{.lab{break-inside:avoid}.lab input,.lab button,.actions{display:none}pre{color:black}}.metrics{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-around;margin:18px 0;font-size:14px}.metrics b{display:block;font-size:clamp(20px,3vw,30px);line-height:1.3;font-variant-numeric:tabular-nums}.lab textarea{display:block;width:100%;font-size:16px;padding:10px;border:1px solid #71948b;color:#12453f;margin:12px 0}.example{background:#fff;padding:18px;border-radius:10px}.barrow{display:grid;grid-template-columns:160px 1fr;align-items:center;gap:10px;font-size:15px;margin:12px 0}.barrow div{background:#edf2ef}.barrow i{display:block;height:14px;background:#007265}nav a{padding:3px 8px}code{font-size:.94em} @media(max-width:530px){.barrow{display:block}.metrics{gap:8px}.metrics span{font-size:13px}.lab .actions{gap:4px 12px}.lab .actions label{margin:5px 0}}.links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}.links a,button{border-radius:6px;font-size:15px}.links a{padding:4px 12px;text-decoration:none;background:#e2eee7}.links a:hover{background:#cae5dc}h1{font-size:clamp(32px,4vw,47px)}.meta,footer{color:#50656d;font-size:14px}.demo{background:#e4efeb;padding:18px;margin:24px 0;border-radius:14px;break-inside:avoid}.demo canvas{width:100%;display:block;border-radius:8px}.demo h3{margin:0 0 15px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:16px 0}.cols label{font-size:15px}.cols output{font-weight:700;float:right}.cols input{margin:0;height:32px}.demo p{font-variant-numeric:tabular-nums}.demo button{padding:7px 14px}article{overflow-wrap:anywhere}nav summary{padding:8px}dialog img{width:auto;max-width:none}header{padding-top:26px}footer{border-top:1px solid #ccd8d0;padding-top:22px}@media(max-width:540px){.demo{padding:10px}.links a{font-size:14px}.cols{gap:6px}.links{gap:6px}}@media print{.links,button,input{display:none}}.study{background:#eef3f1;border-radius:13px;padding:20px;margin:24px 0}.study figure{margin:6px 0}.study button{margin:4px 4px 4px 0}.study label{font-weight:600}.study td:first-child{width:22%}.study td,.study th{font-size:15px}.study input{min-height:30px}.formula{font-size:18px;border-left:3px solid #ba591b;padding:12px 16px;background:#fcf1dd}.study p{font-variant-numeric:tabular-nums}.study figcaption{font-size:14px}section h3 small{display:block}.study img{background:white}section .exam{background:#f2ecdf}dialog img{min-width: min(1100px,145vw)}@media(max-width:600px){.study{padding:9px}.study td,.study th{font-size:13px;padding:5px 2px}.study button{font-size:13px;padding:7px 8px}}.plate{border:1px solid #d5dfd9;padding:8px;border-radius:12px}.plate figcaption{padding:0 10px}.predict,.ear{border:1px solid #ccd9d3;border-radius:12px;padding:16px;background:#fffdf7}.predict h3,.ear h3{margin:0}.predict button,.ear button{font-size:15px;padding:5px 14px}.predict button:hover,.ear button:hover{background:#164556}.predict p,.ear p{font-size:16px}button{cursor:pointer}@media print{.predict button,.ear button{display:none}}.solve{margin-top:28px;border-top:1px dashed #9bb7ae;padding-bottom:6px}.solve input{display:block;padding:8px 12px;width:100%;max-width:270px;font:inherit;border:1px solid #7b9994;background:white;border-radius:6px;margin:6px 0 12px}.solve button,.return{padding:7px 13px;font-size:15px;margin:3px 0}.solve [role=status]{color:#005648;font-weight:600}.solve h3 small{margin-bottom:9px}.return{background:#2f5885}.plate{overflow:hidden}
+:root{--green:#00665a;--rust:#92421a}body{background:#f7f6f0;color:#202e39;font:17px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(1180px,94%);grid-template-columns:236px minmax(0,835px);gap:5%}header{padding:26px 0 28px}header>small{display:block;margin:20px 0 6px;color:var(--rust);font-size:14px;letter-spacing:.08em}h1{font-size:clamp(31px,4vw,46px);line-height:1.25;letter-spacing:-.035em}h2 span{line-height:1.7}nav a{font-size:14px;padding:4px 9px}nav summary{font-size:16px}article{min-width:0;overflow-wrap:anywhere}section{padding:28px 0 40px}.links{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 18px}.links a,.links a:visited{display:inline-block;font-size:14px;padding:5px 11px;border-radius:6px;color:var(--green);background:#e2eee7;text-decoration:none}.links a:first-child{background:var(--green);color:white}.links a:hover{background:#cae5dc;color:#153f37}.links .turn{margin-left:auto;color:#50656d;font-size:14px}.meta{margin:20px 0 0;padding:10px 0;border-top:1px solid #c8d9d1;color:#415762;font-size:14px}.grade{border-left:4px solid var(--green);background:#e1eee8;padding:11px 16px;font-weight:650}.study,.demo,.lab,#mat-lab{border-radius:12px;background:#e7f0eb}.study table{table-layout:fixed}.study label{display:block}.study button,.solve button,.predict button{cursor:pointer}footer{font-size:14px;color:#50656d}footer a:not(.links a){display:inline}footer>a{display:block!important}footer .links a{display:inline-block}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ba591b;outline-offset:3px}#toplink{font-size:14px}dialog img{max-width:none;width:auto}figure img{height:auto}
+@media(max-width:850px){main{display:block;width:91%}body{font-size:16px}nav a{padding:3px 7px;font-size:14px}header{padding:20px 0}.links .turn{display:none}td,th{font-size:14px;padding:6px}}@media(max-width:540px){.links{gap:5px}.links a,.links a:visited{padding:4px 8px;font-size:13px}.study button,.solve button{white-space:normal}.study input{min-width:0}table{max-width:100%}.solve input{box-sizing:border-box}pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}#toplink{font-size:12px}}@media print{.links,.grade,button,input{display:none!important}}
+@media(max-width:540px){.links{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.links a,.links a:visited{grid-column:span 2;text-align:center;padding:6px 1px}.links a[href^="#"]{grid-column:span 3}.links a:first-child:nth-last-child(5){grid-column:span 4}nav:not(:has(details[open])){padding-top:5px}header>small{letter-spacing:0;font-size:13px}.study td,.study th{font-size:13px}}@media print{.links{display:none}}</style><!--learn:begin--><link rel="stylesheet" href="../assets/reader.css"><!--learn:end-->
+<body id="top" data-volume="4"><main><nav><details open><summary>第 04 册　阅读目录</summary><a href="#overview">01　先分清工作量</a>
+<a href="#frame">02　一帧的时间预算</a>
+<a href="#draw">03　Draw Call 怎么数</a>
+<a href="#batch">04　Batching 与静态合批</a>
+<a href="#inst">05　GPU Instancing</a>
+<a href="#lod">06　LOD 与屏占比</a>
+<a href="#combined">07　森林合批实验</a>
+<a href="#culling">08　可见性与剔除</a>
+<a href="#pixels">09　像素与透明叠加</a>
+<a href="#shadow">10　阴影与光照</a>
+<a href="#other">11　脚本、动画与内存</a>
+<a href="#measure">12　帧时间与 P95</a>
+<a href="#check">13　排查与验收</a>
+<a href="#ch14">14　帧时间余量</a><a href="#ch15">15　绘制提交</a><a href="#ch16">16　实例批次</a><a href="#ch17">17　细节层级</a><a href="#ch18">18　渲染分辨率</a><a href="#ch19">19　综合练习</a></details></nav>
+<script>(()=>{const menu=document.querySelector('nav details'),small=matchMedia('(max-width:850px)');menu.open=!small.matches;small.addEventListener?.('change',()=>menu.open=!small.matches)})()</script><article><header><div class="links"><a href="../index.html">全 25 册目录</a><a href="03.html">上一册</a><a href="05.html">下一册</a><a href="#ch14">参数实验</a><a href="#ch19">综合练习</a><span class="turn">04 / 25</span></div><small>COCOS CREATOR 3.8　/　模型、材质与性能　·　第 04 册</small>
+<h1>3D 游戏性能优化图解</h1><!--learn:begin--><div id="save-warning" hidden></div>
+<div class="book-progress" id="ai-task">
+<small>无公式小课　/　上线与复测　2 / 6　 ·　<a href="../index.html">换路线</a></small>
+<h3>树已经很简单了，为什么一整片森林还会卡？</h3><p><b>现场</b>　一棵树很流畅，一百棵树就卡。</p><p>一帧就是一幅画，帧耗时是准备并画出它需要多久。每次通知显卡画一批东西都要花时间，这叫绘制调用。合批或实例化能让多棵树一起提交，远景简化能减少形状细节。树叶互相覆盖还可能让同一块屏幕反复上色。</p>
+<details class="observe" data-ref="inst"><summary>看图试一试 · 看这片松林。哪些树可以共用同一套形状？</summary><div></div>
+<details><summary>看完再揭晓</summary><p>同款树即使位置、朝向不同，也有机会复用几何。能否一起绘制还要核对材质和引擎支持。</p><a href="#inst">读插图原文 →</a></details></details>
+<div class="judgment"><small>交付判断 · 选一项，可重试</small><p><b>AI 把提交次数砍半，但同一段路还是卡。下一步呢？</b></p><button type="button" data-answer="0" data-why="过程指标改善，玩家感到的停顿还在。">A　只看提交次数决定通过</button><button type="button" data-answer="1" data-why="把树叶的绘制负担单独拿出来检查，保留画质对照。">B　固定路线，对比简化树叶前后的每帧耗时和画质</button><button type="button" data-answer="0" data-why="即使变快也很难判断哪项值得保留。">C　同时改树量、灯光和视野</button><p role="status" aria-live="polite"></p></div>
+<details><summary>看返工示例，复制完整任务单</summary>
+<blockquote id="brief">目标　用同一台目标手机、同一条镜头路线，分别保留原场景、关闭树叶、降低远树细节三次记录。先说明瓶颈，再提改动。<br>复查　在同一台手机重复跑同一段森林，报告最卡位置、帧耗时和前后截图。保留树木密度，远近切换不能突然秃一片。<br>验收　设备热起来后再跑一轮，一起看慢帧和远景轮廓。仅看到提交次数下降，还不能断言玩家感觉更流畅。<br>请先确认可用工具与输入文件。把实测结果、推断和待验证事项分开列出。</blockquote>
+<button id="copy-task" type="button">复制任务单</button> <small id="copy-status" role="status"></small></details>
+<details class="bridge"><summary>换成月亮礼盒这一关，你会怎么验？</summary>
+<p>保留相同路线和树量。请 AI 交每帧用时与终点录像。即使慢帧从 70 毫秒降到 35 毫秒，若对岸平台消失，仍退回。偶发尖峰和全程缓慢分开标。</p><a href="../first-game.html#checks">回到整关验收 →</a></details>
+<p class="go-on"><a href="../chapters/05.html#ai-task">下一课 · 05 切关退出 →</a><a href="../start.html">回到纸盒实验</a></p>
+<b>学习记录</b><p id="progress-copy"></p><progress id="progress-bar" aria-label="全册已读进度"></progress>
+<div id="retry"></div><p><a id="resume-here" href="#overview">选读正文</a><a id="guided"></a></p>
+<small>小课按交付判断单独计分。以下正文、软件步骤和计算题都可选读。节末可标记已读。</small>
+<div class="related">相关章节　<a href="#overview">1 · 先分清工作量</a><a href="#combined">7 · 森林合批实验</a><a href="#pixels">9 · 像素与透明叠加</a><a href="#check">13 · 排查与验收</a></div></div><!--learn:end-->
+<h3>一片森林，为什么能少画几十次，却只快了一点？</h3>
+<p>假设你在村子周围种了 60 棵松树。打开实例化后，绘制提交少了很多，帧率却几乎没变。再给树加上三级 LOD，提交次数反而上升，画面却更流畅。两件事可以同时发生。这一册会带你把它们算清楚。</p>
+<div class="actions"><a href="#forest">算一片森林</a><a href="#tower">调 LOD</a><a href="#stats">分析帧间隔</a><a href="#check">查性能问题</a></div><div class="meta">19 步讲解　·　13 幅图　·　8 个实验　·　5 道预测题　·　5 道计算题</div></header>
+
+<section id="overview"><h2><span>第 1 步　先分清工作量</span>同一帧画面，至少有四种成本</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="有木屋、松树、木箱与篝火的山村关卡" src="../assets/images/04/01.png"><figcaption><b>图 01</b>　沿着小路看过去。松树重复得多，远处屋顶小，篝火烟雾却可能覆盖很多像素。三处要解决的问题不同。</figcaption></figure>
+<table><tr><th>你看到的现象</th><th>背后可能在忙什么</th><th>优先做的验证</th></tr>
+<tr><td>森林里摆了很多独立物件</td><td>CPU 遍历、筛选、准备渲染数据与发出绘制命令。</td><td>相同画面，切换合批或实例化，观察提交次数与 CPU 时间。</td></tr>
+<tr><td>远处小塔也有几万面</td><td>GPU 处理顶点、三角形，蒙皮还要计算变形。</td><td>只替换远处网格，记录几何量和 GPU 时间。</td></tr>
+<tr><td>靠近火焰就卡</td><td>半透明层反复覆盖屏幕，片元程序反复采样、混合。</td><td>保持相机不动，只关烟雾或降渲染分辨率做诊断。</td></tr>
+<tr><td>转弯第一次看见村子会顿</td><td>资源加载、解码、上传、程序编译或对象创建集中发生。</td><td>比较首次与第二次经过的帧时间，检查加载记录和内存。</td></tr></table>
+<p><b>Draw Call</b> 数提交了多少次绘制。<b>Batching</b> 设法把兼容工作组织在一起。<b>GPU Instancing</b> 是其中一种办法，让同一网格一次画出多个实例。<b>LOD</b> 依据投影大小选择不同复杂度的模型。它们都不会自动消除玩法脚本、碰撞和资源加载成本。</p>
+<p class="note">全篇以 Creator 3.8 为参照。其中 8 张为生成的教学示意图，点击可放大，按 Esc 返回。三个实验离线计算，示例数字不代表某款设备或项目的实测结果。</p>
+</section>
+<section id="frame"><h2><span>第 2 步　一帧的时间预算</span>先问哪一帧慢，慢在哪里</h2>
+<p>游戏每秒交付 60 幅画面，平均每幅只有约 <b>16.67 毫秒</b>。30 FPS 约为 33.33 ms，90 FPS 约为 11.11 ms，120 FPS 约为 8.33 ms。用 1000 除以目标帧率，就得到一帧的时间预算。</p>
+<p>CPU 更新输入、AI、物理和动画，选出哪些对象要画，准备好命令。GPU 接到命令后处理顶点、光栅化、着色和混合。显示系统再按刷新节奏呈现。处理器之间可以流水工作，所以两段时间不能机械相加。同步、排队和等待显示也会影响玩家实际看到的间隔。</p>
+<div class="example"><b>假设一个能充分并行的稳定场景</b>
+<div class="barrow">CPU · 12 ms<div><i style="width:50%"></i></div></div>
+<div class="barrow">GPU · 22 ms<div><i style="width:91.67%;background:#af4d22"></i></div></div>
+<div class="barrow">合批后 CPU · 7 ms<div><i style="width:29.17%"></i></div></div>
+<p>假设 GPU 仍需 22 ms，CPU 即使省下 5 ms，稳定吞吐仍受 GPU 限制。即便不考虑等待和刷新率，1000 ÷ 22 也只有约 45.5 FPS。这里的柱长按同一个 24 ms 标尺绘制。</p></div>
+<p>反过来，若 CPU 用了 22 ms，其中 15 ms 都在寻路和碰撞，剩下的渲染提交即使减半，也未必达到 60 FPS。看 CPU 耗时时，还要区分真正执行代码与等待 GPU 或垂直同步。</p>
+<aside><b>为什么优化后还是 60 FPS？</b> 启用帧率上限时，原本 14 ms 和优化后的 10 ms 都可能显示为 60 FPS。比较有效工作时间、最慢帧和持续运行后的温度表现，才能判断余量是否变大。</aside>
+</section>
+<section id="draw"><h2><span>第 3 步　Draw Call 怎么数</span>一栋房子等于一次绘制吗？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="同一栋房子的纹理视图和按部件分色的视图" src="../assets/images/04/02.png"><figcaption><b>图 02</b>　右图用颜色区分屋顶、墙、窗和烟囱，帮助想象材质分区。颜色数量本身不能告诉你实际提交了多少次。</figcaption></figure>
+<p>可以把一次 <b>Draw Call</b> 理解成一条绘制指令。让 GPU 在当前绑定的程序、纹理和渲染状态下，读取指定范围的顶点或索引，画出一批图元。准备材质、更新缓冲和切换状态也要花时间，但这些操作本身不等于绘制指令。</p>
+<p>第三册讲过，MeshRenderer 把网格的各个子网格与材质槽对应起来。Effect 中的 Pass 决定程序和状态。只有当前相机、当前阶段实际要画的内容才计入本次提交。一个节点可以产生多次绘制，一次实例化绘制也可以覆盖多个节点。</p>
+<h3>给 10 栋房子算一笔账</h3>
+<p>假设每栋有墙、屋顶、窗三个子网格，全部可见，未合批。主相机给每个子网格画一次，只有屋顶和墙投射阴影。下表分阶段计算。</p>
+<table><tr><th>阶段</th><th>假设</th><th>新增绘制</th></tr>
+<tr><td>主画面</td><td>10 栋 × 3 个子网格 × 1 次</td><td>30</td></tr>
+<tr><td>一张阴影图</td><td>10 栋 × 2 个投影子网格 × 1 次</td><td>20</td></tr>
+<tr><td>小地图相机</td><td>只看到 4 栋，仍各画 3 个子网格，不重复算阴影</td><td>12</td></tr>
+<tr><td>合计</td><td>只统计这批建筑的上述工作</td><td><b>62 次</b></td></tr></table>
+<p>若把小地图换成预先绘好的背景，这 12 次建筑绘制可能消失，但显示地图本身仍会有成本。若开了级联阴影，某栋楼还可能进入不止一个阴影分区。UI、天空盒、后处理也可能贡献其他提交。</p>
+<aside><b>比较三个常见数字。</b> Draw Calls 关注命令数，Triangles 关注三角形数量，帧时间关注耗时。两次绘制分别画 1 个和 10 万个三角形，命令数相同，工作量可以很不同。不同统计工具对批次、提交和各阶段的计数口径也会不同。</aside>
+</section>
+<section id="batch"><h2><span>第 4 步　Batching 与静态合批</span>为什么把一条街合起来，转角处反而更慢？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="石墙、长凳与花盆分开摆放和按一组组织的概念图" src="../assets/images/04/03.png"><figcaption><b>图 03</b>　右图重新摆放了物件，只用于说明组合。合批本身不会移动它们。真实合并会保留它们的相对位置，没有必要把网格焊接成连续表面。</figcaption></figure>
+<p><b>Batching，合批</b>，是把能够一起绘制的工作组织成更少批次的做法。静态合批把多个物件的顶点转换到共同空间，整合顶点和索引数据。形状可以不同，例如石墙、长凳和花盆，只要所需的数据和绘制条件兼容。</p>
+<p>假设三件物品分别有 600、300、100 个三角面，原来各画一次，合并为一个兼容子网格后有机会只画一次。三个物件都可见时，仍有 1,000 个三角面。合批本身没有帮你减面。</p>
+<h3>Creator 3.8 的运行时静态合批</h3>
+<ol><li>先划定一个小区域，例如广场北侧。把纯渲染的静态物件放入单独的来源子树，另设空的输出节点，放在来源子树之外。在 3.8.8 中，合并几何先转到来源根的局部空间。请让输出节点和来源根具有相同的世界变换，最简单是同一父节点下使用相同的局部变换。举例说，来源根在世界 X=10，子件局部 X=2，若只有平移而输出根在 0，合并后子件就会从世界 X=12 跑到 2。门、会被拾取的宝箱、单独移动的道具留在外面。</li>
+<li>按官方 MeshRenderer 文档检查子节点只包含 MeshRenderer 这一类组件，网格的顶点数据结构一致，使用相同材质。一个网格有切线而另一个没有，即使颜色一样，也需要先解决结构差异。</li>
+<li>运行时可用 <code>BatchingUtility.batchStaticModel</code> 收集并合并。先检查返回值，失败时保留原物件。成功后对照原位置、阴影和可见层，再试撤销。此时由输出节点承载合并结果，原渲染器停用。保留原始层级和材质，以便验证与撤销。<code>unbatchStaticModel</code> 用于撤销这项操作。</li>
+<li>合并后可整体移动输出根节点。单独挪动原来的花盆不会更新已经合并的几何。与它相关的碰撞、交互和脚本也要另行核查。</li></ol>
+<h3>一个具体反例</h3>
+<p>100 段墙，每段 500 面。拐角处相机只看到 5 段，逐段剔除理想情况下提交 2,500 面。如果整条街只有一个大包围盒，碰到视锥就可能提交全部 50,000 面。GPU 后续会裁剪，但命令中已经包含了更多几何。</p>
+<p>可以先按房间、街段或地形块划分。假设每块 10 段，拐角只命中两块，约为 2 次提交、10,000 面。再根据实际路线缩放分块，比较 CPU、GPU 时间和额外网格内存。运行时合并还会消耗构建时间，避免每帧重做。</p>
+<aside>旧教程可能提到每帧合并顶点缓冲的“合并 VB 合批”。Creator 的 3D MeshRenderer 文档注明这一路径已在 3.6.2 移除。3.8 的普通 3D 物件优先比较分块静态合批与 Instancing。2D 图集和 UI 合批另有规则。</aside>
+</section>
+<section id="inst"><h2><span>第 5 步　GPU Instancing</span>同一棵松树怎样画成一片森林？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="单棵松树与重复布置的松树林" src="../assets/images/04/04.png"><figcaption><b>图 04</b>　这些树轮廓相似，但枝层有差别。先查哪些树确实复用了同一份网格和材质。这正是实例化有机会发挥作用的场景。</figcaption></figure>
+<p>想象手里只有一份松树网格，另外有一张表，每行记录一棵树的变换。实例化绘制时，GPU 重复使用同一套几何，按实例读取不同的数据。这样做能少发很多相似命令，依然要为各棵树处理顶点并绘制可见像素。</p>
+<table><tr><th>实例</th><th>世界位置 X、Y、Z</th><th>绕 Y 旋转</th><th>等比缩放</th></tr>
+<tr><td>松树 A</td><td>（2，0，4）</td><td>0°</td><td>1.00</td></tr>
+<tr><td>松树 B</td><td>（7，0，2）</td><td>65°</td><td>0.85</td></tr>
+<tr><td>松树 C</td><td>（4，0，9）</td><td>130°</td><td>1.20</td></tr></table>
+<p>即使不开实例化，多个节点也可能已经共享同一份 Mesh 资源。实例化主要改变绘制组织方式。相对把树的顶点逐份复制进一个大网格，它还有机会降低几何数据的复制量，但每个实例的变换仍需存储和传递。</p>
+<h3>怎样在 Creator 3.8 里验证？</h3>
+<ol><li>准备一个只有一个子网格的普通 MeshRenderer，用同一份网格和共享材质复制几十个节点。只改变位置、旋转和等比缩放。固定相机，让它们都在视野里。</li>
+<li>先记录关闭实例化的统计。找到材质支持的 <b>USE_INSTANCING</b> 开关，启用后在相同镜头复测。为排除干扰，第一轮可单独用无阴影的测试场景，随后恢复正式项目的全部阶段再测。</li>
+<li>若没降，逐项查网格引用、子网格、材质实例、贴图、Shader 变体和渲染阶段。外观一样的两份独立材质不一定能放进同一批。每个批次能容纳多少实例也取决于实现和平台。</li>
+<li>需要独立树叶颜色或风摆相位时，可让支持它的 Effect 声明逐实例属性。顶点程序读取它，需要在片元使用时再传过去。用不同的普通材质参数逐棵改色可能拆批。</li></ol>
+<p>Creator 3.8 文档提醒，透明实例之间的混合顺序有风险，非均匀缩放可能影响法线。这条 3D 动态合批路径适用于普通模型和满足条件的预烘焙蒙皮模型。实时骨骼、UI 和粒子不能直接套用这套做法。</p>
+<table><tr><th>决策依据</th><th>静态合批</th><th>GPU 实例化</th></tr>
+<tr><td>几何</td><td>形状可不同，满足结构和材质条件后合并。</td><td>同一份可复用的几何和兼容材质。</td></tr>
+<tr><td>独立移动</td><td>合并后主要按整块移动。</td><td>可用各自的实例变换。</td></tr>
+<tr><td>典型代价</td><td>合并耗时、额外几何数据、剔除变粗。</td><td>分组与实例数据更新，材质差异可能拆批。</td></tr>
+<tr><td>先试哪里</td><td>同一房间里的固定石制装饰。</td><td>松树、路灯、箱子等重复物件。</td></tr></table>
+</section>
+<section id="lod"><h2><span>第 6 步　LOD 与屏占比</span>塔还是那座塔，为什么要做三个模型？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="石塔从精细模型到简化轮廓的三级对照" src="../assets/images/04/05.png"><figcaption><b>图 05</b>　为了比较，三座塔画得一样大。先看屋顶轮廓和门洞，再看砖缝和瓦片。缩远后优先保留轮廓，细小起伏可以改用贴图或去掉。</figcaption></figure>
+<p><b>LOD（Level of Detail，细节层次）</b>让同一物体有多种复杂度的表现。近看可见每块砖，远看只占几十像素，继续计算看不见的砖缝会浪费工作。LOD0 通常最精细，LOD1、LOD2 依次简化。屏占比低于最后一档的下限时还可以剔除。</p>
+<table><tr><th>本例档位</th><th>参考屏占比</th><th>三角面</th><th>主要保留</th></tr>
+<tr><td>LOD0</td><td>≥ 35%</td><td>8,000</td><td>门框、瓦片、石块</td></tr>
+<tr><td>LOD1</td><td>12% 至不足 35%</td><td>2,000</td><td>窗、门和塔身</td></tr>
+<tr><td>LOD2</td><td>4% 至不足 12%</td><td>400</td><td>主色和剪影</td></tr>
+<tr><td>Culled</td><td>不足 4%</td><td>0</td><td>本次视图不绘制</td></tr></table>
+<p>不要把它记成“走到 40 米就换模”。同样距离下，塔比花盆大，望远镜头又会把塔放大。下方只考虑正对相机、靠近画面中心的物体，按透视投影估计<b>参考高度比</b>。它不是像素面积占比。</p>
+<aside>参考高度比 ≈ 物体参考尺寸 ÷ [2 × 相机距离 × tan（垂直视场角 ÷ 2）]。物体离得越远，比例越小。固定正交相机的取景尺寸时，单独拉远相机不会产生相同的缩小效果，俯视游戏要检查正交取景范围。</aside>
+<div class="lab" id="tower"><h3>实验二 · 退后一步，或换一支镜头</h3>
+<canvas width="1120" height="560" aria-label="视口中的塔随距离与视场角缩放，右侧标记各级高度阈值"></canvas>
+<label>相机距离（米）　<output></output><input type="range" min="12" max="240" value="40"></label>
+<label>垂直视场角　<output></output><input type="range" min="35" max="90" value="60"></label>
+<label>物体参考尺寸（米）　<output></output><input type="range" min="2" max="10" value="8"></label>
+<div class="metrics" aria-live="polite"></div><button type="button">恢复示例</button></div>
+
+<script>
+(()=>{
+const root=document.querySelector('#tower'),c=root.querySelector('canvas').getContext('2d'),inputs=[...root.querySelectorAll('input')]
+function draw(){
+ const [d,f,h]=inputs.map(e=>+e.value),ratio=h/(2*d*Math.tan(f*Math.PI/360)),level=ratio>=.35?0:ratio>=.12?1:ratio>=.04?2:3
+ root.querySelectorAll('output').forEach((e,i)=>e.value=[d,f+'°',h][i])
+ c.setTransform(2,0,0,2,0,0);c.fillStyle='#e0eff4';c.fillRect(0,0,560,280);c.fillStyle='#ccdcb2';c.fillRect(0,230,560,50)
+ c.save();c.translate(193,230);let s=ratio*2.8;c.scale(s,s)
+ if(level<3){
+ c.fillStyle='#b98455';c.fillRect(-22,-68,44,68)
+ c.fillStyle='#92603e';c.fillRect(8,-68,14,68)
+ if(level===0){c.lineWidth=.8;c.strokeStyle='#87552d';for(let j=0;j<8;j++){let y=-8*j;c.beginPath();c.moveTo(-22,y);c.lineTo(22,y);c.moveTo(j%2?0:-10,y);c.lineTo(j%2?0:-10,y-8);c.stroke()}}
+ c.fillStyle='#146d6b';c.beginPath();c.moveTo(-29,-68);c.lineTo(0,-100);c.lineTo(29,-68);c.fill()
+ c.fillStyle='#513a2a';c.fillRect(-7,-21,14,21)
+ if(level<2){c.fillRect(-11,-53,7,12);c.fillRect(5,-53,7,12)}
+ }c.restore()
+ c.font='bold 16px system-ui';c.fillStyle='#14373f';c.fillText(ratio>.82?'近景超出上沿':level===3?'低于显示阈值':'透视相机',15,27)
+ const thresholds=[.35,.12,.04]
+ thresholds.forEach((v,i)=>{let y=230-280*v;c.fillStyle='#47716f';c.fillRect(335,y,69,1);c.fillText('L'+i+'   '+Math.round(v*100)+'%',414,y+5)})
+ c.fillStyle='#bd4c16';c.fillRect(345,230-280*ratio,9,ratio*280)
+ root.querySelector('.metrics').innerHTML='<span>参考屏占比<b>'+(100*ratio).toFixed(2)+'%</b></span><span>选中层级<b>'+['LOD0','LOD1','LOD2','剔除'][level]+'</b></span><span>示例三角面<b>'+['8,000','2,000','400','0'][level]+'</b></span>'
+}
+root.oninput=draw;root.querySelector('button').onclick=()=>{inputs.forEach(e=>e.value=e.defaultValue);draw()};draw()
+})()
+</script>
+<p>橙线表示参考高度，灰线代表阈值。默认距离 40 米，视场角 60°，8 米高的塔约占 17.32%，选中 LOD1。把距离改成 100 米，应看到 LOD2。再把距离改成 200 米，塔低于 4% 而消失。若它是导航地标，就不应该让它在玩家仍需辨认时消失。</p>
+<h3>在 Creator 3.8 里设置 LOD Group</h3>
+<ol><li>准备三份原点、尺度和朝向相同的网格。检查材质和 UV。若要使用自动匹配，模型子节点可采用 Tower_lod0、Tower_lod1、Tower_lod2 这类命名。</li>
+<li>没有现成层级时，可以在模型导入的 Model 分页查看自动 LOD 选项。面数保留比例控制简化程度，Screen Ratio 控制何时切换，两者不要混淆。自动简化后务必看薄片、边缘、门窗和 UV 接缝。</li>
+<li>手动配置时，在共同的父节点添加 LOD Group，将相应 MeshRenderer 分配到每一级。一座塔若拆为塔帽和塔身，两部分都要安排好。确保没有未纳入分组的高模同时绘制。</li>
+<li>从近到远设置递减的 Screen Ratio。也可将场景相机移到希望切换的位置，使用 Apply Current Screen Ratio。检查组件的参考点与尺寸是否与真实包围范围相符，编辑器的实时档位比上面的近似公式更适合落地校准。</li>
+<li>用实际游戏相机来回穿过阈值，检查跳变、阴影闪动、颜色突变和漏件。再用不同宽高比、视场角、缩放和分辨率复测。渲染层级发生变化时，碰撞和交互对象不应无故改变。</li></ol>
+<p>多套 LOD 网格也会增加包体和潜在的常驻内存。切换显示层级并不自动卸载高模或高分辨率纹理。若关卡相机固定、对象大小几乎不变，直接选一套合适模型可能更简单。</p>
+</section>
+<section id="combined"><h2><span>第 7 步　森林合批实验</span>为什么 Draw Call 增加了，几何量却下降了？</h2><p>每个不能合并的组分别向上取整，再相加。假设每批最多装 10 棵，两个独立组各 11 棵，就需要 2 加 2 共 4 批；直接拿 22 除以 10 会少算一批。实际还要看每个绘制阶段。</p>
+<p>以下小树林均分近、中、远三排。每棵松树有一个子网格，三个档位各有 1,200、400、100 个三角面。关闭 LOD 时全用近景网格。每个网格档位与材质组合各自成组，启用实例化后，各组按假设的容量拆成批次。</p>
+<div class="lab" id="forest"><h3>实验一 · 同一片森林，几次画完？</h3>
+<canvas width="1200" height="480" aria-label="松树分组示意，颜色区分材质，大小代表近中远三组"></canvas>
+<label>树木数量　<output></output><input type="range" min="3" max="120" step="3" value="60"></label>
+<div class="actions"><label>材质分组 <select><option value="1">共用一份</option><option value="3">三份不同材质</option><option value="0">每棵独立</option></select></label>
+<label>每批上限（假设） <select><option value="120">120</option><option value="16">16</option><option value="8">8</option></select></label></div>
+<div class="actions"><label><input type="checkbox" checked> 实例化</label><label><input type="checkbox"> 三级 LOD</label><label><input type="checkbox"> 再画一次阴影</label></div>
+<div class="metrics" aria-live="polite"></div><p class="status"></p><button type="button">恢复示例</button>
+</div>
+
+<script>
+(()=>{
+const root=document.querySelector('#forest'),[size,inst,lod,shadow]=root.querySelectorAll('input'),[mats,limit]=root.querySelectorAll('select'),c=root.querySelector('canvas').getContext('2d')
+function draw(){
+ const n=+size.value,span=n/3,cap=inst.checked?+limit.value:1,passes=shadow.checked?2:1,groups=new Map()
+ let triangles=0
+ root.querySelector('output').value=n
+ limit.disabled=!inst.checked
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,600,240)
+ for(let band=0;band<3;band++){
+ c.fillStyle=['#dceae7','#e6efeb','#f1f4e7'][band];c.fillRect(0,band*80,600,80)
+ c.fillStyle='#183e3d';c.font='bold 17px system-ui';c.fillText(['远','中','近'][band],10,band*80+34)
+ c.font='14px system-ui';c.fillText('L'+(lod.checked?2-band:0),10,band*80+54)
+ for(let j=0;j<span;j++){
+ const i=band*span+j,mat=+mats.value?j%(+mats.value):i,level=lod.checked?2-band:0,key=level+'-'+mat
+ groups.set(key,(groups.get(key)||0)+1);triangles+=[1200,400,100][level]
+ const cols=Math.min(20,span),row=Math.floor(j/cols),s=(.63+.15*band)*(span>20?.78:1.06)
+ c.save();c.translate(41+550*((j%cols)+.5)/cols,band*80+(span>20?37+row*39:61));c.scale(s,s)
+ c.fillStyle='#875635';c.fillRect(-2,-10,4,10)
+ c.fillStyle=+mats.value?['#086e60','#b75923','#5362a2'][mat]:'hsl('+((i*137)%360)+' 55% 36%)'
+ for(let l=0;l<3-level;l++){
+ const y=-6-l*8,w=14-l*3
+ c.beginPath();c.moveTo(-w,y);c.lineTo(0,-42);c.lineTo(w,y);c.fill()
+ }c.restore()
+ }}
+ let counts=[...groups.values()],draws=counts.reduce((sum,v)=>sum+Math.ceil(v/cap),0)
+ root.querySelector('.metrics').innerHTML='<span>绘制提交<b>'+draws*passes+'</b></span><span>三角面提交<b>'+(triangles*passes).toLocaleString('en-US')+'</b></span><span>每轮分组<b>'+groups.size+'</b></span>'
+ root.querySelector('.status').textContent='每轮 '+groups.size+' 个兼容组，各含 '+Math.min(...counts)+(Math.max(...counts)>Math.min(...counts)?'～'+Math.max(...counts):'')+' 棵。'+(inst.checked?'每组按 '+cap+' 棵分批并分别向上取整。':'逐棵提交。')+'每轮 '+draws+' 次 × '+passes+' 轮。相同数量全部使用近景网格时，每轮有 '+(n*1200).toLocaleString('en-US')+' 个三角面。'
+}
+root.oninput=draw;root.querySelector('button').onclick=()=>{size.value=60;inst.checked=true;lod.checked=shadow.checked=false;mats.selectedIndex=limit.selectedIndex=0;draw()};draw()
+})()
+</script>
+<p class="note">这是可手算的理想模型。彩色树图标只表示分组，不对应真实顶点。阴影开关假设每棵树按相同几何与分组再画一次。实际阴影可见集合、Pass、合批条件和批容量可能不同。这里不估算 FPS。</p>
+<h3>照着做一次，先猜结果再按开关</h3>
+<table><tr><th>60 棵，共享材质</th><th>绘制次数</th><th>提交三角面</th><th>发生了什么</th></tr>
+<tr><td>逐棵绘制</td><td>60</td><td>72,000</td><td>全部近景网格</td></tr>
+<tr><td>只开实例化</td><td>1</td><td>72,000</td><td>每批容纳 120 棵，几何量不变</td></tr>
+<tr><td>再开 LOD</td><td>3</td><td>34,000</td><td>三种网格，分别成组</td></tr>
+<tr><td>再开阴影</td><td>6</td><td>68,000</td><td>本例重复相同一轮</td></tr></table>
+<p>三级 LOD 这一行的三角面是 20 ×（1,200 + 400 + 100）= 34,000。与只开实例化相比，少了约 52.8% 的三角面，却多出两次提交。现在把每批上限调成 16，关闭阴影，每个档位有 20 棵，分别拆为 16 + 4，所以要 6 次绘制。换成每棵独立材质，便回到 60 组。</p>
+<aside><b>怎样选择方案？</b> 如果瓶颈在 CPU 提交，先减少不必要的分组。如果瓶颈在顶点处理，允许多几次提交来换取更少几何可能更合算。如果是烟雾填满屏幕，两种方案都可能帮不上多少忙。</aside>
+</section>
+<section id="culling"><h2><span>第 8 步　可见性与剔除</span>摄像机没看见，是否就没有成本？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="相机俯视示意，彩色区域在视锥内，外围灰色区域在视野外" src="../assets/images/04/06.png"><figcaption><b>图 06</b>　把扇形理解成三维视锥的俯视投影。真实的透视视锥还受近远裁剪面、上下边界限制。此图没有计算遮挡关系。</figcaption></figure>
+<ul><li><b>视锥剔除 Frustum Culling。</b> 测试物体的包围盒或包围球是否完全在相机可见范围之外。保守地保留与边界相交的物体，避免只露出一角就被错误隐藏。</li>
+<li><b>遮挡剔除 Occlusion Culling。</b> 房子后面的石头仍在视锥内。要提前知道它完全被挡住，需要额外的可见性信息或算法。不能假设任何 Creator 项目都会自动省掉这些提交。</li>
+<li><b>背面剔除 Back-face Culling。</b> 根据三角形绕序排除不需要画的朝向，通常不会消除物体这一条 Draw Call。双面树叶要兼顾背面是否可见。</li>
+<li><b>深度测试 Depth Test。</b> 决定片元是否被更近的表面挡住。硬件有机会在着色之前拒绝部分片元，但这不表示 CPU 没有提交后方网格。</li></ul>
+<p>还要分别看主相机、小地图、阴影和其他离屏视图。一棵树在主相机外仍可能向画面内投影。关闭某个渲染器也不会自动停掉对应的寻路、动画更新、物理和网络同步。只有确认不影响玩法时，才按距离降低非关键更新频率。</p>
+<h3>包围盒为什么会影响正确性？</h3>
+<p>假设顶点程序让树冠左右摆动，原来的包围范围却只覆盖静止姿势。相机走到边缘时，树可能突然整棵消失。包围盒太小会误剔除，太大则削弱剔除效果。调整后要沿视野四边、最大动画幅度和阴影方向检查。</p>
+</section>
+<section id="pixels"><h2><span>第 9 步　像素与透明叠加</span>一团烟只有几个面，为什么比房子还贵？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="篝火的烟雾和重叠层数的伪彩色示意" src="../assets/images/04/07.png"><figcaption><b>图 07</b>　越偏红，表示同一块屏幕被更多烟雾层覆盖。颜色用于解释 Overdraw，图中没有真实的 GPU 计数。</figcaption></figure>
+<p><b>Overdraw（重复绘制）</b>指同一屏幕位置在一帧中被多次处理。想象有 8 张透明烟雾卡片，每张都覆盖屏幕的四分之一。虽然只有 16 个三角形，总覆盖量却相当于两屏。在 1920 × 1080 下，粗算约有 415 万个覆盖样本，尚未算主场景。</p>
+<p>实际片元调用数还受裁剪、深度、采样和硬件执行方式影响。透明混合常需要保留多层颜色，大片透明空白不一定免费，Alpha Test 也可能要先采样才能决定丢弃。</p>
+<h3>一个有用的诊断开关</h3>
+<p>保持摄像机和内容不变，把实际 3D 渲染目标宽高都临时调到 75%。像素量变成 0.75² = 56.25%，相当于减少 43.75%。如果 GPU 时间明显下降，优先查像素着色、透明覆盖、后处理与带宽。若变化很小，再看 CPU、顶点、固定成本或帧率上限。这个实验不能直接证明单个 Shader 有问题。</p>
+<ul><li>先缩紧粒子卡片的透明边缘，避免大量空白像素。检查近景时的粒子尺寸、同屏发射数量与寿命。</li><li>逐项停用 Bloom、景深、全屏模糊和额外渲染目标，分别记录差值。检查是否有相机不必要地重复画整层背景。</li><li>普通场景像素着色较重时，先在副本里换成简单材质定位。回到正式版再尽量保留原有质感，比较删去哪些采样对最终画面影响最小。</li></ul>
+</section>
+<section id="shadow"><h2><span>第 10 步　阴影与光照</span>为什么开阴影可能多画一遍场景？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="同一座小屋与松树，右侧有明显的方向光投影" src="../assets/images/04/08.png"><figcaption><b>图 08</b>　看围栏、屋顶和树在地面上的投影。图示比较视觉差异，不能从一张成图判断阴影是实时还是烘焙的。</figcaption></figure>
+<p>常见的 Shadow Map 做法先从光的角度渲染投影物的深度，再在画主画面时判断表面是否被遮住。投影物需要额外的几何提交，接收阴影的材质也可能多做采样与过滤。阴影图分辨率、覆盖距离、级联数量和投影物数量分别影响不同成本。</p>
+<table><tr><th>控制项</th><th>可能节省什么</th><th>要回看什么</th></tr>
+<tr><td>减少投影的小装饰</td><td>阴影阶段的提交和几何处理</td><td>角色脚底、可交互道具是否还有接触感</td></tr>
+<tr><td>缩小阴影覆盖距离</td><td>可能减少入选投影物，近处分配到的精度也可能提高</td><td>远处移动时是否突然断影</td></tr>
+<tr><td>降低阴影图边长</td><td>边长减半，等格式同层数下纹素数约为四分之一</td><td>锯齿、闪烁，提交次数未必改变</td></tr>
+<tr><td>烘焙固定场景光照</td><td>可减少部分实时计算</td><td>光照贴图内存、第二套 UV、移动物体与静态场景的衔接</td></tr></table>
+<p>如果美术目标允许，远处固定建筑可以采用烘焙照明，近处角色保留动态投影。只关掉所有阴影得到的速度差说明这部分值得研究，不能把明显降画质的版本当作等画质优化成果。</p>
+</section>
+<section id="other"><h2><span>第 11 步　脚本、动画与内存</span>Draw Call 不高，为什么仍然掉帧？</h2>
+<h3>CPU · 找每帧重复做的事</h3>
+<p>假设敌人有 200 个，每个都遍历其余 199 个寻找目标，一轮就是 39,800 次候选检查。若空间分区后平均只要检查 8 个邻居，就约为 1,600 次，另需计算维护分区的代价。用相同的敌人和路径验证目标选择、边界与攻击范围，别漏掉隔壁格子里的敌人。</p>
+<ul><li>从调用栈找高频搜索、反复排序、节点遍历、临时数组和字符串。缓存稳定引用，检测失效时机。大量短命对象还可能引发垃圾回收尖峰。</li>
+<li>子弹、飘字和特效可试对象池。归还时重置计时器、事件、粒子和状态，限制池容量。对象池能减轻创建销毁的压力，不能使活跃对象的更新免费。</li>
+<li>物理先查碰撞分组、接触对、复杂碰撞体和固定步长追赶。简化碰撞体后复测命中、穿墙和快速移动。只给视觉装饰做降频，关键玩法逻辑要保持一致。</li></ul>
+<h3>角色 · 把动画、蒙皮和绘制分开量</h3>
+<p>角色多时，分别观察骨骼姿势计算、骨骼数据传递、蒙皮顶点、装备子网格与阴影。对不需实时改骨的固定动作可测试预烘焙 SkeletalAnimation。若要动态 IK、程序化骨骼或复杂混合，保留所需能力。验证挂点、循环、脚步事件与命中时机。</p>
+<p>优先用 SkinnedMeshRenderer 验证标准方案。不要为了减少绘制次数，改成每帧用 TypeScript 遍历所有角色顶点、重建整张网格。若怀疑上传带宽，记录每帧写入或上传的字节数，与 CPU 和 GPU 时间对照。</p>
+<h3>内存 · 压缩包小不代表显存小</h3>
+<p>一张 2048 × 2048 的未压缩 RGBA8 纹理，基础层约 16 MiB，完整 Mipmap 链约 21.33 MiB。十张互不共享的同类图约 213 MiB。PNG 或 JPG 文件大小反映传输和存储，运行时还要看实际 GPU 纹理格式。ASTC、ETC2 等格式需要检查设备支持和回退路径。</p>
+<p>用实际镜头选择贴图分辨率。远景纹理使用 Mipmap 可减轻闪烁和采样压力，也会增加存储。留意材质实例、渲染目标、静态合并网格、不同 LOD 和资源缓存是否长期共存。连续进出关卡，看内存能否回到稳定区间。一次峰值不足以证明泄漏。</p>
+<h3>加载 · 只在第一次看见时卡</h3>
+<p>将冷启动、首次进入和重复经过分开测。按时间标记下载、解码、资源上传、Shader 变体首次使用和节点创建。可以尝试按关卡分批预载、复用资源、分帧实例化。检查是否只是把卡顿转移到启动页，或用更大的常驻内存换来了平滑。</p>
+</section>
+<section id="measure"><h2><span>第 12 步　帧时间与 P95</span>两次平均 FPS 相同，玩家为什么感觉不同？</h2>
+<p>把逐帧间隔从小到大排列。下面用最近秩法，P95 取第 ⌈0.95 × 样本数⌉ 个值，P99 同理。数值越大，尾部慢帧越长。帧间隔描述交付节奏，不能当成 GPU 单独耗时。不同工具的百分位算法可能略有区别。</p>
+<div class="lab" id="stats"><h3>实验三 · 平均值能看见卡顿吗？</h3>
+<label>逐帧间隔（毫秒，空格、换行或逗号分隔）<textarea rows="4" spellcheck="false"></textarea></label>
+<div class="actions"><button type="button">均匀示例</button><button type="button">尖峰示例</button><button type="button">清空</button></div>
+<p class="status" role="status"></p><div class="metrics"></div>
+<canvas width="1120" height="340" aria-label="横轴为帧序号，纵轴为帧间隔，红色标示超过 33.33 毫秒的帧"></canvas></div>
+
+<script>
+(()=>{
+const root=document.querySelector('#stats'),input=root.querySelector('textarea'),c=root.querySelector('canvas').getContext('2d'),info=root.querySelector('.status'),out=root.querySelector('.metrics')
+function draw(){
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,560,170);out.textContent=''
+ const values=input.value.trim().split(/[\s,，]+/).map(Number)
+ if(values.some(v=>!Number.isFinite(v)||v<=0||v>600000)||values.length>100000){info.textContent='请输入 1 至 100,000 个正数，每项不超过 600,000 ms。不要粘贴表头、时间戳或 FPS。';return}
+ const a=values.slice().sort((a,b)=>a-b),n=a.length,mean=a.reduce((s,v)=>s+v,0)/n,p=q=>a[Math.ceil(n*q)-1],max=a[n-1],peak=Math.max(40,max)
+ info.textContent=n+' 帧，平均间隔 '+mean.toFixed(2)+' ms，最慢 '+max.toFixed(2)+' ms，超过 33.33 ms 的有 '+a.filter(v=>v>33.33).length+' 帧。'+(n<100?'样本较短，尾部百分位易受单帧影响。':'')
+ out.innerHTML=['平均 FPS','P95 · ms','P99 · ms'].map((s,i)=>'<span>'+s+'<b>'+[1000/mean,p(.95),p(.99)][i].toFixed(2)+'</b></span>').join('')
+ c.font='14px system-ui'
+ for(const k of [16.67,33.33]){let y=151-135*k/peak;c.fillStyle='#779395';c.fillRect(56,y,490,1);if(peak<145||k===33.33)c.fillText(String(k),7,y+4)}
+ const bins=Math.min(n,490),width=490/bins
+ for(let i=0;i<bins;i++){const v=Math.max(...values.slice(Math.floor(i*n/bins),Math.floor((i+1)*n/bins))),h=135*v/peak;c.fillStyle=v>33.33?'#be481e':'#007265';c.fillRect(56+i*width,151-h,Math.max(1,width-.75),h)}
+}
+function sample(i){input.value=i===2?'':Array.from({length:100},(_,j)=>i===0?17:(j===31||j===73?66:16)).join(' ');draw()}
+root.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>sample(i));input.oninput=draw;sample(1)
+})()
+</script>
+<p>两组示例都含 100 帧，总时长都是 1,700 ms，平均约 58.82 FPS。均匀组每帧 17 ms。尖峰组有 98 帧为 16 ms、两帧为 66 ms，P95 为 16 ms，P99 却升到 66 ms。只看 P95 甚至会误以为尖峰组更好。</p>
+<p class="note">请输入同一种口径的逐帧间隔，不能用平均 FPS 反推原始分布。平均 FPS 按总帧数除以总秒数计算。图中从左到右为时间，超过 33.33 ms 以橙红色标出。超过 490 帧时每列显示小段内的最大值，统计仍用全部输入。数据只在当前页面运算，刷新不会保存。</p>
+<h3>Creator 项目里，实际怎么量？</h3>
+<ol><li><b>先保存可回退基线。</b> 记下提交版本、Creator 小版本、设备、系统、浏览器或小游戏基础库、构建模式、分辨率、渲染管线、画质、帧率上限与测试路线。确定玩家最在意的目标，例如战斗中 60 FPS 和技能释放时不卡顿。</li>
+<li><b>找到一个能重复的片段。</b> 选村口全景、森林转弯、篝火贴脸、群战峰值和首次进场。固定相机、输入、随机种子、对象数量和采样时长。可先预热 30 秒再记录 60 秒，重复三轮，冷启动单列。时间仅是采样示例。</li>
+<li><b>分平台取证。</b> 先在可用的运行统计中记录 FPS、Draw Calls、三角面等。Web 用浏览器 Performance 时间线查主线程、长任务、分配和回收。Creator 3.8 的原生 Profiler 有单独的原生构建配置；原生 GPU 时间需要对应图形分析工具或可用的计时数据。小游戏还要用目标平台真机工具复核。</li>
+<li><b>只改一个变量。</b> A 为原版，B 只打开实例化。交替测 A、B，记录温度和功耗状态，避免后测版本因降频吃亏。再以同样方法单独测 LOD、阴影与分辨率。</li>
+<li><b>检查数据口径。</b> CPU 脚本、引擎渲染、GPU 时间与帧间隔分别列出。取不到 GPU 计时就写“未采集”，附分辨率对照等间接证据。不要把脚本调用渲染接口的耗时写成 GPU 时间。</li>
+<li><b>复验画面与玩法。</b> 同镜头对照纹理、阴影、LOD 跳变、遮挡、武器与碰撞。Web 和原生分别记录，常规峰值和人为超载分开。调试工具自身也有开销，用相同配置比较，最终再在接近发布的包里确认。</li></ol>
+
+<details><summary>展开可复制的 A/B 记录模板</summary><pre>项目与版本 / 可回退提交
+设备、系统、平台、构建模式、图形后端
+画质、帧率上限、分辨率、渲染比例
+场景与路线、输入、种子、同屏数量
+冷启动或预热、采样时长、重复轮次
+A 原方案 / B 唯一改动
+平均 FPS、P95 / P99 / 最大帧间隔（ms）
+CPU 脚本 / 引擎提交 / GPU（ms）
+Draw Calls / 三角面 / 上传量（字节每帧）
+进场峰值、稳定内存、离开后的内存
+画面对照、玩法结果、未测项及原因
+结论、代价与回退方式</pre></details>
+</section>
+<section id="check"><h2><span>第 13 步　排查与验收</span>遇到掉帧，下一步试什么？</h2>
+<table><tr><th>观察结果</th><th>下一次单变量测试</th></tr>
+<tr><td>同屏树越多，CPU 提交越慢</td><td><a href="#inst">共用网格与材质，试实例化</a>。若仍拆批，确认变体、子网格和材质引用。</td></tr>
+<tr><td>提交降了，但进拐角 GPU 更慢</td><td><a href="#batch">缩小静态合并范围</a>，观察视锥内提交三角面与内存。</td></tr>
+<tr><td>拉远后几何量仍很大</td><td><a href="#lod">检查 LOD Group 的可见档位</a>，排除重复高模与未配置的子渲染器。</td></tr>
+<tr><td>分辨率一降就变快</td><td><a href="#pixels">分开测透明层、全屏效果和材质</a>，记录 GPU 时间，不要直接认定某一张贴图有问题。</td></tr>
+<tr><td>开启光照后开销大</td><td><a href="#shadow">单独切换投影物、阴影距离与贴图尺寸</a>。区分额外绘制与采样。</td></tr>
+<tr><td>GPU 空闲，脚本很忙</td><td><a href="#other">检查 AI、物理、骨骼更新、GC</a>。先从最耗时的调用栈定位。</td></tr>
+<tr><td>平均稳定，偶尔停顿</td><td><a href="#measure">看帧间隔曲线和最慢帧</a>，对齐首次加载、资源上传、回收等事件。</td></tr></table>
+<h3>练习 · 用数据决定下一步</h3>
+
+<details><summary>60 棵树按 3 个 LOD 和 3 种材质均匀分组，每批上限 120，主画面最少几次？</summary>在本页实验条件下，每档都有三种材质，共 9 个非空组，每组能一次画完，共 9 次。若某个档位没有可见树，则对应空组不提交。</details>
+
+<details><summary>把 100 个宝箱都设成同一份材质，就一定只画一次吗？</summary>共享材质只满足部分条件。还要看网格是否相同、子网格数量、合批路径、批容量和实际渲染阶段。先在单相机单阶段下测，再恢复完整场景。</details>
+
+<details><summary>角色在屏幕外还消耗大量 CPU，LOD 没生效吗？</summary>LOD 主要选择显示细节。先检查屏幕外角色的 AI、动画、物理是否还在更新。是否允许停更由玩法决定。</details>
+
+<details><summary>能否给所有手机规定统一的 Draw Call 和面数红线？</summary>不能据单个数值判断帧时间。固定设备档、分辨率、材质、光照和场景负载后逐步加压，找到自己项目跨过目标帧预算的位置，给正常峰值和热降频留余量。</details>
+<aside><b>回到开头的森林。</b> 用实例化减少重复命令，用 LOD 减少远景几何，用剔除跳过不需要的对象。只有当对照数据显示原来的瓶颈缓解，画面、交互与内存也通过复查，才把方案保留下来。</aside></section>
+<section id="ch14"><h2><span>第 14 步　帧时间余量</span>60 帧目标下，还能再花几毫秒？</h2><p>一秒只有一千毫秒。目标越高，每帧能够使用的时间越短。负值表示超过预算，不能解释成负的帧率。</p>
+<p class="formula">剩余时间 = 1000 ÷ 目标帧率 − 当前帧耗时</p><p>先看同一段游戏里的慢帧。若平均耗时 14 毫秒，偶尔一次资源创建耗费 40 毫秒，平均值合格也不能排除明显卡顿。</p><h3>动手试一试</h3><p>把目标从 60 调到 90，保持 14 毫秒不变。再试 30 帧目标下的 35 毫秒慢帧。</p>
+<div class="study" data-units='["单帧耗时毫秒","目标帧率","剩余毫秒"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为单帧耗时毫秒。绿线按当前目标帧率计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>单帧耗时毫秒 <output></output><input type="range" min="1" max="50" value="14" step="0.5"></label><label>目标帧率 <output></output><input type="range" min="20" max="120" value="60" step="10"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>单帧耗时毫秒</th><th>目标帧率</th><th>剩余毫秒</th></tr></thead><tbody></tbody></table></div>
+<details><summary>CPU 用 8 毫秒，GPU 用 12 毫秒，能直接填 20 吗？</summary><p>两者可能在不同帧上重叠运行。先看实际帧间隔和等待关系，再分别定位哪个阶段超限。</p></details></section>
+<section id="ch15"><h2><span>第 15 步　绘制提交</span>每棵松树有两块材质，整片林要画多少次？</h2><p>假设树干和树叶各自对应一个子模型，单台相机、主颜色阶段各画一次。即使复用同一棵树的资源，未合批时每个实例仍分别提交。</p>
+<p class="formula">无合批估算 = 可见对象数 × 每个对象的实际绘制单元数</p><p>若额外打开投影，只增加真正参与阴影的那些绘制。多相机、额外 Pass 和实际可见性都可能改变统计。</p><h3>动手试一试</h3><p>对照一棵树分成两组和四组。假设只有树干投影，为两组方案额外加入一次树干绘制。</p>
+<div class="study" data-units='["可见树数","每棵参与的绘制单元","提交次数"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为可见树数。绿线按当前每棵参与的绘制单元计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>可见树数 <output></output><input type="range" min="5" max="150" value="60" step="5"></label><label>每棵参与的绘制单元 <output></output><input type="range" min="1" max="6" value="2" step="1"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>可见树数</th><th>每棵参与的绘制单元</th><th>提交次数</th></tr></thead><tbody></tbody></table></div>
+<details><summary>合并材质槽位会同时减少三角面吗？</summary><p>材质组织和网格几何是两项独立统计。合并前后应分别看提交次数、三角形和纹理成本。</p></details></section>
+<section id="ch16"><h2><span>第 16 步　实例批次</span>实例化以后为什么仍然有好几次提交？</h2><p>假设一组可见松树全部满足实例化要求，每批可放指定数量。最后一批即使只有一棵，也要送出一次。容量是示例值，不是 Creator 的固定上限。</p>
+<p class="formula">批次数 = 向上取整(实例数 ÷ 每批容量)</p><p>切换材质、网格、细节级别或其他不兼容状态时，需要分别分组再向上取整。把所有对象相加后统一取整可能低估真正的批次。</p><h3>动手试一试</h3><p>保持容量 40，比较 80 和 85 棵。再把 80 棵分成 45 棵与 35 棵两组，手算分别提交的结果。</p>
+<div class="study" data-units='["相同实例数","每批示例容量","所需批次数"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为相同实例数。绿点按当前每批示例容量计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。只标滑块能选到的采样点，不跨跳变连线。</figcaption></figure><div class="cols"><label>相同实例数 <output></output><input type="range" min="5" max="250" value="100" step="5"></label><label>每批示例容量 <output></output><input type="range" min="10" max="100" value="40" step="5"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>相同实例数</th><th>每批示例容量</th><th>所需批次数</th></tr></thead><tbody></tbody></table></div>
+<details><summary>为什么关闭实例化反而没有明显变慢？</summary><p>可能瓶颈在像素着色、阴影或脚本。确认命令数确实变化，再对照 CPU 与 GPU 耗时。</p></details></section>
+<section id="ch17"><h2><span>第 17 步　细节层级</span>把一半远树换成低模，几何量会减半吗？</h2><p>固定近树各一万三角，远树可调。远景占比为 50% 时，即便远树只剩两千三角，仍有五十棵远树需要参与绘制。</p>
+<p class="formula">一百棵树的总量 = 近景数量 × 10 + 远景数量 × 远树面数，单位为千</p><p>这里只看一遍几何，未计切换交叠、额外阴影和剔除。远树降低三角面以后，树叶透明片的覆盖可能几乎不变。</p><h3>动手试一试</h3><p>保持一百棵，将远景比例从 0 提到 75%。再把远树面数改到与近树相等，观察曲线为什么不再下降。</p>
+<div class="study" data-units='["远景比例 %","远树千三角","全林千三角"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为远景比例 %。绿线按当前远树千三角计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>远景比例 % <output></output><input type="range" min="0" max="100" value="50" step="5"></label><label>远树千三角 <output></output><input type="range" min="1" max="10" value="2" step="1"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>远景比例 %</th><th>远树千三角</th><th>全林千三角</th></tr></thead><tbody></tbody></table></div>
+<details><summary>怎样判断切换是否太早？</summary><p>让镜头沿同一轨迹靠近和远离，检查轮廓跳变、阴影变化与屏幕占比，再核对目标设备的耗时。</p></details></section>
+<section id="ch18"><h2><span>第 18 步　渲染分辨率</span>画面宽高各缩到八成，像素工作量变多少？</h2><p>宽和高各乘 0.8 时，面积乘 0.64。对全屏后处理来说，每一轮都需要访问这块区域。此处假设所有轮次使用相同缩放。</p>
+<p class="formula">逻辑覆盖 = 1920 × 1080 × 缩放² × 轮数</p><p>统计的是逻辑像素数。不同着色器的采样次数和带宽不同，部分界面仍可能按原始分辨率绘制，实际时间不会严格成比例。</p><h3>动手试一试</h3><p>固定两轮，比较 100%、80% 与 50%。再回到同一场景，检查分辨率改变是否显著影响帧时间。</p>
+<div class="study" data-units='["宽高缩放 %","全屏绘制轮数","百万像素覆盖"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为宽高缩放 %。绿线按当前全屏绘制轮数计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>宽高缩放 % <output></output><input type="range" min="25" max="100" value="80" step="5"></label><label>全屏绘制轮数 <output></output><input type="range" min="1" max="8" value="2" step="1"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>宽高缩放 %</th><th>全屏绘制轮数</th><th>百万像素覆盖</th></tr></thead><tbody></tbody></table></div>
+<details><summary>降低分辨率后完全不变该查哪里？</summary><p>确认实际渲染目标确实变小，再排查 CPU、垂直同步、帧率限制或其他不随像素量变化的阶段。</p></details></section>
+<section id="ch19"><h2><span>第 19 步　综合练习</span>给森林关卡做一次性能预估</h2><p>以下各题单独改变一个条件，分别使用毫秒、提交次数、批次、千三角与百万像素。不同单位不能直接加成一个总分。</p><p>先独立计算，再核对答案。百分数直接填数字，整数答案请填准确值，非整数建议保留四位小数，允许约 0.5% 的相对误差。「载入实验」会重置对应图表，并填入本题条件。提交记录保存在当前浏览器，最近一次提交计分，可在总目录导出备份。</p><p class="grade" role="status"></p>
+<div class="solve" data-values="18,60"><h3><small>1 / 5　帧时间余量</small>帧预算还剩多少毫秒？超出预算填负数。</h3><!--learn:begin--><p class="given">本题采用　剩余时间 = 1000 ÷ 目标帧率 − 当前帧耗时。</p><!--learn:end--><p>单帧耗时毫秒 = 18　·　目标帧率 = 60</p><label>剩余毫秒 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>先用一千除以六十得到一帧时间，再扣掉十八。负数表示超出预算。</p></details></div>
+<div class="solve" data-values="75,3"><h3><small>2 / 5　绘制提交</small>七十五棵树均有三个实际绘制单元时需几次提交？</h3><!--learn:begin--><p class="given">本题采用　无合批估算 = 可见对象数 × 每个对象的实际绘制单元数。</p><!--learn:end--><p>可见树数 = 75　·　每棵参与的绘制单元 = 3</p><label>提交次数 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>没有合批且只看题中的绘制单元，每棵的次数相加即可。</p></details></div>
+<div class="solve" data-values="125,30"><h3><small>3 / 5　实例批次</small>同一组一百二十五个实例至少需要几批？</h3><!--learn:begin--><p class="given">本题采用　批次数 = 向上取整(实例数 ÷ 每批容量)。</p><!--learn:end--><p>相同实例数 = 125　·　每批示例容量 = 30</p><label>所需批次数 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>前四批可以放一百二十个，剩下五个也需要额外一批。</p></details></div>
+<div class="solve" data-values="70,3"><h3><small>4 / 5　细节层级</small>七成树切换后单遍还剩多少千三角？</h3><!--learn:begin--><p class="given">本题采用　一百棵树的总量 = 近景数量 × 10 + 远景数量 × 远树面数，单位为千。</p><!--learn:end--><p>远景比例 % = 70　·　远树千三角 = 3</p><label>全林千三角 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>三十棵近树各十千，七十棵远树各三千。结果按千三角填写。</p></details></div>
+<div class="solve" data-values="75,4"><h3><small>5 / 5　渲染分辨率</small>四轮全屏处理合计覆盖多少百万像素？</h3><!--learn:begin--><p class="given">本题采用　逻辑覆盖 = 1920 × 1080 × 缩放² × 轮数。宽高分别乘缩放比例，最后除以一百万。</p><!--learn:end--><p>宽高缩放 % = 75　·　全屏绘制轮数 = 4</p><label>百万像素覆盖 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>先算 1440 乘 810，再乘四轮并除以一百万。</p></details></div><p>关联阅读　<a href="19.html">第 19 册 · GPU渲染管线与缓冲</a></p></section><footer><div class="links"><a href="../index.html">全 25 册目录</a><a href="03.html">上一册</a><a href="05.html">下一册</a><a href="#ch14">参数实验</a><a href="#ch19">综合练习</a><span class="turn">04 / 25</span></div><h3>延伸阅读 · Creator 3.8 官方资料（联网）</h3>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/editor/rendering/lod.html">多层次细节 · LOD Group 与导入配置</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/advanced-topics/profiler.html">原生性能剖析器 Profiler</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/shader/instanced-attributes.html">自定义几何体实例化属性</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/engine/renderable/model-component.html">MeshRenderer · 静态合批和 Instancing 限制</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/animation/skeletal-animation.html">骨骼动画 · 预烘焙与实例化</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/shader/effect-builtin-pbr.html">标准材质 · USE_INSTANCING 与材质开关</a>
+<a href="https://docs.cocos.com/creator/3.8/api/en/class/BatchingUtility?id=static-methods">BatchingUtility · 合并与撤销 API</a>
+<p>第四册 · 教学插图与互动实验均可离线阅读。本册提供教学算例与复测步骤，未在 Creator 或目标设备执行性能测试。</p></footer></article></main>
+
+<script>(()=>{const {sin,cos,tan,asin,atan,sqrt,hypot,abs,pow,log2,log10,exp,floor,ceil,round,min,max,PI}=Math,R=PI/180
+const models=[(x,y)=>1000/y-x,(x,y)=>x*y,(x,y)=>ceil(x/y),(x,y)=>10*(100-x)+x*y,(x,y)=>1920*1080*(x/100)**2*y/1e6],fmt=x=>String(+x.toFixed(4)),col=['#086955','#c04f19','#325e92']
+document.querySelectorAll('.study').forEach((el,i)=>{
+ const [x,y]=el.querySelectorAll('input'),[ox,oy]=el.querySelectorAll('output'),[reset,keep,compare]=el.querySelectorAll('button'),msg=el.querySelector('[role=status]'),pic=el.querySelector('img'),[u,v,w]=JSON.parse(el.dataset.units),calc=models[i],lo=+x.min,hi=+x.max,step=+x.step,n=round((hi-lo)/step)
+ let A=+x.defaultValue,B=+y.defaultValue
+ function draw(){let a=+x.value,b=+y.value,z=calc(a,b),ref=calc(A,B),m=calc(a,B)
+ ox.value=fmt(a);oy.value=fmt(b)
+ let data=Array.from({length:n+1},(_,j)=>+((lo+j*step).toFixed(6))),ys=data.flatMap(t=>[calc(t,B),calc(t,b)]),L=min(...ys),H=max(...ys)
+ if(H===L){L--;H++}
+ const X=t=>108+614*(t-lo)/(hi-lo),Y=t=>310-226*(t-L)/(H-L),txt=(x,y,t,k='#21374a',side='middle',size=19)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+side+'" fill="'+k+'" font-size="'+size+'">'+t+'</text>',line=(x,y,a,b,k='#ccdbda')=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+k+'"/>'
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="600" viewBox="0 0 760 400" font-family="system-ui,sans-serif"><rect width="760" height="400" fill="#fffefa"/>'+txt(28,37,w,col[0],'start',22)+txt(730,37,'当前 '+fmt(z),col[1],'end',22)
+ for(let j=0;j<=4;j++){let t=L+j*(H-L)/4;s+=line(108,Y(t),722,Y(t))+txt(97,Y(t)+6,fmt(t),'#4e6271','end',16)}
+ for(let j=0;j<=min(4,n);j++){let t=data[round(n*j/min(4,n))];s+=txt(X(t),341,fmt(t))}
+ s+=txt(416,379,u)
+ for(let [k,h,j] of [[B,A,2],[b,a,0]]){s+=([3].includes(i+1)?data.map(t=>'<circle cx="'+X(t)+'" cy="'+Y(calc(t,k))+'" r="2.3" fill="'+col[j]+'"/>').join(''):'<polyline fill="none" stroke="'+col[j]+'" stroke-width="4" '+(j?'':'opacity=".85"')+' points="'+data.map(t=>X(t)+','+Y(calc(t,k))).join(' ')+'"/>')+line(X(h),310,X(h),Y(calc(h,k)),col[j])+'<circle cx="'+X(h)+'" cy="'+Y(calc(h,k))+'" r="'+(j?10:7)+'" fill="'+(j?col[2]:col[1])+'" stroke="white" stroke-width="2"/>'}
+ pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s+'</svg>');pic.alt=u+'与'+w+'的关系，当前值'+fmt(z)
+ msg.textContent='对照组 '+fmt(ref)+'，当前 '+fmt(z)+'，相差 '+fmt(z-ref)+'。'
+ el.querySelector('tbody').innerHTML=[[A,B,ref,'对照'],[a,B,m,'先改横轴'],[a,b,z,'再改条件']].map(([p,q,r,name])=>'<tr><td>'+name+'</td><td>'+fmt(p)+'</td><td>'+fmt(q)+'</td><td>'+fmt(r)+'</td></tr>').join('')
+ }
+ el.oninput=draw;reset.onclick=()=>{x.value=A=x.defaultValue;y.value=B=y.defaultValue;A=+A;B=+B;draw()};keep.onclick=()=>{A=+x.value;B=+y.value;draw()};compare.onclick=()=>{x.value=+x.value===hi?lo:hi;y.value=+y.value===+y.max?y.min:y.max;draw()};draw()
+});
+document.querySelectorAll('.study').forEach((el,i)=>{
+let [x,y]=el.querySelectorAll('input'),[u,v,w]=JSON.parse(el.dataset.units),fn=models[i],a=+x.defaultValue,b=+y.defaultValue,start=fn(a,b),values=Array.from({length:Math.round((+x.max-x.min)/x.step)+1},(_,j)=>+(+x.min+j*x.step).toFixed(5)),points=[values[0],a,values.at(-1)],choose=values.reduce((old,t)=>Math.abs(fn(t,b)-start)>Math.abs(fn(old,b)-start)?t:old,a)
+let fixed=fn(choose,b),prediction=el.nextElementSibling,widget=document.createElement('div');widget.className='predict';widget.innerHTML='<h3>先预测，再用读数核对</h3><p>保持「'+v+'」为 '+fmt(b)+'。当「'+u+'」从 '+fmt(a)+' 调到 '+fmt(choose)+' 时，「'+w+'」会怎样变化？</p><div><button>增大</button> <button>减小</button> <button>不变</button></div><p role="status">起始读数为 '+fmt(start)+'。选择后会自动在图中重现这次比较。</p>';prediction.before(widget)
+widget.querySelectorAll('button').forEach((key,j)=>key.onclick=()=>{el.querySelector('button').click();x.value=choose;x.dispatchEvent(new Event('input',{bubbles:true}));let k=fixed>start?0:fixed<start?1:2;key.dataset.right=j===k?'1':'0';widget.querySelector('[role=status]').textContent=(j===k?'判断正确。':'再看一次两点的高低。')+'结果'+['增大','减小','不变'][k]+'，从 '+fmt(start)+' 变到 '+fmt(fixed)+'，改变量为 '+fmt(fixed-start)+'。'+(Math.abs(start)>.0001&&start>0&&fixed>=0?'新读数约为原来的 '+fmt(fixed/start)+' 倍。':'')})
+});
+document.querySelectorAll('.solve').forEach((parent,i)=>{
+let [x,y]=parent.dataset.values.split(',').map(Number),answer=models[i](x,y),input=parent.querySelector('input'),state=parent.querySelector('[role=status]'),[check,open]=parent.querySelectorAll('button')
+check.onclick=()=>{let v=input.valueAsNumber;if(!Number.isFinite(v)){parent.dataset.correct='0';state.textContent='请填写一个数值。';return}
+let good=Math.abs(v-answer)<=(Math.abs(answer-Math.round(answer))<1e-9?1e-9:Math.max(.000051,Math.abs(answer)*.005));parent.dataset.correct=good?'1':'0'
+state.textContent=(good?'计算正确。':'请核对单位和取整方式。')+'参考值为 '+fmt(answer)+'，你的结果与它相差 '+fmt(Math.abs(v-answer))+'。';parent.querySelector('details').open=true}
+input.onkeydown=e=>{if(e.key==='Enter')check.click()}
+open.onclick=()=>{let el=document.querySelectorAll('.study')[i],fields=el.querySelectorAll('input');el.querySelector('button').click();fields[0].value=x;fields[1].value=y;fields[0].dispatchEvent(new Event('input',{bubbles:true}));el.scrollIntoView({block:'center'});el.querySelector('.return').hidden=false}
+let el=document.querySelectorAll('.study')[i],back=document.createElement('button');back.className='return';back.textContent='返回本题';back.hidden=true;back.onclick=()=>parent.scrollIntoView({block:'center'});el.appendChild(back)
+});
+})();</script>
+<script>(()=>{const qs=[...document.querySelectorAll('.solve')],meter=document.querySelector('.grade')
+function refresh(){let n=qs.filter(e=>e.dataset.correct==='1').length;meter.textContent='本册计算题　'+n+' / '+qs.length+' 道正确'+(n===qs.length?'　全部答对，试试用自己的项目数据复算。':'')}
+qs.forEach(q=>{q.querySelector('input').addEventListener('input',()=>{q.dataset.correct='0';q.querySelector('[role=status]').textContent='';refresh()});q.querySelector('button').addEventListener('click',refresh)});refresh()})()</script><a id="toplink" href="#top">↑ 页首</a>
+<dialog aria-label="原图"><button>关闭 ×</button><img alt=""></dialog>
+
+<script>
+const modal=document.querySelector('dialog'),pic=modal.querySelector('img')
+for(const img of document.querySelectorAll('figure img')){
+ img.onclick=()=>{pic.src=img.src;pic.alt=img.alt;modal.showModal();modal.scrollTop=0;modal.scrollLeft=0}
+ img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}}
+}
+modal.onclick=()=>modal.close()
+const links=[...document.querySelectorAll('nav a')]
+function mark(){let current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<105).pop();links.forEach(a=>a.classList.toggle('active',a===current))}
+window.addEventListener('scroll',mark);mark()
+</script><!--learn:begin--><script type="application/json" id="course-data">[{"file":"chapters/01.html","sections":["start","uv","normal","pbr","map","chest","bake","mesh","alpha","file","cost","lookup","ch13","ch14","ch15","ch16","ch17","ch18"],"basic":["start","uv","chest","file"],"track":[1,7,8,14,25],"search":"木箱贴图 这个木箱是形状不对，还是花纹贴错了？ 把红星换成月亮后，木箱正面的月亮印章又瘦又长，转到侧面看，箱子轮廓仍然方正。"},{"file":"chapters/02.html","sections":["overview","topology","bones","bind","weights","ik","time","walk","socket","game","blender","cocos","debug","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["overview","bind","weights","socket"],"track":[16,2,17,3,18,19],"search":"袖子拉丝 为什么角色能挥手，袖子却像被夹住？ 袖子在抬手时被腰带拽出了一根尖刺。"},{"file":"chapters/03.html","sections":["relations","material","effect","vs","models","pbr","maps","pass","bloom","instances","practice","fix","ch13","ch14","ch15","ch16","ch17","ch18"],"basic":["instances","relations","material","bloom"],"track":[16,2,17,3,18,19],"search":"整排发亮 我只想让选中的宝箱发光，为什么全场都亮了？ 三个箱子共用一种外观，点亮其中一个，另外两个也发光了。"},{"file":"chapters/04.html","sections":["overview","frame","draw","batch","inst","lod","combined","culling","pixels","shadow","other","measure","check","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["overview","combined","pixels","check"],"track":[15,4,5,20,13,24],"search":"森林卡顿 树已经很简单了，为什么一整片森林还会卡？ 一棵树很流畅，一百棵树就卡。"},{"file":"chapters/05.html","sections":["life","vram","formats","calc","mips","sampling","assets","creator","targets","wx","release","devices","trouble","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["life","release","devices"],"track":[15,4,5,20,13,24],"search":"切关退出 下载变小了，为什么切关还是退出？ 更新包小了，切第二关时手机仍会退出。"},{"file":"chapters/06.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch1","ch5","ch10"],"track":[6,9,12,11,21,10,22,23],"search":"车灯转向 车转弯后，灯还会跟着车吗？ 车停在原地向左转，车灯却仍照着原来的墙。"},{"file":"chapters/07.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch10","ch3","ch5"],"track":[1,7,8,14,25],"search":"镜头遮挡 镜头怎么才能既看清主角又不挡路？ 镜头跟着主角跑，贴墙拐弯时突然只看见一堵墙。"},{"file":"chapters/08.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch12","ch1","ch2"],"track":[1,7,8,14,25],"search":"落地阴影 为什么角色像漂在地上？ 角色像浮在石板路上，鞋底下有一条亮缝。"},{"file":"chapters/09.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch6","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"卡在门口 为什么看着能过门，角色却卡住？ 门比角色宽，走到门前却过不去。"},{"file":"chapters/10.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch12","ch1"],"track":[6,9,12,11,21,10,22,23],"search":"打空误报 攻击有没有打中，玩家能一眼看出来吗？ 刀还没碰到敌人，画面就闪白，玩家以为打中了。"},{"file":"chapters/11.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch12","ch9","ch8"],"track":[6,9,12,11,21,10,22,23],"search":"路标难找 玩家怎样一眼看出要往哪儿走？ 岔路尽头有宝箱，但第一次玩的人总往死胡同走。"},{"file":"chapters/12.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch9","ch12","ch3"],"track":[6,9,12,11,21,10,22,23],"search":"人群堵塞 敌人都知道出口，为什么还会堵住？ 一群敌人挤在门口，谁都不肯进去。"},{"file":"chapters/13.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch8","ch12","ch3"],"track":[15,4,5,20,13,24],"search":"重复发奖 为什么重进一关后奖励变成两份？ 第一次通关领一次金币，重进后却领了两次。"},{"file":"chapters/14.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch4","ch12"],"track":[1,7,8,14,25],"search":"敌我辨认 风格很漂亮，为什么看不清敌我？ 暗树林里，敌人和队友都成了同样的小黑点。"},{"file":"chapters/15.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch4","ch1","ch9","ch12"],"track":[15,4,5,20,13,24],"search":"换壳手感 如何换美术而不把玩法改掉？ 赛车换了外壳，玩家说刹车变迟了。"},{"file":"chapters/16.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch9","ch12"],"track":[16,2,17,3,18,19],"search":"武器轮廓 哪些细节要真实建出来，哪些交给表面？ 战斧正面刻花精致，侧过来斧身像一张纸。"},{"file":"chapters/17.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch4","ch12"],"track":[16,2,17,3,18,19],"search":"脚底打滑 换了身高后，为什么脚底滑、手够不着？ 长腿角色单独走路没问题，从慢走切到跑步时脚底向后滑。"},{"file":"chapters/18.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12"],"basic":["ch4","ch11","ch2"],"track":[16,2,17,3,18,19],"search":"护盾残影 如何描述一个逐渐碎掉的护盾？ 护盾碎掉时边缘发亮，播放结束地上却有一块完整的盾影。"},{"file":"chapters/19.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch9","ch12","ch2"],"track":[16,2,17,3,18,19],"search":"玻璃穿插 为什么透明玻璃后面的东西不见了？ 隔着两片交叉的玻璃看透明贴字路牌，转动镜头时一半文字忽然消失。"},{"file":"chapters/20.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch1","ch5","ch12"],"track":[15,4,5,20,13,24],"search":"首屏点不动 玩家真正能开始玩的那一刻有多晚？ 加载画面一秒就消失，点跳跃却要等好几秒才有反应。"},{"file":"chapters/21.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch11","ch12","ch9"],"track":[6,9,12,11,21,10,22,23],"search":"双指冲突 同一个按钮在不同手机上都好按吗？ 左手按着摇杆，右手松开技能键，角色也停住了。"},{"file":"chapters/22.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch2","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"声音方向 转身时，声音能帮人找到目标吗？ 角色站定，钟楼起初在镜头左边，镜头转到钟楼位于画面右边，钟声的方向跟着变了。"},{"file":"chapters/23.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch2","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"断桥太难 这一跳难，是手慢还是提示太晚？ 新手总在断桥前掉下去，熟悉路线的人却轻松通过。"},{"file":"chapters/24.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch9","ch12"],"track":[15,4,5,20,13,24],"search":"广告效果 看完复活广告的人次日回来更多，就表示入口有效吗？ 看完复活广告的玩家第二天回来得更多，团队准备据此增加广告。"},{"file":"chapters/25.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch13","ch1","ch12"],"track":[1,7,8,14,25],"search":"礼盒验收 月亮礼盒能交给游戏使用了吗？ 月亮礼盒正面图很漂亮，打开盖子却连着底座一起翻起来。"}]</script><script src="../assets/progress.js"></script><!--learn:end--></body></html>

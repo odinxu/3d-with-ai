@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 05 册 · 3D纹理显存与移动端优化图解 · Cocos 3D</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;background:#f7f6f0;color:#202e39;font:17px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(1120px,93%);margin:auto;display:grid;grid-template-columns:215px minmax(0,810px);gap:5%}article{min-width:0}nav{position:sticky;top:22px;align-self:start;max-height:94vh;overflow:auto}summary{font-weight:700;cursor:pointer}nav a{display:block;padding:5px 10px;font-size:15px;text-decoration:none;color:#415462;border-left:2px solid #d5ded9}nav a.active,nav a:hover{background:#dfede7;color:#005c50;border-color:#007264}a,b,strong,output{color:#00665a}header{padding:50px 0 32px}small,h2 span{color:#9b461a;font-weight:650;letter-spacing:.12em;font-size:14px}h1,h2,h3{line-height:1.35;margin:14px 0}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.04em}h2{font-size:clamp(24px,3vw,33px)}h2 span{display:block;margin-bottom:10px}h3{margin-top:28px;font-size:21px}section{border-top:1px solid #bbc9c4;padding:25px 0 42px}p{margin:14px 0}figure{margin:24px 0}img{width:100%;height:auto;display:block;border-radius:10px;cursor:zoom-in}figcaption{color:#465868;font-size:15px;margin:10px 0}aside,#mat-lab,section details{background:#e7f0eb;padding:16px 20px;border-radius:10px;margin:20px 0}aside{border-left:4px solid #228271}ul,ol{padding-left:1.4em}li{margin-bottom:8px}table{border-collapse:collapse;width:100%;font-size:16px;overflow-wrap:anywhere}td,th{padding:10px;text-align:left;border-bottom:1px solid #cdd8d5;vertical-align:top}th{background:#e5ece8}td:first-child{font-weight:600;width:29%}input{accent-color:#00665a}input[type=range]{display:block;width:100%}.viz-controls,.viz-row{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.form-label{flex:1 1 180px}hr{border:0;border-top:1px solid #b4c9bf}dialog{padding:0;max-width:96vw;max-height:94vh;border:0;background:white}dialog::backdrop{background:#101922dd}dialog img{width:1536px;max-width:none;cursor:zoom-out}button{font:inherit;background:#005e53;color:white;border:0;padding:6px 15px;border-radius:6px;cursor:pointer}dialog button{position:fixed;top:2vh;right:3vw}footer{padding-bottom:60px;font-size:15px}#toplink{position:fixed;right:12px;bottom:14px;background:#005e53;color:white;text-decoration:none;padding:5px 12px;border-radius:20px;font-size:14px}
+@media(max-width:850px){main{display:block;width:91%}nav{position:static;max-height:none;padding-top:16px}nav a{display:inline-block;padding:4px 8px;font-size:14px}header{padding:24px 0}td,th{padding:7px;font-size:14px}body{font-size:16px}aside,#mat-lab{padding:12px}}
+@media print{nav,#toplink,dialog,#mat-lab{display:none}main{display:block;width:100%}body{font-size:11pt;background:white}section{break-before:page}figure,tr,aside{break-inside:avoid}h2,h3{break-after:avoid}figure img{max-height:45vh;object-fit:contain}details>*{display:block}}
+.lab,.tree{padding:18px;background:#e7f0eb;border-radius:14px;margin:24px 0}.tree div{border-left:3px solid #368675;padding-left:14px;margin-left:6px}.tree p{margin:5px 0 12px}.lab h3{margin-top:0}.lab canvas{display:block;width:100%;background:#fffefa;border-radius:9px}.status,.note{font-size:15px;color:#445968}.lab label{display:block;margin:12px 0}.lab output{font-variant-numeric:tabular-nums;font-weight:bold}.lab input{min-height:26px;margin:0;vertical-align:middle}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions a,select{font:inherit;padding:5px 11px;border:1px solid #94b4af;border-radius:7px;background:#fffefa;color:#005e53;text-decoration:none}.actions a:hover{background:#e1eee7}h2 span{line-height:1.7}nav a{padding:4px 8px;font-size:14px}article{overflow-wrap:anywhere}td{font-size:16px}figure img{height:auto}dialog img{width:auto;max-width:none}footer a{display:block}pre{font:15px/1.7 monospace;white-space:pre-wrap;background:#143438;color:#e3f5f0;padding:18px;border-radius:10px} @media(max-width:550px){td,th{font-size:14px;padding:6px}.lab,.tree{padding:10px}.tree div{padding-left:8px;margin-left:0}.actions,pre{font-size:14px}}@media print{.lab{break-inside:avoid}.lab input,.lab button,.actions{display:none}pre{color:black}}.metrics{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-around;margin:18px 0;font-size:14px}.metrics b{display:block;font-size:clamp(20px,3vw,30px);line-height:1.3;font-variant-numeric:tabular-nums}.lab textarea{display:block;width:100%;font-size:16px;padding:10px;border:1px solid #71948b;color:#12453f;margin:12px 0}.example{background:#fff;padding:18px;border-radius:10px}.barrow{display:grid;grid-template-columns:160px 1fr;align-items:center;gap:10px;font-size:15px;margin:12px 0}.barrow div{background:#edf2ef}.barrow i{display:block;height:14px;background:#007265}nav a{padding:3px 8px}code{font-size:.94em} @media(max-width:530px){.barrow{display:block}.metrics{gap:8px}.metrics span{font-size:13px}.lab .actions{gap:4px 12px}.lab .actions label{margin:5px 0}}.fields,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px}.fields input{width:100%;box-sizing:border-box;display:block;background:#fff;color:#123f39;border:1px solid #729992;border-radius:6px;padding:9px;font:inherit;font-size:16px}.fields label{margin:0}.pair{grid-template-columns:1fr 1fr;line-height:1.6;font-size:15px;font-weight:600}.pair canvas{margin-top:8px}.barrow div{display:flex}.barrow{grid-template-columns:175px 1fr}.lab details{margin:0;padding:0}.lab summary{font-size:15px}.metrics span{overflow-wrap:anywhere}.lab select{max-width:100%}@media(max-width:535px){.pair{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.barrow{display:block}.lab input[type=checkbox]{min-height:20px}}.links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}.links a,button{border-radius:6px;font-size:15px}.links a{padding:4px 12px;text-decoration:none;background:#e2eee7}.links a:hover{background:#cae5dc}h1{font-size:clamp(32px,4vw,47px)}.meta,footer{color:#50656d;font-size:14px}.demo{background:#e4efeb;padding:18px;margin:24px 0;border-radius:14px;break-inside:avoid}.demo canvas{width:100%;display:block;border-radius:8px}.demo h3{margin:0 0 15px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:16px 0}.cols label{font-size:15px}.cols output{font-weight:700;float:right}.cols input{margin:0;height:32px}.demo p{font-variant-numeric:tabular-nums}.demo button{padding:7px 14px}article{overflow-wrap:anywhere}nav summary{padding:8px}dialog img{width:auto;max-width:none}header{padding-top:26px}footer{border-top:1px solid #ccd8d0;padding-top:22px}@media(max-width:540px){.demo{padding:10px}.links a{font-size:14px}.cols{gap:6px}.links{gap:6px}}@media print{.links,button,input{display:none}}.study{background:#eef3f1;border-radius:13px;padding:20px;margin:24px 0}.study figure{margin:6px 0}.study button{margin:4px 4px 4px 0}.study label{font-weight:600}.study td:first-child{width:22%}.study td,.study th{font-size:15px}.study input{min-height:30px}.formula{font-size:18px;border-left:3px solid #ba591b;padding:12px 16px;background:#fcf1dd}.study p{font-variant-numeric:tabular-nums}.study figcaption{font-size:14px}section h3 small{display:block}.study img{background:white}section .exam{background:#f2ecdf}dialog img{min-width: min(1100px,145vw)}@media(max-width:600px){.study{padding:9px}.study td,.study th{font-size:13px;padding:5px 2px}.study button{font-size:13px;padding:7px 8px}}.plate{border:1px solid #d5dfd9;padding:8px;border-radius:12px}.plate figcaption{padding:0 10px}.predict,.ear{border:1px solid #ccd9d3;border-radius:12px;padding:16px;background:#fffdf7}.predict h3,.ear h3{margin:0}.predict button,.ear button{font-size:15px;padding:5px 14px}.predict button:hover,.ear button:hover{background:#164556}.predict p,.ear p{font-size:16px}button{cursor:pointer}@media print{.predict button,.ear button{display:none}}.solve{margin-top:28px;border-top:1px dashed #9bb7ae;padding-bottom:6px}.solve input{display:block;padding:8px 12px;width:100%;max-width:270px;font:inherit;border:1px solid #7b9994;background:white;border-radius:6px;margin:6px 0 12px}.solve button,.return{padding:7px 13px;font-size:15px;margin:3px 0}.solve [role=status]{color:#005648;font-weight:600}.solve h3 small{margin-bottom:9px}.return{background:#2f5885}.plate{overflow:hidden}
+:root{--green:#00665a;--rust:#92421a}body{background:#f7f6f0;color:#202e39;font:17px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(1180px,94%);grid-template-columns:236px minmax(0,835px);gap:5%}header{padding:26px 0 28px}header>small{display:block;margin:20px 0 6px;color:var(--rust);font-size:14px;letter-spacing:.08em}h1{font-size:clamp(31px,4vw,46px);line-height:1.25;letter-spacing:-.035em}h2 span{line-height:1.7}nav a{font-size:14px;padding:4px 9px}nav summary{font-size:16px}article{min-width:0;overflow-wrap:anywhere}section{padding:28px 0 40px}.links{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 18px}.links a,.links a:visited{display:inline-block;font-size:14px;padding:5px 11px;border-radius:6px;color:var(--green);background:#e2eee7;text-decoration:none}.links a:first-child{background:var(--green);color:white}.links a:hover{background:#cae5dc;color:#153f37}.links .turn{margin-left:auto;color:#50656d;font-size:14px}.meta{margin:20px 0 0;padding:10px 0;border-top:1px solid #c8d9d1;color:#415762;font-size:14px}.grade{border-left:4px solid var(--green);background:#e1eee8;padding:11px 16px;font-weight:650}.study,.demo,.lab,#mat-lab{border-radius:12px;background:#e7f0eb}.study table{table-layout:fixed}.study label{display:block}.study button,.solve button,.predict button{cursor:pointer}footer{font-size:14px;color:#50656d}footer a:not(.links a){display:inline}footer>a{display:block!important}footer .links a{display:inline-block}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ba591b;outline-offset:3px}#toplink{font-size:14px}dialog img{max-width:none;width:auto}figure img{height:auto}
+@media(max-width:850px){main{display:block;width:91%}body{font-size:16px}nav a{padding:3px 7px;font-size:14px}header{padding:20px 0}.links .turn{display:none}td,th{font-size:14px;padding:6px}}@media(max-width:540px){.links{gap:5px}.links a,.links a:visited{padding:4px 8px;font-size:13px}.study button,.solve button{white-space:normal}.study input{min-width:0}table{max-width:100%}.solve input{box-sizing:border-box}pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}#toplink{font-size:12px}}@media print{.links,.grade,button,input{display:none!important}}
+@media(max-width:540px){.links{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.links a,.links a:visited{grid-column:span 2;text-align:center;padding:6px 1px}.links a[href^="#"]{grid-column:span 3}.links a:first-child:nth-last-child(5){grid-column:span 4}nav:not(:has(details[open])){padding-top:5px}header>small{letter-spacing:0;font-size:13px}.study td,.study th{font-size:13px}}@media print{.links{display:none}}</style><!--learn:begin--><link rel="stylesheet" href="../assets/reader.css"><!--learn:end-->
+<body id="top" data-volume="5"><main><nav><details open><summary>第 05 册　阅读目录</summary><a href="#life">01　纹理的一生</a>
+<a href="#vram">02　纹理与显存</a>
+<a href="#formats">03　两类压缩与格式</a>
+<a href="#calc">04　显存计算器</a>
+<a href="#mips">05　Mipmap 层级</a>
+<a href="#sampling">06　过滤与抗闪烁</a>
+<a href="#assets">07　按资源选择压缩</a>
+<a href="#creator">08　Creator 构建设置</a>
+<a href="#targets">09　渲染目标与分辨率</a>
+<a href="#wx">10　微信小游戏分包</a>
+<a href="#release">11　缓存、释放与峰值</a>
+<a href="#devices">12　移动端真机对照</a>
+<a href="#trouble">13　排查与自测</a>
+<a href="#ch14">14　展开像素</a><a href="#ch15">15　块压缩</a><a href="#ch16">16　缩略层累计</a><a href="#ch17">17　传输下界</a><a href="#ch18">18　切关重叠</a><a href="#ch19">19　综合练习</a></details></nav>
+<script>(()=>{const menu=document.querySelector('nav details'),small=matchMedia('(max-width:850px)');menu.open=!small.matches;small.addEventListener?.('change',()=>menu.open=!small.matches)})()</script><article><header><div class="links"><a href="../index.html">全 25 册目录</a><a href="04.html">上一册</a><a href="06.html">下一册</a><a href="#ch14">参数实验</a><a href="#ch19">综合练习</a><span class="turn">05 / 25</span></div><small>COCOS CREATOR 3.8　/　模型、材质与性能　·　第 05 册</small>
+<h1>纹理、显存与移动端优化</h1><!--learn:begin--><div id="save-warning" hidden></div>
+<div class="book-progress" id="ai-task">
+<small>无公式小课　/　上线与复测　3 / 6　 ·　<a href="../index.html">换路线</a></small>
+<h3>下载变小了，为什么切关还是退出？</h3><p><b>现场</b>　更新包小了，切第二关时手机仍会退出。</p><p>下载包是运输箱，显存是画面正在用的工作区。贴图进设备后可能换一种存法。Mipmap 是供远处采样的小副本，也会占空间。尤其要查新旧两关是否短时间同时驻留。</p>
+<details class="observe" data-ref="life"><summary>看图试一试 · 离开海岛以后，海面图一定能马上释放吗？</summary><div></div>
+<details><summary>看完再揭晓</summary><p>下一关或常驻界面可能还在使用它，先问清谁还需要这张图。</p><a href="#life">读插图原文 →</a></details></details>
+<div class="judgment"><small>交付判断 · 选一项，可重试</small><p><b>退出总发生在新关出现前，应该让 AI 补哪份证据？</b></p><button type="button" data-answer="1" data-why="能检验两关重叠的猜想，日志还可排查其他异常。">A　切关前、中、后的资源清单、内存峰值和退出日志</button><button type="button" data-answer="0" data-why="无法显示运行期间同时存在的资源。">B　安装包压缩率排行榜</button><button type="button" data-answer="0" data-why="可能已经错过峰值。">C　新关稳定后的单张内存截图</button><p role="status" aria-live="polite"></p></div>
+<details><summary>看返工示例，复制完整任务单</summary>
+<blockquote id="brief">目标　分别记录传输文件、运行纹理和切关重叠峰值。用同一部设备来回切关三次，在低配版本检查文字和远处地面。<br>复查　连续往返两关三次，分时记录还留着的贴图和总内存。证据不足时把退出原因标为待查，别凭包大小下结论。<br>验收　区分包体、常驻和临时峰值。每次回到旧关卡，确认内存低谷是否持续抬升。若抬升，先排查缓存与延迟释放，不能直接认定泄漏。<br>请先确认可用工具与输入文件。把实测结果、推断和待验证事项分开列出。</blockquote>
+<button id="copy-task" type="button">复制任务单</button> <small id="copy-status" role="status"></small></details>
+<details class="bridge"><summary>换成月亮礼盒这一关，你会怎么验？</summary>
+<p>回关后都等十秒再读数。示例低谷为 110、126、141 MiB，值得追查。分别记进程内存、纹理估算与退出日志，未知留空。共享内存设备上两列不能直接相加。</p><a href="../first-game.html#checks">回到整关验收 →</a></details>
+<p class="go-on"><a href="../chapters/20.html#ai-task">下一课 · 20 首屏点不动 →</a><a href="../start.html">回到纸盒实验</a></p>
+<b>学习记录</b><p id="progress-copy"></p><progress id="progress-bar" aria-label="全册已读进度"></progress>
+<div id="retry"></div><p><a id="resume-here" href="#life">选读正文</a><a id="guided"></a></p>
+<small>小课按交付判断单独计分。以下正文、软件步骤和计算题都可选读。节末可标记已读。</small>
+<div class="related">相关章节　<a href="#life">1 · 纹理的一生</a><a href="#release">11 · 缓存、释放与峰值</a><a href="#devices">12 · 移动端真机对照</a></div></div><!--learn:end-->
+<h3>从一张海岛贴图，追到微信小游戏的第一帧</h3>
+<p>一张 2048 × 2048 的木纹 PNG 从 2 MB 压到 500 KB，手机运行时为什么仍可能占用 16 MiB？为什么给它多存十几张小图，远处的栈桥反而更稳？为什么两关分别运行都正常，切换时却突然退出？</p>
+<p>这一册沿着海岛关卡的加载过程，分别计算网络传输、纹理存储、每帧采样和切关峰值。前三个实验可以直接改参数，也可以按文中的数字复算。</p>
+<div class="actions"><a href="#memory">算纹理显存</a><a href="#filter">观察远处闪烁</a><a href="#peak">算切关峰值</a><a href="#wx">微信发布</a><a href="#trouble">排查问题</a></div><div class="meta">19 步讲解　·　13 幅图　·　8 个实验　·　5 道预测题　·　5 道计算题</div></header>
+
+<section id="life"><h2><span>第 1 步　纹理的一生</span>一张图片，为什么会有好几个大小？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="手机中的海岛和构成场景的纹理样本" src="../assets/images/05/01.png"><figcaption><b>图 01</b>　观察木板、沙地和表面凹凸。材质里的每张贴图都要从制作文件变成设备能够采样的数据。</figcaption></figure>
+<p>假设做一块码头木板。在 Blender 里展开 UV，接上底色、法线和 ORM 三张图，再把模型导入 Creator。玩家第一次看见这块木板之前，资源会经过下面几站。不同平台可能跳过其中一些步骤。</p>
+<table><tr><th>在哪一站</th><th>这里存的是什么</th><th>要看什么指标</th></tr>
+<tr><td>制作与构建</td><td>可编辑原图、模型内嵌图片、构建出的各平台候选格式和配置。</td><td>发布产物、各包大小、重复依赖</td></tr>
+<tr><td>下载与缓存</td><td>网络传来的文件、临时文件和下次启动可复用的本地文件。</td><td>实际传输字节、请求耗时、缓存命中</td></tr>
+<tr><td>解码与上传</td><td>文件缓冲、解码后的像素或压缩块、上传所需的临时数据。新旧副本可能短时共存。</td><td>峰值内存、解码时间、上传尖峰</td></tr>
+<tr><td>GPU 采样</td><td>实际纹理格式、尺寸、层级及驱动维护的附加信息。</td><td>纹理存储、采样成本、GPU 帧时间</td></tr>
+<tr><td>关卡退出</td><td>场景引用、资源缓存与图形资源各有生命周期。下一次进场能否复用也取决于保留策略。</td><td>回到大厅后的稳定内存、再次进场耗时</td></tr></table>
+<aside><b>先分清三本账。</b> 商店或小游戏包多大，看打包产物。玩家等多久，看关键路径上的下载、解析、创建与首次绘制。能否在手机上稳定运行，看进程内存峰值、CPU/GPU 帧时间和持续运行表现。三者不能互相代替。</aside>
+<p class="note">本册插图由 AI 生成，点击可放大，按 Esc 返回。压缩伪影、层级和渲染附件图均为概念示意。数字来自公式和可重复实验，没有引用任何具体手机的实测成绩。</p>
+</section>
+<section id="vram"><h2><span>第 2 步　纹理与显存</span>一张 2K 木纹图为什么能占 16 MiB？</h2>
+<p>图片中的一个采样单元叫<b>纹素（Texel）</b>，屏幕上的显示单元叫<b>像素（Pixel）</b>。一块贴有 2048² 纹理的木板离相机很远时，在屏幕上可能只剩 80 像素宽。缩小物体通常不会让已经分配的原图自动缩小。</p>
+<p><b>显存（VRAM）</b> 在这里指用于图形资源的存储。桌面独立显卡常有专用显存，手机的 CPU 和 GPU 通常共享物理内存。引擎显示的纹理字节数、系统进程占用与 GPU 工具的统计可能重叠，不能把几个面板上的数直接相加。</p>
+<h3>先按最普通的 RGBA8 算</h3>
+<p>一个纹素中，红、绿、蓝和不透明度各用 8 位，总计 32 位，也就是 4 字节。全图有 4,194,304 个纹素。乘 4 得 16,777,216 字节，除以 1,048,576 得 <b>16 MiB</b>。这里 1 MiB = 1024² 字节，下载工具常见的 1 MB 则是 1,000,000 字节。</p>
+<table><tr><th>正方形边长</th><th>RGBA8 基础层</th><th>完整 Mipmap 约值</th></tr>
+<tr><td>256</td><td>0.25 MiB</td><td>0.33 MiB</td></tr><tr><td>512</td><td>1 MiB</td><td>1.33 MiB</td></tr><tr><td>1024</td><td>4 MiB</td><td>5.33 MiB</td></tr><tr><td>2048</td><td>16 MiB</td><td>21.33 MiB</td></tr><tr><td>4096</td><td>64 MiB</td><td>85.33 MiB</td></tr></table>
+<p>宽高各减半，基础层只剩四分之一。反过来，若 100 块木板都引用同一份已上传的纹理，一般只为这张纹理算一次。即使节点很多，也要按独立分配的图形资源统计。相同内容以不同资源身份重复导入，仍可能产生多份分配。</p>
+<p><b>容量和带宽也要分开。</b> 容量是当前保留多少数据。带宽是单位时间搬运多少数据。一张大纹理可能一直占着内存，却很少被看见；一张较小的水面纹理也可能每帧反复采样。不能把纹理总大小乘以帧率就当成真实带宽。</p>
+</section>
+<section id="formats"><h2><span>第 3 步　两类压缩与格式</span>PNG、WebP、ASTC、ETC2 分别压的是什么？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="同一木纹与金色罗盘图案的不同清晰度示意" src="../assets/images/05/02.png"><figcaption><b>图 02</b>　看金线、木纹和颜色交界处。右侧刻意放大了损失。图中三档不对应实际编码器或固定压缩格式，不能据此比较 ASTC 与 ETC2 的画质。</figcaption></figure>
+<h3>第一类 · 把文件变小</h3>
+<p>PNG 是无损图像格式，JPEG 通常有损且不含透明通道，WebP 有有损与无损方案并可携带透明度。它们方便存储或传输。常规图片路径需要先恢复为可上传的像素数据。因此，把同尺寸、同运行格式的图片压得更小，主要改变下载体积。若最终都是 RGBA8，基础层字节数仍相同。</p>
+<h3>第二类 · 让 GPU 直接读压缩块</h3>
+<p>ASTC、ETC 等把纹理分成小块。设备与运行环境支持时，块数据可以按压缩格式留在 GPU 可用的存储中，硬件采样时按需解码。它能降低纹理存储和潜在带宽压力。某些纯色图片的 PNG 极小，换成固定码率的 GPU 压缩块后，下载文件反而可能变大。</p>
+<table><tr><th>格式</th><th>一个块或纹素</th><th>适合先检查什么</th></tr>
+<tr><td>RGBA8</td><td>每纹素 4 字节</td><td>清晰度对照、回退后的预算。包含完整 Alpha。</td></tr>
+<tr><td>RGB565 / R8</td><td>每纹素 2 / 1 字节</td><td>前者损失颜色精度且没有 Alpha，后者只存一个通道。均需资源和着色路径配合。</td></tr>
+<tr><td>ETC1 RGB</td><td>4×4 共 8 字节</td><td>没有完整 Alpha。若用额外纹理存透明度，还要计入第二张图与采样。</td></tr>
+<tr><td>ETC2 RGB8</td><td>4×4 共 8 字节</td><td>不透明彩色纹理。检查当前设备和实际图形上下文支持。</td></tr>
+<tr><td>ETC2 RGBA8</td><td>4×4 共 16 字节</td><td>含完整 Alpha 的版本。不要按 RGB 的字节数估算。</td></tr>
+<tr><td>ASTC 2D</td><td>每块固定 16 字节</td><td>可选择多种块大小，能处理透明度。块越大，平均分给每个纹素的数据越少。</td></tr></table>
+<h3>为什么 ASTC 6×6 比 4×4 更省？</h3>
+<p>同样 128 位，4×4 由 16 个纹素分，平均 8 bits per pixel（bpp）。6×6 分给 36 个，约 3.56 bpp。8×8 分给 64 个，只有 2 bpp。这里保持原图宽高不变，变化的是每块容纳多少纹素。另一个独立选项是编码搜索质量，固定块尺寸时，增加搜索时间一般不会改变每块字节数。</p>
+<aside><b>用 7×7 验证边界。</b> ASTC 6×6 装不下一整行 7 个纹素，横向要 2 块，纵向也要 2 块。基础层需要 2 × 2 × 16 = 64 字节。缩到 3×3 和 1×1 后每层仍各需要一个完整块。合计 96 字节。</aside>
+</section>
+<section id="calc"><h2><span>第 4 步　显存计算器</span>给底色、法线、ORM 各准备多少空间？</h2>
+<p>块压缩的单层字节数 = ⌈宽 ÷ 块宽⌉ × ⌈高 ÷ 块高⌉ × 每块字节数。⌈ ⌉ 表示向上取整。下一层的宽高各自向下减半，最少保留 1，直到 1×1。未压缩格式可以看成 1×1 的小块。</p>
+<div class="lab" id="memory"><h3>实验一 · 给一批纹理算显存</h3>
+<div class="fields"><label>宽度（像素）<input type="number" min="1" max="16384" value="2048"></label><label>高度（像素）<input type="number" min="1" max="16384" value="2048"></label><label>独立纹理数<input type="number" min="1" max="10000" value="3"></label></div>
+<div class="actions"><label>GPU 格式 <select><option>RGBA8</option><option>RGB565</option><option>R8</option><option>ETC1 RGB</option><option>ETC2 RGB8</option><option>ETC2 RGBA8</option><option>ASTC 4×4</option><option>ASTC 5×5</option><option selected>ASTC 6×6</option><option>ASTC 8×8</option><option>ASTC 10×10</option><option>ASTC 12×12</option></select></label><label><input type="checkbox" checked> 完整 Mipmap</label><button type="button">恢复示例</button></div>
+<div class="metrics" aria-live="polite"></div><p class="status"></p>
+
+<details><summary>查看每张纹理的逐级字节数</summary><table><thead><tr><th>层级</th><th>尺寸</th><th>字节</th></tr></thead><tbody></tbody></table></details></div>
+
+<script>
+(()=>{
+const root=document.querySelector('#memory'),[w,h,n,mip]=root.querySelectorAll('input'),sel=root.querySelector('select'),body=root.querySelector('tbody'),out=root.querySelector('.metrics'),desc=root.querySelector('.status')
+const fmt=v=>v.toLocaleString('en-US'),mb=v=>v<10486?fmt(v)+' B':(v/1048576).toFixed(2)+' MiB'
+function update(){
+out.textContent=body.textContent=''
+if([w,h,n].some(e=>!e.checkValidity()||e.valueAsNumber<1||!Number.isInteger(e.valueAsNumber))){desc.textContent='请输入整数。宽高范围 1～16384，数量范围 1～10000。';return}
+const [block,bytes]=[[1,4],[1,2],[1,1],[4,8],[4,8],[4,16],[4,16],[5,16],[6,16],[8,16],[10,16],[12,16]][sel.selectedIndex]
+let x=+w.value,y=+h.value,count=+n.value,total=0,original=0,base=0,i=0
+while(true){
+const v=Math.ceil(x/block)*Math.ceil(y/block)*bytes
+if(!i)base=v
+total+=v;original+=x*y*4
+body.insertAdjacentHTML('beforeend','<tr><td>'+i+'</td><td>'+x+' × '+y+'</td><td>'+fmt(v)+'</td></tr>')
+if(!mip.checked||x===1&&y===1)break
+x=Math.max(1,Math.floor(x/2));y=Math.max(1,Math.floor(y/2));i++
+}
+out.innerHTML=['单张基础层','单张含所选层级','全部纹理'].map((t,j)=>'<span>'+t+'<b>'+mb([base,total,total*count][j])+'</b></span>').join('')
+const change=(1-total/original)*100
+desc.textContent='单张共 '+(i+1)+' 层，共 '+fmt(total)+' 字节。相对同尺寸同层数 RGBA8，'+(change<0?'增加 ':'节省 ')+Math.abs(change).toFixed(1)+'%。同批 RGBA8 为 '+mb(original*count)+'。'
+}
+root.oninput=update;root.querySelector('button').onclick=()=>{[w,h,n].forEach(e=>e.value=e.defaultValue);mip.checked=true;sel.selectedIndex=8;update()};update()
+})()
+</script>
+<p class="note">计算器按独立的二维纹理、方形压缩块和紧密存储计算。格式选项是数学比较范围，不代表每个平台的 Creator 预设都能直接选择。未计文件头、驱动对齐、临时副本、渲染目标和平台额外分配。立方体贴图的六个等尺寸面可按六份计算。</p>
+<h3>复算这组 2048 × 2048 示例</h3>
+<table><tr><th>实际 GPU 格式</th><th>单张基础层</th><th>三张含全套 Mip</th></tr>
+<tr><td>RGBA8</td><td>16 MiB</td><td>64.00 MiB</td></tr>
+<tr><td>ETC2 RGB8</td><td>2 MiB</td><td>8.00 MiB</td></tr>
+<tr><td>ETC2 RGBA8 / ASTC 4×4</td><td>4 MiB</td><td>16.00 MiB</td></tr>
+<tr><td>ASTC 5×5</td><td>2.57 MiB</td><td>10.27 MiB</td></tr>
+<tr><td>ASTC 6×6</td><td>1.78 MiB</td><td>7.15 MiB</td></tr>
+<tr><td>ASTC 8×8</td><td>1 MiB</td><td>4.00 MiB</td></tr></table>
+<p>不要因为最后一行最小就让所有图套用它。假设底色选 6×6，法线保留 4×4，ORM 试 8×8，三张合计约 9.05 MiB。实际选型先比较金属边缘、掠射光下的划痕和木纹，然后再省空间。如果设备回退到三张 RGBA8，全链仍约 64 MiB。低端机的预算要覆盖实际回退路径。</p>
+</section>
+<section id="mips"><h2><span>第 5 步　Mipmap 层级</span>多放几张图，怎么反而更省力？</h2>
+
+<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="同一张正方形岛屿图，标注每层边长（像素）。长宽各减半，面积变成四分之一。这里只演示比例，未模拟下采样滤波。" src="../assets/images/05/03.svg"><figcaption><b>图 03</b>　同一张正方形岛屿图，标注每层边长（像素）。长宽各减半，面积变成四分之一。这里只演示比例，未模拟下采样滤波。</figcaption></figure>
+<p>假设把 1024 像素宽的栈桥纹理，投影到只有 64 像素宽的一块方形区域。一个屏幕像素在纹理上大约覆盖 16 × 16 个纹素。只从大图附近取几个点，很容易这次碰到木板，下一帧碰到黑缝。相机一动，远处就在闪。</p>
+<p><b>Mipmap</b> 提前给同一纹理准备一串逐级低通滤波、缩小的版本。1024 为第 0 层，512 为第 1 层，沿着 256、128 到 64 时是第 4 层。若每个方向都缩小约 16 倍，选 64 这一层就更接近当前显示需要。实际 GPU 常依据相邻片元的 UV 变化估计采样范围，同一条栈桥远近两端可用不同层级。</p>
+<h3>“多三分之一”从哪里来？</h3>
+<p>宽和高同时减半，面积变成四分之一。依次相加得到 1 + 1/4 + 1/16 + 1/64 + …，大尺寸正方形纹理的总量接近基础层的 4/3。细长纹理有一条边会较早缩到 1，压缩块尾层也要向上取整，所以三分之一是常用近似。</p>
+<aside><b>和第四册的 LOD 连起来看。</b> 网格 LOD 用更少的几何表现远处物体。Mipmap 用更小的纹理层过滤细节。二者可同时使用。开启 Mipmap 通常会增加完整纹理的存储，选择低层采样也不意味着自动卸载最大的层级。</aside>
+</section>
+<section id="sampling"><h2><span>第 6 步　过滤与抗闪烁</span>木板为什么在远处变成一片波纹？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="从低角度看伸向灯塔的栈桥" src="../assets/images/05/04.png"><figcaption><b>图 04</b>　近处看得清板缝，越靠近地平线，纹理沿纵深方向压缩得越厉害。这里特别容易出现摩尔纹、闪烁和远景模糊。</figcaption></figure>
+<div id="filter" class="lab"><h3>实验二 · 移动镜头，看远处花纹</h3>
+<div class="pair"><div>仅基础层 · 双线性<canvas width="320" height="240" aria-label="不使用 Mipmap 的棋盘地面"></canvas></div><div>多级纹理 · 三线性<canvas width="320" height="240" aria-label="三线性过滤的棋盘地面"></canvas></div></div>
+<label>向前移动　<output></output><input type="range" min="0" max="128" step="0.5" value="14"></label>
+<label>纹理重复倍率　<output></output><input type="range" min="1" max="6" value="2"></label>
+<button type="button">恢复示例</button></div>
+
+<script>
+(()=>{
+const el=document.querySelector('#filter'),[move,rep]=el.querySelectorAll('input'),ctx=Array.from(el.querySelectorAll('canvas'),c=>c.getContext('2d')),imgs=ctx.map(c=>c.createImageData(320,240))
+const levels=[new Float32Array(256*256)]
+for(let y=0;y<256;y++)for(let x=0;x<256;x++)levels[0][y*256+x]=((x>>4)^(y>>4))&1
+for(let s=128;s>=1;s/=2){
+ let src=levels[levels.length-1],dst=new Float32Array(s*s)
+ for(let j=0;j<s;j++)for(let i=0;i<s;i++){
+ const p=j*4*s+i*2;dst[j*s+i]=(src[p]+src[p+1]+src[p+2*s]+src[p+2*s+1])/4
+ }
+ levels.push(dst)
+}
+function sample(u,v,l){
+const s=256>>l,mask=s-1,tex=levels[l],x=u*s/256-.5,y=v*s/256-.5,i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,left=i&mask,right=(i+1)&mask,up=(j&mask)*s,down=((j+1)&mask)*s
+return (tex[up+left]*(1-fx)+tex[up+right]*fx)*(1-fy)+(tex[down+left]*(1-fx)+tex[down+right]*fx)*fy
+}
+function draw(){
+const k=+rep.value,shift=+move.value;el.querySelectorAll('output').forEach((e,i)=>e.value=[shift,k][i])
+for(let y=0;y<240;y++){
+ const d=22+y,dx=94*k/d,v=24500*k/d+shift
+ for(let x=0;x<320;x++){
+ const u=(x-160)*dx,lod=Math.min(8,Math.max(0,Math.log2(Math.max(dx,Math.hypot(u,24500*k/d)/d)))),l=Math.floor(lod),t=lod-l
+ const base=sample(u,v,0),filtered=sample(u,v,l)*(1-t)+sample(u,v,Math.min(8,l+1))*t
+ for(let j=0;j<2;j++){const p=(320*y+x)*4,a=j?filtered:base,b=imgs[j].data;b[p]=26+220*a;b[p+1]=79+141*a;b[p+2]=78+96*a;b[p+3]=255}
+ }}
+ctx.forEach((c,i)=>c.putImageData(imgs[i],0,0))
+}
+el.oninput=draw;el.querySelector('button').onclick=()=>{move.value=14;rep.value=2;draw()};draw()
+})()
+</script>
+<p>慢慢拖动“向前移动”。左侧仅对 256² 棋盘基础层做双线性采样，右侧实时生成逐级 2×2 平均的纹理链，并按投影变化选择两层插值。右侧远处纹路逐渐混合为稳定的中间色。这里用 CPU 模拟纹素采样，在同样的几何和采样位置比较，两幅图都没有做各向异性过滤。</p>
+<table><tr><th>过滤方式</th><th>取样过程</th><th>优先观察</th></tr>
+<tr><td>Nearest 最近点</td><td>直接选邻近的一个纹素。</td><td>像素美术可保持硬边，斜线易跳。</td></tr>
+<tr><td>Bilinear 双线性</td><td>同一层里按位置混合相邻四个纹素。</td><td>放大时柔和，强缩小仍可能闪。</td></tr>
+<tr><td>Bilinear with mipmaps</td><td>选合适的 Mip 层，在层内双线性采样。</td><td>层级过渡处可能看见分界。</td></tr>
+<tr><td>Trilinear 三线性</td><td>相邻两层分别双线性取样，再按层间比例混合。</td><td>让层与层的切换更平滑。</td></tr>
+<tr><td>Anisotropic 各向异性</td><td>针对斜视时细长的采样范围，沿方向增加取样。</td><td>栈桥、公路和地砖可更清晰，要看平台支持与成本。</td></tr></table>
+<p>在 Creator 的 Texture2D 属性中区分 <b>Min Filter</b>（缩小）、<b>Mag Filter</b>（放大）和 Mip Filter（层间选择）。先用 Filter Mode 的带 mipmaps 预设试验，或查看 Advanced 和 Generate Mipmaps。启用过滤方式后还要确认构建出的纹理确实有可用层级，尤其是 GPU 压缩资源。不要假定所有运行环境都能给压缩块临时生成完整链。</p>
+</section>
+<section id="assets"><h2><span>第 7 步　按资源选择压缩</span>为什么 UI、法线和木板要分开处理？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="金币、宝石、指南针与海星组成的一组航海图标" src="../assets/images/05/05.png"><figcaption><b>图 05</b>　图标边缘的透明度和罗盘指针都很敏感。示意图的棋盘格表示透明区，实际资产需要检查真实 Alpha 通道。</figcaption></figure>
+<p>压缩误差的代价和贴图用途有关。木纹里少一点颗粒可能看不出来，法线图里相同幅度的偏差却可能让亮斑跳动。先给资源分组，再按目标设备做小范围试压。</p>
+<table><tr><th>资源</th><th>可开始对比的方案</th><th>怎么验收</th></tr>
+<tr><td>场景底色</td><td>以 ASTC 6×6 和原图对照，远景再试 8×8。3D 缩小时先试 Mipmap。</td><td>看木纹、沙地色带和远处闪烁。</td></tr>
+<tr><td>法线</td><td>按线性数据读取，比较 4×4、5×5 或保留更高精度。关注生成 Mip 时的方向处理。</td><td>用侧光缓慢转动模型，看边缘、凹槽和高光。</td></tr>
+<tr><td>ORM 参数</td><td>按线性数据读。分别检查 AO、粗糙度、金属度三个通道，先试 6×6。</td><td>金属边界是否发灰，粗糙度是否产生意外亮斑。</td></tr>
+<tr><td>UI、字形、细描边</td><td>先用清晰原图作基准，再试 4×4 或 5×5。固定像素大小的 UI 可以比较关闭 Mipmap。</td><td>在真机原尺寸看小字、半透明与渐变，不能只看放大截图。</td></tr>
+<tr><td>树叶与栅栏</td><td>保留 Alpha，缩小时检查透明裁剪阈值，必要时采用保覆盖率的 Mip 制作流程。</td><td>远处叶子是否突然变稀、变秃或闪动。</td></tr>
+<tr><td>像素图与遮罩</td><td>像素风可试最近点与整数倍缩放。精确索引或阈值数据先保留无损对照。</td><td>检查色块编号、遮罩边缘与采样值，避免有损误差改变逻辑。</td></tr></table>
+<h3>图集为什么有时反而更占内存？</h3>
+<p>图集（Atlas）把多张小图排进一张大图，让兼容的绘制少切换纹理。假设大厅只用 1 枚金币，但金币和后期 200 个道具都在同一张 4096² 图集上。为了画金币，可能就得载入整张图。若实际是 RGBA8，单是基础层便有 64 MiB。</p>
+<p>按<b>共用时机与释放时机</b>分图集。常驻按钮放一起，关卡道具按岛屿拆开。预留间距并向外扩展边缘颜色，缩小后检查相邻图是否串色。仅设置整张图的 Clamp 不能隔离图集内部的相邻小图。还要检查透明像素的边缘颜色、预乘 Alpha 与实际混合模式。</p>
+<aside>第三册的 ORM 是把三种灰度参数装入同一纹素的不同通道。图集是把不同图片放到同一张图的不同区域。Asset Bundle 则是组织一批资源如何构建与加载。三者处理的是不同问题。</aside>
+</section>
+<section id="creator"><h2><span>第 8 步　Creator 构建设置</span>在 Creator 3.8 中做一次小范围试压</h2>
+<ol><li><b>留下对照。</b> 选一张木纹、一张透明按钮、一张法线。保留原图和当前构建，记录分辨率、通道、用途和实际最大显示尺寸。模型如果内嵌贴图，先定位构建实际引用的图片资源，避免处理了同名副本。</li>
+<li><b>配置预设。</b> 在资源管理器选中图片或自动图集，查看属性检查器中的 <code>useCompressTexture</code> 和 <code>presetId</code>。从编辑预设进入项目设置的压缩纹理面板。可以为场景、UI、数据贴图分别建预设，保留资源的 meta 配置。</li>
+<li><b>检查构建目标。</b> 分别看原生 Android、iOS、微信小游戏对应的通用配置和平台覆盖。支持 ASTC 的环境可以先试 ASTC，另按目标机型验证 ETC2 或通用图片回退。带透明度的回退图优先保留 PNG 等能表达 Alpha 的选项。</li>
+<li><b>单独设置过滤。</b> 选中 Texture2D 子资源检查 Filter Mode、Mipmaps 和寻址方式。颜色空间、Mip 链和块压缩是三项不同决策。测试时每轮只改一项。</li>
+<li><b>重新构建查产物。</b> 确认预设生效，列出同一资源的候选格式、每份字节数、是否含 Alpha、是否有 Mip 层，以及它们落在主包、分包还是远程目录。多套格式会增加总构建量，玩家实际下载哪些要看包组织和运行时选择。</li>
+<li><b>到目标设备核对。</b> 用当前平台能取得的纹理信息、请求记录和帧捕获交叉确认。开发者工具里的画面并不能证明手机走了同一种格式。拿不到实际 GPU 格式时标记“未确认”，分别列压缩与回退预算。</li></ol>
+<p>Creator 3.8 文档列出的微信小游戏候选包括 ASTC、ETC1、ETC2、PVR。某个平台能构建该格式，不保证每款手机、系统、微信版本和图形后端均可采样。文档也提示 ASTC 需真机调试。具体界面和可用项以项目安装的小版本为准。</p>
+
+<details><summary>同一张图同时输出 ASTC 和 PNG，是否要把两者显存相加？</summary>若运行时只选了一种并且只有一份 GPU 纹理，显存按选中格式算。若两个候选都被打进同一个本地包，包体还要计入两份文件。若程序又把两份作为不同资源加载，则需核实是否产生两次上传。构建、网络和运行三份记录各自核算。</details>
+</section>
+<section id="targets"><h2><span>第 9 步　渲染目标与分辨率</span>贴图已经压过了，显存还花在哪里？</h2>
+
+<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="相同像素对应相同表面。黄色面板最近，橙色斜板右侧更近，背景最远。右图只提取黄色面板，尚未模糊。" src="../assets/images/05/06.svg"><figcaption><b>图 06</b>　相同像素对应相同表面。黄色面板最近，橙色斜板右侧更近，背景最远。右图只提取黄色面板，尚未模糊。</figcaption></figure>
+<p>游戏还会创建供 GPU 写入的渲染目标（Render Target）。主颜色、深度与模板、阴影图、反射、小地图、模糊和后处理都可能占空间。常用 ASTC 资源压缩方案不能直接套在这些每帧改写的颜色和深度附件上。</p>
+<table><tr><th>教学配置</th><th>估计方式</th><th>单份近似值</th></tr>
+<tr><td>1920 × 1080 RGBA8</td><td>每像素 4 字节</td><td>7.91 MiB</td></tr>
+<tr><td>同尺寸 D24S8</td><td>24 位深度与 8 位模板，按 4 字节算</td><td>7.91 MiB</td></tr>
+<tr><td>同尺寸 RGBA16F</td><td>4 个半精度浮点通道，共 8 字节</td><td>15.82 MiB</td></tr>
+<tr><td>960 × 540 RGBA8</td><td>宽高各一半，像素剩 25%</td><td>1.98 MiB</td></tr>
+<tr><td>2048² 阴影图</td><td>若实际每像素占 4 字节</td><td>16 MiB</td></tr></table>
+<p>简单的全屏颜色加深度约为 15.82 MiB。若使用多重采样抗锯齿（MSAA），多采样附件的理论样本存储还要看采样数；解析后的单采样结果可能另占一份。交换链缓冲、附件复用、驱动对齐和移动 GPU 的片上存储都会改变真实占用。</p>
+<h3>移动端很值得单独测的一项</h3>
+<p>保持场景不变，临时把 3D 内部渲染宽高设为原来的 75%，1920 × 1080 变为 1440 × 810。像素只剩 56.25%，同格式全屏附件也随之变小。模型三角面、普通贴图和独立固定尺寸的阴影图不会自动跟着减少。</p>
+<p>区分手机逻辑尺寸、设备像素比与实际绘制缓冲尺寸。若像素比从 1 变 2 且画布按它完整放大，宽高翻倍，像素量会变成四倍。记录实际目标尺寸。若项目管线支持将 UI 与 3D 分开处理，可保留清晰文字并单独调整场景分辨率。</p>
+</section>
+<section id="wx"><h2><span>第 10 步　微信小游戏分包</span>让玩家先登上海滩，再下载火山</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="海滩、丛林与火山三个独立关卡" src="../assets/images/05/07.png"><figcaption><b>图 07</b>　假设玩家只要进入海滩就可以开始移动。首屏必要资源、后续玩法模块与远程美术资源应分别安排。</figcaption></figure>
+<p>微信小游戏里先画出<b>从启动到第一次能操作</b>的依赖链。理想情况是玩家开始在海滩移动后，再按路线准备丛林。主场景如果直接引用了全部岛屿的预制体、材质或大图集，文件夹即使分开，加载工作也可能提前发生。</p>
+<table><tr><th>概念</th><th>谁在管理</th><th>海岛例子</th></tr>
+<tr><td>主包</td><td>微信小游戏启动时需要的本地发布内容。</td><td>启动逻辑、最小启动界面、错误反馈和必要的首段依赖。</td></tr>
+<tr><td>微信分包</td><td>按平台的分包机制配置和加载，平台接口如 wx.loadSubpackage。</td><td>后期开启的玩法模块及随该包交付的资源。</td></tr>
+<tr><td>Asset Bundle</td><td>Creator 的资源组织、依赖与加载单位。按构建配置决定输出方式。</td><td>common、beach、jungle、volcano 分别管理共享及关卡资源。</td></tr>
+<tr><td>远程资源</td><td>从已配置的资源服务器按需获取美术与数据资源。</td><td>大贴图、后期模型和非首屏资源。不要把可执行脚本作为远程资源下发。</td></tr>
+<tr><td>本地缓存</td><td>已下载文件的复用机制，可能被淘汰。</td><td>第二次进火山可减少传输，但仍可能需要读取、解析和上传。</td></tr></table>
+<h3>在 Creator 建立这套划分</h3>
+<ol><li>按关卡设置 Bundle。先把跨关卡共用的主角、基础材质和 HUD 找出来，核对依赖与 Bundle 优先级。用构建产物判断资源最终归属，避免跨包复制和首场景意外拉入后期内容。</li>
+<li>需要走微信分包的 Bundle，在支持的构建配置里选“小游戏分包”压缩类型。这里的“压缩类型”是 Bundle 的输出组织方式，与 ASTC 块尺寸无关。检查生成的 <code>game.json</code> 分包声明和实际目录。</li>
+<li>使用远程资源时，在微信小游戏构建面板设置资源服务器地址，按构建目录结构将 remote 产物部署到对应位置。检查 HTTPS、下载合法域名、路径大小写、版本与缓存策略。脚本随平台允许的本地包或分包发布。</li>
+<li>若使用“初始场景分包”，检查本地 <code>assets/start-scene</code> 内的首场景依赖。它是 Creator 的首场景 Bundle 安排，不能仅凭选项名称推断它就是一个独立的微信分包。</li>
+<li>在微信开发者工具看构建体积与依赖，在真机验证从启动到首次可交互的完整流程。包体额度、支持范围和审核规则可能调整，发布时按微信官方说明、当前项目后台与上传校验核对。</li></ol>
+<h3>下载完了为什么还在转圈？</h3>
+<p>平台分包就绪、Bundle 配置就绪、具体资源已加载、节点实例化完成、首帧可交互，是不同的里程碑。使用 Creator 管理分包时，先弄清 <code>assetManager.loadBundle</code> 已经负责哪些步骤，不要无条件再从平台侧重复调度。Bundle 加载成功也不代表里面的所有模型已经进入显存。</p>
+<p>可按顺序记录六个时间点，包括启动、首张反馈画面、所需包就绪、首关资源可用、首次画面提交、第一次输入真正生效。下载、解析和创建可能重叠，先看最长的依赖路径。若玩家看到 100% 还要等两秒，重点检查后面的节点创建、材质首次编译和纹理上传。</p>
+<aside><b>弱网和中断也要能回来。</b> 同一资源合并并发请求。失败时显示进度和可重试入口，限制重试次数。切后台后恢复时先核对当前关卡与请求版本，避免旧回调把已退出的岛屿又实例化。测试旧缓存升级、断网重连、重复点击和首次下载中途退出。</aside>
+</section>
+<section id="release"><h2><span>第 11 步　缓存、释放与峰值</span>两关都能单独运行，为什么切换时退出？</h2>
+<p>从海滩去丛林，旧场景还没结束，新场景已经开始解码。假设常驻 32 MiB，旧关独占 80 MiB，新关独占 96 MiB，加载新关还要 28 MiB 临时空间。后面的切关曲线另设临时空间 24 MiB，两例独立。海滩稳定时只有 112 MiB，丛林稳定后 128 MiB，中间却可能冲到 236 MiB。</p>
+<div class="lab" id="peak"><h3>实验三 · 两关切换时，峰值在哪里？</h3>
+<div class="fields"><label>常驻资源<input type="number" min="0" max="4096" value="32"></label><label>旧关独占<input type="number" min="0" max="4096" value="80"></label><label>新关独占<input type="number" min="0" max="4096" value="96"></label><label>加载临时空间<input type="number" min="0" max="4096" value="28"></label></div>
+<div class="actions"><label><input type="checkbox"> 先卸掉旧关独占资源，再载新关</label><button type="button">恢复示例</button></div>
+<p class="note">单位 MiB。色块依次代表常驻、旧关、新关、临时空间。</p>
+<div class="bars"></div><p class="status" role="status"></p></div>
+
+<script>
+(()=>{
+const el=document.querySelector('#peak'),inputs=[...el.querySelectorAll('input')],bars=el.querySelector('.bars'),status=el.querySelector('.status')
+function draw(){
+bars.textContent=''
+if(inputs.slice(0,4).some(e=>!e.value||!e.checkValidity())){status.textContent='每项请输入 0 至 4096 的整数。';return}
+const [a,b,c,d]=inputs.map(e=>+e.value),early=inputs[4].checked,parts=[[a,b,0,0],[a,early?0:b,c,d],[a,0,c,0]],sums=parts.map(p=>p.reduce((x,y)=>x+y,0)),max=Math.max(1,a+b+c+d)
+bars.innerHTML=parts.map((p,i)=>'<div class="barrow">'+['旧关运行','新关上传','切换完成'][i]+' · '+sums[i]+' MiB<div>'+p.map((v,j)=>'<i style="width:'+(100*v/max)+'%;background:'+['#196657','#c37330','#416aaf','#8f5c95'][j]+'"></i>').join('')+'</div></div>').join('')
+status.textContent='三阶段最大值 '+Math.max(...sums)+' MiB。先释放方案相较重叠方案可降低峰值 '+(a+b+c+d-Math.max(a+b,a+c+d))+' MiB。'
+}
+el.oninput=draw;el.querySelector('button').onclick=()=>{inputs.slice(0,4).forEach(e=>e.value=e.defaultValue);inputs[4].checked=false;draw()};draw()
+})()
+</script>
+<p>勾选先释放，示例最大值降到 156 MiB。代价是需要一个轻量过渡画面，新关加载失败时可能要重新加载旧关。也可以采用折中策略，提前只下载文件，等旧关退出后再解析和上传大纹理。</p>
+<p class="note">这是三个时间截面的近似模型。输入的各项需要互不重复，不能将已包含 GPU 分配的进程内存再与显存相加。实验假定释放立即生效且新关上传时临时空间完整存在。驱动延迟释放、垃圾回收、池化和实际任务并发都可能改变峰值。</p>
+<h3>退出关卡时，按持有关系处理</h3>
+<ol><li><b>结束使用。</b> 先停掉旧场景的加载调度、计时器和事件订阅，清理不再需要的粒子、节点池、单例列表和动态材质引用。销毁节点并不等于所有依赖立即消失。</li>
+<li><b>核对所有者。</b> 引擎可追踪一部分序列化资源依赖。动态加载后需要长期保留的资源，要明确谁用 <code>addRef()</code> 持有、谁在不用时配对 <code>decRef()</code>。同一资源被多处使用时，只有结束自己的持有才能减掉这一份。</li>
+<li><b>区分 Bundle 与资源。</b> <code>assetManager.removeBundle</code> 移除 Bundle 管理记录，不会替你释放所有已经加载的资源。<code>releaseAsset</code>、<code>bundle.releaseAll()</code> 等显式释放要先确认目标无活跃使用者。直接释放目标可能绕开目标本身的引用检查，误伤跨关卡共用贴图。</li>
+<li><b>区分内存与文件缓存。</b> Creator 的 <code>assetManager.cacheManager</code> 面向支持文件系统的平台管理下载文件。删除磁盘缓存可能让下次启动重新下载，却未必影响当前仍在使用的 GPU 资源。不要把每次切关清空文件缓存当成日常释放方案。</li>
+<li><b>检查实际结果。</b> 完整往返几次，记录同一大厅稳定后的占用、加载峰值、纹理数量和对象数量。内存先升后稳定可能是缓存或分配器保留。若每轮都增长且可追到持续持有的对象，再沿引用关系查泄漏。</li></ol>
+<h3>版本更新后为什么偶尔出现旧贴图？</h3>
+<p>先记录资源版本、请求路径、缓存命中和最终文件，再看 CDN 内容与客户端配置是否匹配。远程资源使用可区分版本的文件路径或构建版本信息。上线时先保证新文件可用，再切换引用，并兼顾仍在运行的旧客户端。只清掉开发机缓存看不到真实玩家的升级路径。</p>
+</section>
+<section id="devices"><h2><span>第 12 步　移动端真机对照</span>同一个场景，如何找出真正拖慢它的资源？</h2>
+
+<figure><img width="1536" height="1024" tabindex="0" role="button" alt="两台手机显示同一个灯塔场景" src="../assets/images/05/08.png"><figcaption><b>图 08</b>　机身大小无法反映图形负载。请记录实际渲染尺寸、设备型号、系统、运行环境和温度状态。</figcaption></figure>
+<p>把原生 Android、原生 iOS、微信 Android 真机、微信 iOS 真机分别记录。即使是同一台手机，原生包与微信宿主下的图形能力、内存统计和资源加载链也可能不同。没有测的平台标明未测。</p>
+<table><tr><th>测试点</th><th>只改变什么</th><th>看什么结果</th></tr>
+<tr><td>冷启动与回访</td><td>同构建和网络条件，首次下载与缓存命中分开跑。</td><td>下载字节、请求瀑布、首张反馈、首个可操作时刻。</td></tr>
+<tr><td>显存与块格式</td><td>同尺寸、同层数，比较原始回退格式与实际命中的 ASTC 或 ETC2。</td><td>纹理字节、进程峰值、金线与透明边缘。若没确认命中，结论待验证。</td></tr>
+<tr><td>栈桥移动镜头</td><td>固定网格、材质和路线，只换 Mip 与采样方案。</td><td>录屏观察闪烁，核对纹理内存、GPU 时间、远景清晰度。</td></tr>
+<tr><td>海面占满屏幕</td><td>临时降低内部渲染比例，或单独关闭水面反射。</td><td>看是否受填充、采样、带宽或额外相机影响。</td></tr>
+<tr><td>连续切关</td><td>比较重叠加载与错峰加载。</td><td>峰值、过渡等待时间、加载失败恢复、回大厅后的稳定值。</td></tr>
+<tr><td>连续游玩</td><td>相同输入和负载，分别记录刚启动与设备升温后的表现。</td><td>CPU、GPU、帧间隔 P95/P99、温度和持续掉帧情况。</td></tr></table>
+<h3>一次可以复做的测试</h3>
+<p>先保存可回退基线 A。固定游戏版本、Creator 小版本、构建模式、画质、速度、镜头、随机种子与同屏数量。沿“出生点看灯塔、走过木桥、切丛林、回大厅”走同一条路线。B 只改一个预设，例如木板底色图由 RGBA8 改为 ASTC 6×6。交替运行多轮，冷启动、稳定游玩和人工超载分开记录。</p>
+<p>真机用平台可用的性能面板、网络与内存记录，原生包视条件使用设备的图形分析工具。脚本堆只是一部分。没有可靠 GPU 计时就标注缺失，用分辨率和采样对照辅助判断。把降分辨率当作诊断时，恢复正式画质复测。若确实要推出低画质档，单独写清画面取舍。</p>
+
+<details><summary>展开可复制的资源验收记录</summary><pre>项目 / 构建版本 / 可回退提交
+机型 / 系统 / 微信版本与基础库或原生后端
+分辨率 / 画质 / 镜头路线 / 负载 / 预热及轮次
+网络 / 冷或暖缓存 / 全新安装或旧版升级
+A 与 B 唯一变化 / 实际运行格式与验证方式
+主包 / 分包 / 实际网络字节 / 首次可交互用时
+纹理尺寸与数量 / Mip 层数 / GPU 存储估算
+实测稳定内存 / 切关峰值 / 回大厅后各轮占用
+CPU 脚本与引擎 / GPU 时间 / P95 与 P99 帧间隔
+Draw Call / 三角面 / 上传量 / 未测项及原因
+小字、轮廓、闪烁、透明边缘、光照与玩法复核
+收益 / 代价 / 回退方式 / 是否接受</pre></details>
+</section>
+<section id="trouble"><h2><span>第 13 步　排查与自测</span>拿到一个旧项目，先从哪里查？</h2>
+<p>先列出内存最大的十张独立纹理，登记宽高、格式、是否有 Mip、最大屏幕占比、哪些场景使用、何时释放。再列出首次可交互前最慢的请求和最大的瞬时分配。这几份清单通常不会完全重合。</p>
+<table><tr><th>遇到的问题</th><th>下一步验证</th></tr>
+<tr><td>安装包瘦了，内存没变</td><td>检查<a href="#formats">文件压缩与实际 GPU 格式</a>。看最终是否仍为同尺寸 RGBA8。</td></tr>
+<tr><td>特定手机白图、黑图或没有透明度</td><td>查看<a href="#creator">构建候选、真机支持和回退</a>，再查请求失败、Alpha 通道和材质。</td></tr>
+<tr><td>地面远处闪烁</td><td>确认<a href="#sampling">Mip 链、过滤与斜视角</a>。若是两个重叠面争夺深度，还要检查几何和深度精度。</td></tr>
+<tr><td>UI 边缘有黑线或邻图颜色</td><td>核对<a href="#assets">图集边距、边缘扩展、透明区颜色和混合约定</a>。</td></tr>
+<tr><td>第一次进关卡顿</td><td>沿<a href="#wx">关键路径</a>分离下载、解码、上传、程序编译和实例化时间。</td></tr>
+<tr><td>切关时突然退出</td><td>查看错误日志与<a href="#release">加载峰值</a>。排查内存告警、资源失败和程序异常，不能仅凭退出就确定是显存不足。</td></tr>
+<tr><td>纹理都很小，手机仍发热</td><td>查<a href="#targets">全屏分辨率、透明覆盖和后处理</a>，并结合第四册检查阴影、角色、物理与脚本。</td></tr></table>
+<h3>合上答案，自己算一遍</h3>
+
+<details><summary>512 KB 的 PNG，怎么知道它进游戏后占多少？</summary>还缺宽高、运行格式、层级数和副本数量。若 2048²、RGBA8、只保留基础层，则约 16 MiB。文件的 512 KB 不能直接代入显存公式。</details>
+
+<details><summary>一张 2048² 的底色图改成 1024²，材质仍有三张图，总显存会剩四分之一吗？</summary>只有被缩小的这一张基础层降到原来的四分之一。若三张原来一样大，另两张不变，总量变为原来的 75%。</details>
+
+<details><summary>为什么 7×7 的 ASTC 6×6 不能直接按 3.56 bpp 得到答案？</summary>必须向上取整成 2×2 块，基础层就要 64 字节。含 3×3 与 1×1 后要 96 字节。可回到第 4 节验证。</details>
+
+<details><summary>第二次进场没有下载，为什么还会顿？</summary>文件缓存命中只减少网络工作。读文件、解析、GPU 上传、材质编译与创建节点可能仍然需要执行。检查时间线才能区分。</details>
+<aside><b>最值得带回项目的三个动作。</b> 按实际显示尺寸选纹理，按设备最终读取的格式算显存，按同一时刻仍在使用的资源算峰值。每次调整都留下原始对照和真实设备记录。</aside></section>
+<section id="ch14"><h2><span>第 14 步　展开像素</span>一张贴图从文件变成像素数据后多大？</h2><p>同样一张正方形图，若按 RGBA8 存储，四个通道各一字节。单通道八位数据则每个像素一字节。先按实际存储格式选字节数。</p>
+<p class="formula">基础层存储 = 边长² × 每像素字节 ÷ 1,048,576</p><p>这里假设像素紧密排列，没有行对齐、额外副本和缩略层。文件编码大小不参加这一步，实际平台也可能把三通道扩展到四通道。</p><h3>动手试一试</h3><p>将边长从 1024 改为 2048，保留四字节。再改为单通道，解释为什么又回到了原来的占用。</p>
+<div class="study" data-units='["方图边长像素","每像素字节","像素存储 MiB"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为方图边长像素。绿线按当前每像素字节计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>方图边长像素 <output></output><input type="range" min="256" max="4096" value="2048" step="256"></label><label>每像素字节 <output></output><input type="range" min="1" max="4" value="4" step="1"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>方图边长像素</th><th>每像素字节</th><th>像素存储 MiB</th></tr></thead><tbody></tbody></table></div>
+<details><summary>图片没有透明内容就一定省下一个通道吗？</summary><p>取决于构建和设备使用的实际格式。所有 Alpha 都是满值的 RGBA8 仍然每像素四字节。</p></details></section>
+<section id="ch15"><h2><span>第 15 步　块压缩</span>不是整块大小的贴图，边缘怎样计费？</h2><p>按每块 16 字节的 ASTC 方块举例。一排纹素如果多出一点点，整排就要多存一块。宽高两个方向分别向上取整。</p>
+<p class="formula">单层字节 = 向上取整(边长/块宽)² × 16</p><p>例如 64 像素配 6×6 块，每边要 11 块，整层就是 121 块。越小的层级越容易看出整块对齐的开销。实验没有加入文件头或平台内存对齐。</p><h3>动手试一试</h3><p>把块宽设为 6，比较 60、62、66 与 68。找出图形上每一次突然增加的原因。</p>
+<div class="study" data-units='["方图边长像素","方块边长像素","压缩字节"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为方图边长像素。绿点按当前方块边长像素计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。只标滑块能选到的采样点，不跨跳变连线。</figcaption></figure><div class="cols"><label>方图边长像素 <output></output><input type="range" min="4" max="256" value="64" step="2"></label><label>方块边长像素 <output></output><input type="range" min="4" max="8" value="6" step="2"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>方图边长像素</th><th>方块边长像素</th><th>压缩字节</th></tr></thead><tbody></tbody></table></div>
+<details><summary>为什么更大的块不一定更适合所有贴图？</summary><p>同样的比特要表达更多纹素。细小文字、法线和高反差边缘可能更容易失真，需要逐类看实际压缩结果。</p></details></section>
+<section id="ch16"><h2><span>第 16 步　缩略层累计</span>Mipmap 为什么只多约三分之一？</h2><p>正方形每降一级，宽高同时减半，纹素数量缩成四分之一。第二张图增加最多，越往后每级占用越少。</p>
+<p class="formula">总量 = 基础层 × (1 + 1/4 + … + 1/4ⁿ)</p><p>本例假定每层仍能精确减半且每纹素成本相同。非方图一边先缩到 1、压缩块最小尺寸、额外对齐都会使实际数值偏离。</p><h3>动手试一试</h3><p>从附加零层开始，依次加到三层。把每次新增的数与上一次比较，再看八层时是否接近基础层的四分之三，还是三分之四。</p>
+<div class="study" data-units='["附加层数","基础层 MiB","合计 MiB"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为附加层数。绿线按当前基础层 MiB计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>附加层数 <output></output><input type="range" min="0" max="8" value="4" step="1"></label><label>基础层 MiB <output></output><input type="range" min="1" max="32" value="16" step="1"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>附加层数</th><th>基础层 MiB</th><th>合计 MiB</th></tr></thead><tbody></tbody></table></div>
+<details><summary>最小层能无限缩小吗？</summary><p>纹理最终会到 1×1。块压缩还可能至少占一个完整块，精确估算要每层分别累加。</p></details></section>
+<section id="ch17"><h2><span>第 17 步　传输下界</span>首关少下载几 MB 能少等多久？</h2><p>移动网络测速常以每秒兆比特表示，下载体积常以兆字节表示。一字节等于八比特，这里两者都按十进制换算。</p>
+<p class="formula">传输时间 = 文件大小 MB × 8 ÷ 有效速率 Mbps</p><p>只看连续有效传输，不计握手、排队、重试、解码和节点创建。若同时初始化其他内容，首玩时刻的变化还取决于哪项最晚完成。</p><h3>动手试一试</h3><p>设速率 16，比较 12 MB 和 6 MB。然后把速率也降一半，看下载体积变小能否抵消网络变化。</p>
+<div class="study" data-units='["需传输 MB","有效速率 Mbps","传输秒数"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为需传输 MB。绿线按当前有效速率 Mbps计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>需传输 MB <output></output><input type="range" min="1" max="40" value="12" step="1"></label><label>有效速率 Mbps <output></output><input type="range" min="2" max="50" value="16" step="2"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>需传输 MB</th><th>有效速率 Mbps</th><th>传输秒数</th></tr></thead><tbody></tbody></table></div>
+<details><summary>为什么换成小文件后显存没有下降？</summary><p>传输压缩与 GPU 存储是两个环节。若进入设备后仍按相同尺寸的 RGBA8 使用，基础像素占用没有变化。</p></details></section>
+<section id="ch18"><h2><span>第 18 步　切关重叠</span>旧场景晚释放一部分，峰值会多大？</h2><p>设一批公共资源被两关共享，仅计一次。新关加载时临时解码缓冲正好达到 24 MiB，旧关还残留一部分独占内容。</p>
+<p class="formula">估算峰值 = 公共 32 + 旧关 80 × 残留率 + 新关独占 + 临时 24</p><p>这是指定时刻同时存在的资源合计。若峰值不在同一时刻出现，应按时间记录各项再找最大总和。对象池、异步任务和材质引用都可能延迟旧资源退出。</p><h3>动手试一试</h3><p>固定新关 96，将残留从满值逐步减到零。若预算是 180 MiB，找到仍在预算以内的最高残留档位。</p>
+<div class="study" data-units='["旧关独占残留 %","新关独占 MiB","重叠峰值 MiB"]'>
+<figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为旧关独占残留 %。绿线按当前新关独占 MiB计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>旧关独占残留 % <output></output><input type="range" min="0" max="100" value="50" step="5"></label><label>新关独占 MiB <output></output><input type="range" min="16" max="192" value="96" step="8"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>旧关独占残留 %</th><th>新关独占 MiB</th><th>重叠峰值 MiB</th></tr></thead><tbody></tbody></table></div>
+<details><summary>能不能为了省内存先释放所有公共纹理？</summary><p>先确认谁仍然在使用。优先清理退出场景的独占引用，共享资源由明确的持有者管理，并在真机观察重复切关后的低谷。</p></details></section>
+<section id="ch19"><h2><span>第 19 步　综合练习</span>从海岛贴图算到关卡切换</h2><p>把基础层和压缩结果分开计算。遇到 MiB、MB 与 Mbps 时先换算单位，切关时只计算同一时刻仍然存在的资源。</p><p>先独立计算，再核对答案。百分数直接填数字，整数答案请填准确值，非整数建议保留四位小数，允许约 0.5% 的相对误差。「载入实验」会重置对应图表，并填入本题条件。提交记录保存在当前浏览器，最近一次提交计分，可在总目录导出备份。</p><p class="grade" role="status"></p>
+<div class="solve" data-values="1536,4"><h3><small>1 / 5　展开像素</small>一张不带缩略层的 RGBA8 方图需要多少 MiB？</h3><!--learn:begin--><p class="given">本题采用　基础层存储 = 边长² × 每像素字节 ÷ 1,048,576。</p><!--learn:end--><p>方图边长像素 = 1536　·　每像素字节 = 4</p><label>像素存储 MiB <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>边长先平方，再乘四个字节，最后按二进制单位换算。</p></details></div>
+<div class="solve" data-values="98,8"><h3><small>2 / 5　块压缩</small>这张图按八乘八分块要多少字节？</h3><!--learn:begin--><p class="given">本题采用　单层字节 = 向上取整(边长/块宽)² × 16。</p><!--learn:end--><p>方图边长像素 = 98　·　方块边长像素 = 8</p><label>压缩字节 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>每行需要十三块，一共十三乘十三块。别忘了每块十六字节。</p></details></div>
+<div class="solve" data-values="3,16"><h3><small>3 / 5　缩略层累计</small>基础层再加三层一共多少 MiB？</h3><!--learn:begin--><p class="given">本题采用　总量 = 基础层 × (1 + 1/4 + … + 1/4ⁿ)。</p><!--learn:end--><p>附加层数 = 3　·　基础层 MiB = 16</p><label>合计 MiB <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>基础层十六，后面依次是四、一和四分之一。题中三层不包含基础层。</p></details></div>
+<div class="solve" data-values="15,24"><h3><small>4 / 5　传输下界</small>忽略额外开销需要传输几秒？</h3><!--learn:begin--><p class="given">本题采用　传输时间 = 文件大小 MB × 8 ÷ 有效速率 Mbps。</p><!--learn:end--><p>需传输 MB = 15　·　有效速率 Mbps = 24</p><label>传输秒数 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>十五兆字节先变成一百二十兆比特，再除以每秒二十四兆比特。</p></details></div>
+<div class="solve" data-values="25,112"><h3><small>5 / 5　切关重叠</small>新关加载最忙时的估算占用是多少 MiB？</h3><!--learn:begin--><p class="given">本题采用　估算峰值 = 公共 32 + 旧关 80 × 残留率 + 新关独占 + 临时 24。</p><!--learn:end--><p>旧关独占残留 % = 25　·　新关独占 MiB = 112</p><label>重叠峰值 MiB <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<details><summary>解题思路</summary><p>把公共三十二、旧关八十的四分之一、新关一百一十二和临时二十四相加。</p></details></div><p>关联阅读　<a href="20.html">第 20 册 · 微信小游戏启动、分包与发布</a></p></section><footer><div class="links"><a href="../index.html">全 25 册目录</a><a href="04.html">上一册</a><a href="06.html">下一册</a><a href="#ch14">参数实验</a><a href="#ch19">综合练习</a><span class="turn">05 / 25</span></div><h3>延伸阅读 · 官方资料（联网）</h3>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/asset/compress-texture.html">Creator 3.8 · 压缩纹理与平台预设</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/asset/texture.html">Creator 3.8 · Texture2D 与 Mipmap 过滤</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/asset/cache-manager.html">Creator 3.8 · 缓存管理器</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/subpackage.html">Creator 3.8 · 小游戏分包</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-wechatgame.html">Creator 3.8 · 发布到微信小游戏</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/asset/bundle.html">Creator 3.8 · Asset Bundle</a>
+<a href="https://docs.cocos.com/creator/3.8/manual/zh/asset/release-manager.html">Creator 3.8 · 资源释放与引用计数</a>
+<a href="https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html">微信开放文档 · 小游戏分包加载</a>
+<a href="https://developer.android.com/games/optimize/textures">Android Developers · 纹理压缩、过滤与内存优化</a>
+<p>第五册 · 教学插图与互动实验均可离线阅读。本册提供离线教学模型与测试方法，未在 Creator、微信开发者工具或手机上执行项目测试。</p></footer></article></main>
+
+<script>(()=>{const {sin,cos,tan,asin,atan,sqrt,hypot,abs,pow,log2,log10,exp,floor,ceil,round,min,max,PI}=Math,R=PI/180
+const models=[(x,y)=>x*x*y/1048576,(x,y)=>ceil(x/y)**2*16,(x,y)=>y*(1-0.25**(x+1))/.75,(x,y)=>8*x/y,(x,y)=>32+80*x/100+y+24],fmt=x=>String(+x.toFixed(4)),col=['#086955','#c04f19','#325e92']
+document.querySelectorAll('.study').forEach((el,i)=>{
+ const [x,y]=el.querySelectorAll('input'),[ox,oy]=el.querySelectorAll('output'),[reset,keep,compare]=el.querySelectorAll('button'),msg=el.querySelector('[role=status]'),pic=el.querySelector('img'),[u,v,w]=JSON.parse(el.dataset.units),calc=models[i],lo=+x.min,hi=+x.max,step=+x.step,n=round((hi-lo)/step)
+ let A=+x.defaultValue,B=+y.defaultValue
+ function draw(){let a=+x.value,b=+y.value,z=calc(a,b),ref=calc(A,B),m=calc(a,B)
+ ox.value=fmt(a);oy.value=fmt(b)
+ let data=Array.from({length:n+1},(_,j)=>+((lo+j*step).toFixed(6))),ys=data.flatMap(t=>[calc(t,B),calc(t,b)]),L=min(...ys),H=max(...ys)
+ if(H===L){L--;H++}
+ const X=t=>108+614*(t-lo)/(hi-lo),Y=t=>310-226*(t-L)/(H-L),txt=(x,y,t,k='#21374a',side='middle',size=19)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+side+'" fill="'+k+'" font-size="'+size+'">'+t+'</text>',line=(x,y,a,b,k='#ccdbda')=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+k+'"/>'
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="600" viewBox="0 0 760 400" font-family="system-ui,sans-serif"><rect width="760" height="400" fill="#fffefa"/>'+txt(28,37,w,col[0],'start',22)+txt(730,37,'当前 '+fmt(z),col[1],'end',22)
+ for(let j=0;j<=4;j++){let t=L+j*(H-L)/4;s+=line(108,Y(t),722,Y(t))+txt(97,Y(t)+6,fmt(t),'#4e6271','end',16)}
+ for(let j=0;j<=min(4,n);j++){let t=data[round(n*j/min(4,n))];s+=txt(X(t),341,fmt(t))}
+ s+=txt(416,379,u)
+ for(let [k,h,j] of [[B,A,2],[b,a,0]]){s+=([2].includes(i+1)?data.map(t=>'<circle cx="'+X(t)+'" cy="'+Y(calc(t,k))+'" r="2.3" fill="'+col[j]+'"/>').join(''):'<polyline fill="none" stroke="'+col[j]+'" stroke-width="4" '+(j?'':'opacity=".85"')+' points="'+data.map(t=>X(t)+','+Y(calc(t,k))).join(' ')+'"/>')+line(X(h),310,X(h),Y(calc(h,k)),col[j])+'<circle cx="'+X(h)+'" cy="'+Y(calc(h,k))+'" r="'+(j?10:7)+'" fill="'+(j?col[2]:col[1])+'" stroke="white" stroke-width="2"/>'}
+ pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s+'</svg>');pic.alt=u+'与'+w+'的关系，当前值'+fmt(z)
+ msg.textContent='对照组 '+fmt(ref)+'，当前 '+fmt(z)+'，相差 '+fmt(z-ref)+'。'
+ el.querySelector('tbody').innerHTML=[[A,B,ref,'对照'],[a,B,m,'先改横轴'],[a,b,z,'再改条件']].map(([p,q,r,name])=>'<tr><td>'+name+'</td><td>'+fmt(p)+'</td><td>'+fmt(q)+'</td><td>'+fmt(r)+'</td></tr>').join('')
+ }
+ el.oninput=draw;reset.onclick=()=>{x.value=A=x.defaultValue;y.value=B=y.defaultValue;A=+A;B=+B;draw()};keep.onclick=()=>{A=+x.value;B=+y.value;draw()};compare.onclick=()=>{x.value=+x.value===hi?lo:hi;y.value=+y.value===+y.max?y.min:y.max;draw()};draw()
+});
+document.querySelectorAll('.study').forEach((el,i)=>{
+let [x,y]=el.querySelectorAll('input'),[u,v,w]=JSON.parse(el.dataset.units),fn=models[i],a=+x.defaultValue,b=+y.defaultValue,start=fn(a,b),values=Array.from({length:Math.round((+x.max-x.min)/x.step)+1},(_,j)=>+(+x.min+j*x.step).toFixed(5)),points=[values[0],a,values.at(-1)],choose=values.reduce((old,t)=>Math.abs(fn(t,b)-start)>Math.abs(fn(old,b)-start)?t:old,a)
+let fixed=fn(choose,b),prediction=el.nextElementSibling,widget=document.createElement('div');widget.className='predict';widget.innerHTML='<h3>先预测，再用读数核对</h3><p>保持「'+v+'」为 '+fmt(b)+'。当「'+u+'」从 '+fmt(a)+' 调到 '+fmt(choose)+' 时，「'+w+'」会怎样变化？</p><div><button>增大</button> <button>减小</button> <button>不变</button></div><p role="status">起始读数为 '+fmt(start)+'。选择后会自动在图中重现这次比较。</p>';prediction.before(widget)
+widget.querySelectorAll('button').forEach((key,j)=>key.onclick=()=>{el.querySelector('button').click();x.value=choose;x.dispatchEvent(new Event('input',{bubbles:true}));let k=fixed>start?0:fixed<start?1:2;key.dataset.right=j===k?'1':'0';widget.querySelector('[role=status]').textContent=(j===k?'判断正确。':'再看一次两点的高低。')+'结果'+['增大','减小','不变'][k]+'，从 '+fmt(start)+' 变到 '+fmt(fixed)+'，改变量为 '+fmt(fixed-start)+'。'+(Math.abs(start)>.0001&&start>0&&fixed>=0?'新读数约为原来的 '+fmt(fixed/start)+' 倍。':'')})
+});
+document.querySelectorAll('.solve').forEach((parent,i)=>{
+let [x,y]=parent.dataset.values.split(',').map(Number),answer=models[i](x,y),input=parent.querySelector('input'),state=parent.querySelector('[role=status]'),[check,open]=parent.querySelectorAll('button')
+check.onclick=()=>{let v=input.valueAsNumber;if(!Number.isFinite(v)){parent.dataset.correct='0';state.textContent='请填写一个数值。';return}
+let good=Math.abs(v-answer)<=(Math.abs(answer-Math.round(answer))<1e-9?1e-9:Math.max(.000051,Math.abs(answer)*.005));parent.dataset.correct=good?'1':'0'
+state.textContent=(good?'计算正确。':'请核对单位和取整方式。')+'参考值为 '+fmt(answer)+'，你的结果与它相差 '+fmt(Math.abs(v-answer))+'。';parent.querySelector('details').open=true}
+input.onkeydown=e=>{if(e.key==='Enter')check.click()}
+open.onclick=()=>{let el=document.querySelectorAll('.study')[i],fields=el.querySelectorAll('input');el.querySelector('button').click();fields[0].value=x;fields[1].value=y;fields[0].dispatchEvent(new Event('input',{bubbles:true}));el.scrollIntoView({block:'center'});el.querySelector('.return').hidden=false}
+let el=document.querySelectorAll('.study')[i],back=document.createElement('button');back.className='return';back.textContent='返回本题';back.hidden=true;back.onclick=()=>parent.scrollIntoView({block:'center'});el.appendChild(back)
+});
+})();</script>
+<script>(()=>{const qs=[...document.querySelectorAll('.solve')],meter=document.querySelector('.grade')
+function refresh(){let n=qs.filter(e=>e.dataset.correct==='1').length;meter.textContent='本册计算题　'+n+' / '+qs.length+' 道正确'+(n===qs.length?'　全部答对，试试用自己的项目数据复算。':'')}
+qs.forEach(q=>{q.querySelector('input').addEventListener('input',()=>{q.dataset.correct='0';q.querySelector('[role=status]').textContent='';refresh()});q.querySelector('button').addEventListener('click',refresh)});refresh()})()</script><a id="toplink" href="#top">↑ 页首</a>
+<dialog aria-label="原图"><button>关闭 ×</button><img alt=""></dialog>
+
+<script>
+const modal=document.querySelector('dialog'),pic=modal.querySelector('img')
+for(const img of document.querySelectorAll('figure img')){
+ img.onclick=()=>{pic.src=img.src;pic.alt=img.alt;modal.showModal();modal.scrollTop=0;modal.scrollLeft=0}
+ img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}}
+}
+modal.onclick=()=>modal.close()
+const links=[...document.querySelectorAll('nav a')]
+function mark(){let current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<105).pop();links.forEach(a=>a.classList.toggle('active',a===current))}
+window.addEventListener('scroll',mark);mark()
+</script><!--learn:begin--><script type="application/json" id="course-data">[{"file":"chapters/01.html","sections":["start","uv","normal","pbr","map","chest","bake","mesh","alpha","file","cost","lookup","ch13","ch14","ch15","ch16","ch17","ch18"],"basic":["start","uv","chest","file"],"track":[1,7,8,14,25],"search":"木箱贴图 这个木箱是形状不对，还是花纹贴错了？ 把红星换成月亮后，木箱正面的月亮印章又瘦又长，转到侧面看，箱子轮廓仍然方正。"},{"file":"chapters/02.html","sections":["overview","topology","bones","bind","weights","ik","time","walk","socket","game","blender","cocos","debug","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["overview","bind","weights","socket"],"track":[16,2,17,3,18,19],"search":"袖子拉丝 为什么角色能挥手，袖子却像被夹住？ 袖子在抬手时被腰带拽出了一根尖刺。"},{"file":"chapters/03.html","sections":["relations","material","effect","vs","models","pbr","maps","pass","bloom","instances","practice","fix","ch13","ch14","ch15","ch16","ch17","ch18"],"basic":["instances","relations","material","bloom"],"track":[16,2,17,3,18,19],"search":"整排发亮 我只想让选中的宝箱发光，为什么全场都亮了？ 三个箱子共用一种外观，点亮其中一个，另外两个也发光了。"},{"file":"chapters/04.html","sections":["overview","frame","draw","batch","inst","lod","combined","culling","pixels","shadow","other","measure","check","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["overview","combined","pixels","check"],"track":[15,4,5,20,13,24],"search":"森林卡顿 树已经很简单了，为什么一整片森林还会卡？ 一棵树很流畅，一百棵树就卡。"},{"file":"chapters/05.html","sections":["life","vram","formats","calc","mips","sampling","assets","creator","targets","wx","release","devices","trouble","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["life","release","devices"],"track":[15,4,5,20,13,24],"search":"切关退出 下载变小了，为什么切关还是退出？ 更新包小了，切第二关时手机仍会退出。"},{"file":"chapters/06.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch1","ch5","ch10"],"track":[6,9,12,11,21,10,22,23],"search":"车灯转向 车转弯后，灯还会跟着车吗？ 车停在原地向左转，车灯却仍照着原来的墙。"},{"file":"chapters/07.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch10","ch3","ch5"],"track":[1,7,8,14,25],"search":"镜头遮挡 镜头怎么才能既看清主角又不挡路？ 镜头跟着主角跑，贴墙拐弯时突然只看见一堵墙。"},{"file":"chapters/08.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch12","ch1","ch2"],"track":[1,7,8,14,25],"search":"落地阴影 为什么角色像漂在地上？ 角色像浮在石板路上，鞋底下有一条亮缝。"},{"file":"chapters/09.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch6","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"卡在门口 为什么看着能过门，角色却卡住？ 门比角色宽，走到门前却过不去。"},{"file":"chapters/10.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch12","ch1"],"track":[6,9,12,11,21,10,22,23],"search":"打空误报 攻击有没有打中，玩家能一眼看出来吗？ 刀还没碰到敌人，画面就闪白，玩家以为打中了。"},{"file":"chapters/11.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch12","ch9","ch8"],"track":[6,9,12,11,21,10,22,23],"search":"路标难找 玩家怎样一眼看出要往哪儿走？ 岔路尽头有宝箱，但第一次玩的人总往死胡同走。"},{"file":"chapters/12.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch9","ch12","ch3"],"track":[6,9,12,11,21,10,22,23],"search":"人群堵塞 敌人都知道出口，为什么还会堵住？ 一群敌人挤在门口，谁都不肯进去。"},{"file":"chapters/13.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch8","ch12","ch3"],"track":[15,4,5,20,13,24],"search":"重复发奖 为什么重进一关后奖励变成两份？ 第一次通关领一次金币，重进后却领了两次。"},{"file":"chapters/14.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch4","ch12"],"track":[1,7,8,14,25],"search":"敌我辨认 风格很漂亮，为什么看不清敌我？ 暗树林里，敌人和队友都成了同样的小黑点。"},{"file":"chapters/15.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch4","ch1","ch9","ch12"],"track":[15,4,5,20,13,24],"search":"换壳手感 如何换美术而不把玩法改掉？ 赛车换了外壳，玩家说刹车变迟了。"},{"file":"chapters/16.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch9","ch12"],"track":[16,2,17,3,18,19],"search":"武器轮廓 哪些细节要真实建出来，哪些交给表面？ 战斧正面刻花精致，侧过来斧身像一张纸。"},{"file":"chapters/17.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch4","ch12"],"track":[16,2,17,3,18,19],"search":"脚底打滑 换了身高后，为什么脚底滑、手够不着？ 长腿角色单独走路没问题，从慢走切到跑步时脚底向后滑。"},{"file":"chapters/18.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12"],"basic":["ch4","ch11","ch2"],"track":[16,2,17,3,18,19],"search":"护盾残影 如何描述一个逐渐碎掉的护盾？ 护盾碎掉时边缘发亮，播放结束地上却有一块完整的盾影。"},{"file":"chapters/19.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch9","ch12","ch2"],"track":[16,2,17,3,18,19],"search":"玻璃穿插 为什么透明玻璃后面的东西不见了？ 隔着两片交叉的玻璃看透明贴字路牌，转动镜头时一半文字忽然消失。"},{"file":"chapters/20.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch1","ch5","ch12"],"track":[15,4,5,20,13,24],"search":"首屏点不动 玩家真正能开始玩的那一刻有多晚？ 加载画面一秒就消失，点跳跃却要等好几秒才有反应。"},{"file":"chapters/21.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch11","ch12","ch9"],"track":[6,9,12,11,21,10,22,23],"search":"双指冲突 同一个按钮在不同手机上都好按吗？ 左手按着摇杆，右手松开技能键，角色也停住了。"},{"file":"chapters/22.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch2","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"声音方向 转身时，声音能帮人找到目标吗？ 角色站定，钟楼起初在镜头左边，镜头转到钟楼位于画面右边，钟声的方向跟着变了。"},{"file":"chapters/23.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch2","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"断桥太难 这一跳难，是手慢还是提示太晚？ 新手总在断桥前掉下去，熟悉路线的人却轻松通过。"},{"file":"chapters/24.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch9","ch12"],"track":[15,4,5,20,13,24],"search":"广告效果 看完复活广告的人次日回来更多，就表示入口有效吗？ 看完复活广告的玩家第二天回来得更多，团队准备据此增加广告。"},{"file":"chapters/25.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch13","ch1","ch12"],"track":[1,7,8,14,25],"search":"礼盒验收 月亮礼盒能交给游戏使用了吗？ 月亮礼盒正面图很漂亮，打开盖子却连着底座一起翻起来。"}]</script><script src="../assets/progress.js"></script><!--learn:end--></body></html>

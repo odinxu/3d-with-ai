@@ -1,0 +1,40 @@
+#save-warning{background:#fff1cd;color:#663e12;padding:10px 15px;border-left:4px solid #af5b24}
+.book-progress,.hub,.intro-link{padding:18px 22px;border-radius:13px;background:#e3efe9;margin:18px 0;color:#193c37;font-size:16px}
+.book-progress p,.hub p{margin:8px 0}.book-progress progress{width:100%;accent-color:#157361;display:block;height:11px}
+.book-progress a,.hub a,.intro-link a,.read-action a{color:#006557;font-weight:600;margin-right:15px}.hub a,.intro-link a{display:inline;text-decoration:underline;text-underline-offset:4px;border:0;padding:0}.hub a:hover,.intro-link a:hover{color:#913f1a}.hub button,.hub label,.book-progress button,.read-action button{display:inline-block;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer;background:#106958;color:#fff;border:none;margin:5px 6px 5px 0}.hub label input{position:absolute;opacity:0;width:1px;height:1px}.hub label:focus-within{outline:2px solid #aa501e}.hub summary,.book-progress summary,.prior summary{cursor:pointer;font-weight:650}.hub details,.book-progress details{padding:10px 0;border-top:1px solid #b7d4c9;margin-top:10px}.hub .attempt{padding:12px 0;border-bottom:1px solid #bad1c8}.hub small,.book-progress small{display:block;letter-spacing:0;font-size:14px;line-height:1.7;color:#4a625e;font-weight:400}.hub #resume{display:inline-block;padding:8px 16px;background:#126754;color:white;text-decoration:none;border-radius:8px}.intro-link{background:#f4e6d1}.intro-link a{font-size:21px;color:#793816}.hub h2{margin:0 0 8px;color:#153d39}.card-status{color:#086149;font-weight:600;margin-top:5px}.read-action{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:24px 0 0}.read-action button[aria-pressed=true]{background:#dcebe3;color:#175446}.starter{font-size:12px;letter-spacing:0;font-style:normal;color:#006557;background:#d7ece2;border-radius:4px;padding:3px 8px;margin-left:8px}nav a.finished:after{content:" ✓";color:#006557}.prior{font-size:15px}.prior ol{max-height:210px;overflow:auto}.prior[hidden]{display:none}.predict:target,.solve:target{outline:3px solid #c67d44;outline-offset:4px}.hub #import{display:inline;width:auto}.book-progress h3{margin-top:14px}.book-progress blockquote{margin:12px 0;padding:13px 16px;background:#fffdf7;border-radius:8px}.book-progress #retry:empty{display:none}.book-progress #retry a{display:inline-block;font-size:14px;color:#933e13}#ai-task{scroll-margin-top:16px}.hub #overall{font-variant-numeric:tabular-nums}#find{display:block}.hub input{max-width:100%}.hub [role=status]{display:block}
+@media(max-width:580px){.book-progress,.hub,.intro-link{padding:14px;font-size:15px}.read-action{gap:5px}.hub a{overflow-wrap:anywhere}.card-status{font-size:13px}}
+@media print{.book-progress,.hub,.read-action,.prior{display:none!important}}
+
+#ai-task details>a{display:inline-block;margin:2px 13px 2px 0;font-size:15px}
+.study figure img{aspect-ratio:1.9}
+.plate img{aspect-ratio:800/368}
+figure img[loading="lazy"]{aspect-ratio:3/2;object-fit:contain}
+#ai-task{line-height:1.8;font-weight:400}
+#ai-task h3,.delivery h3{font-size:1.35em;line-height:1.45;margin:10px 0;color:#103f38}
+#ai-task .judgment,.delivery{background:#fffdf7;color:#243736;border-radius:10px;padding:14px 18px;margin:16px 0}
+#ai-task .judgment button{display:block;width:100%;text-align:left;border:1px solid #a6c9bd;background:#f7faf8;color:#124b41;white-space:normal;line-height:1.5;padding:10px}
+#ai-task .judgment button:hover{border-color:#106958}
+#ai-task .judgment button[aria-pressed=true]{background:#fbe6ce;border-color:#ae5813}
+#ai-task .judgment button[data-answer="1"][aria-pressed=true]{background:#d3f2e3;border-color:#14735e}
+.judgment [role=status]{font-weight:bold}.judgment [role=status]:empty{display:none}
+#ai-task .related a,.intro-link .paths a{display:inline-block;margin:3px 10px 3px 0;font-size:15px}
+.intro-link .paths p{margin:6px 0}.intro-link #continue-track{display:inline-block;margin:10px 0 0;font-size:17px}
+#ai-task .go-on{padding:10px 0 18px;margin-bottom:12px;border-bottom:1px solid #b2ccc4}
+#ai-task .go-on a{display:inline-block}#ai-task .go-on a:first-child{background:#106958;color:white;padding:6px 12px;border-radius:6px}
+@media(max-width:600px){#ai-task .judgment,.delivery{padding:12px}}
+#ai-task .observe img{display:block;max-width:100%;height:auto;margin:10px auto;border-radius:8px}
+
+figure img.diagram{width:100%;height:auto;aspect-ratio:800/368;object-fit:contain}
+.solve .given{margin:10px 0;background:#e0ede7;color:#20473e;line-height:1.7;font-size:15px;padding:8px 12px;border-radius:6px;overflow-wrap:anywhere}
+/* 目录快捷入口，兼容窄屏和键盘导航 */
+main>.shortcuts{display:flex;flex-wrap:wrap;gap:6px 12px;margin:-6px 0 22px;border-block:1px solid #b9cfc5;padding:9px 0}
+main>.shortcuts a{display:inline-block;padding:5px 9px;border:0;border-radius:6px;font-size:16px;color:#075c4c;font-weight:600}
+main>.shortcuts a:is(:focus-visible,:hover){background:#d7e9e1}
+#study,#find,#review-list{scroll-margin-top:16px}
+@media print{main>.shortcuts{display:none}}
+
+.book-cover{display:flex;align-items:center;gap:clamp(16px,4vw,44px);color:#123e33}
+.book-cover a{display:inline-block;color:#076654;padding:0;margin-right:20px;border:0;text-decoration:underline;text-underline-offset:4px}
+.book-cover .jacket{flex:0 0 19%;margin:0;box-shadow:0 8px 18px #3f371825,0 1px 2px #3f37181a}
+.jacket img{display:block;width:100%;height:auto}
+@media(max-width:650px){.book-cover h1{font-size:clamp(20px,4.8vw,30px)}.book-cover p{font-size:14px;margin:8px 0}.book-cover .jacket{flex-basis:26%}.book-cover a{font-size:14px;margin-right:12px}.book-cover strong{letter-spacing:0;font-size:12px}}

@@ -1,0 +1,20 @@
+看懂 3D，带 AI 做游戏
+Copyright (c) 2026 Contributors to 看懂 3D，带 AI 做游戏
+
+This repository uses separate licenses for its content and software.
+
+Book text, exercises, documentation, cover, and original illustrations, to
+the extent that rights are held by the contributors, are licensed under
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+See docs/licenses/CC-BY-SA-4.0.txt and
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Original software, including HTML structure, CSS, JavaScript, embedded
+example code, interactive logic, build tools and tests, is licensed under
+the MIT License. See docs/licenses/MIT.txt.
+
+For mixed files, the licenses apply to the respective portions described
+above. The license on the diagram generator does not change the content
+license of the book illustrations. No rights are claimed in third-party
+material, trademarks or works outside copyright. External references
+remain subject to their own terms. See ATTRIBUTION.md for credit guidance.
