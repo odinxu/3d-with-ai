@@ -1,5 +1,9 @@
 name: Book checks
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -7,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Verify generated pages and local links
@@ -20,8 +24,10 @@ jobs:
       - name: Exercise book in Chrome
         run: |
           python -m pip install -r requirements-dev.txt
-          python -m playwright install --with-deps chrome
-          python tests/quiz.py
-          python tests/reader.py
+          google-chrome --version
+      - name: Quiz and simulation tests
+        run: python tests/quiz.py
+      - name: Reader and migration tests
+        run: python tests/reader.py
       - name: Check offline archive
         run: python tools/package.py
