@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>前言 · 看懂 3D，带 AI 做游戏</title>
 <style>
-*{box-sizing:border-box}body{background:#f7f6f0;margin:0;color:#203946;font:18px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(91%,780px);margin:30px auto 70px}a{color:#076654;text-underline-offset:5px}nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:16px}header{border-top:4px solid #087562;margin-top:22px;padding-top:22px}header small{color:#087562;font-weight:bold;letter-spacing:.16em}h1{font-size:clamp(27px,5.3vw,44px);line-height:1.3;margin:8px 0 13px}h2{font-size:1.35em;margin:32px 0 10px}p{margin:12px 0}strong,li::marker{color:#076654}ul{padding-left:24px;columns:2;column-gap:32px}li{break-inside:avoid}ol{background:#e1eee7;padding:16px 24px 16px 48px;border-radius:12px}ol li{padding:5px 0}blockquote{margin:17px 0;padding:12px 20px;background:#ffeed3;border-left:4px solid #b56424}footer{border-top:1px solid #a9beb4;margin-top:30px;padding:18px 0}.go{background:#086856;color:#fff;text-decoration:none;padding:9px 15px;border-radius:7px}@media(max-width:620px){body{font-size:16px}ul{columns:1}main{margin-top:15px}ol{padding-left:35px}}
+*{box-sizing:border-box}body{background:#f7f6f0;margin:0;color:#203946;font:18px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(91%,780px);margin:30px auto 70px}a{color:#076654;text-underline-offset:5px}nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:16px}header{border-top:4px solid #087562;margin-top:22px;padding-top:22px}header small{color:#087562;font-weight:bold;letter-spacing:.16em}h1{font-size:clamp(27px,5.3vw,44px);line-height:1.3;margin:8px 0 13px}h2{font-size:1.35em;margin:32px 0 10px}p{margin:12px 0}strong,li::marker{color:#076654}ul{padding-left:24px;columns:2;column-gap:32px}li{break-inside:avoid}ol{background:#e1eee7;padding:16px 24px 16px 48px;border-radius:12px}ol li{padding:5px 0}blockquote{margin:17px 0;padding:12px 20px;background:#ffeed3;border-left:4px solid #b56424}.roles{background:#eef4f1;padding:14px 20px;border-radius:10px;margin:16px 0}.roles p{margin:8px 0}footer{border-top:1px solid #a9beb4;margin-top:30px;padding:18px 0}.go{background:#086856;color:#fff;text-decoration:none;padding:9px 15px;border-radius:7px}@media(max-width:620px){body{font-size:16px}ul{columns:1}main{margin-top:15px}ol{padding-left:35px}}@media print{body{background:#fff;color:#000;font-size:11pt}main{width:100%;margin:0}nav,footer{display:none}}
 </style></head>
 <body><main>
 <nav><a href="index.html">← 全书目录</a><a href="first-game.html">直接进入实战篇</a></nav>
@@ -18,9 +18,20 @@
 <ol><li><strong>看得懂</strong> AI 生成的东西。</li><li><strong>说得清</strong> 自己想要的效果。</li><li><strong>能判断</strong> AI 生成的结果哪里有问题。</li><li><strong>会指挥</strong> AI 进行针对性修改。</li><li><strong>能验收</strong> AI 最终交付的成果。</li></ol>
 <p>再看刚才的礼盒。你可以先把画面和奖励拆成两件事，给 AI 这样的回复。</p>
 <blockquote>请先保留当前版本。正对箱面，分别给我看月亮原图和贴上方格后的箱子。如果方格也变长了，先检查图片怎么贴到箱面上，别改箱子的宽度。<br><br>同一局里，连点两次只能领一颗星。请给我能亲手试玩的入口，列出每次点击后增加了几颗星，再重开一局确认还能领取。</blockquote>
-<p>你可以把制作步骤交给有相应工具和权限的 AI。开始前先问清它能打开哪些文件、运行哪些程序、在哪台设备上测试。没有实测的部分，请它明确写出来。</p>
+<p>本书以 <b>Cocos Creator 3.8 LTS</b> 为主要示例引擎（部分内部实现细节按 3.8.8 核对），所讲的三维原理、排查逻辑和验收方法同样适用于 Unity 等其他 3D 引擎。</p>
+<h2>常见三类 AI 助手怎么配合</h2>
+<div class="roles">
+<p><b>聊天型 AI</b>（网页对话框）：适合理清规则、起草委托书、翻译报错信息和核对验收清单；它通常无法直接打开你的游戏工程。</p>
+<p><b>3D 生成工具</b>（如文生/图生 3D 平台）：适合快速出道具或角色草模；交进游戏前仍须按第 01、16、25 册检查轮廓、贴图和授权。</p>
+<p><b>编程型 AI 助手</b>（能读写本地文件并执行命令）：适合修改脚本、编写自动化检查脚本、运行测试和构建试玩入口。开始前先问清它能打开哪些文件、运行哪些程序、在哪台设备上测试。没有实测的部分，请它明确写出来。</p>
+</div>
 <h2>怎样读这本书</h2>
 <p>第一次接触 3D，可以先<a href="start.html">折一个纸盒</a>，看平面图案怎样贴到立体表面。接着去<a href="first-game.html">试玩第一局</a>，亲自判断两个版本能否通过验收。</p>
-<p>遇到具体问题时，回到<a href="index.html#find">目录搜索</a>，试试“袖子拉丝”或“森林卡顿”。每册开头都可以独立读。公式、代码和软件步骤留给想继续追问原理的读者。你随时可以带着新问题回来查。</p>
+<div class="roles">
+<p><b>零基础与游戏爱好者</b>：走完「纸盒开篇 → 第一局 → 25 册顶部无公式小课」即可掌握全书主线，正文里的公式、代码和 250 道技术题都可以跳过。</p>
+<p><b>产品经理与游戏策划</b>：在小课之外，按需翻看各册的配图、速查表、交付判断与结业验收单，遇到工程代码或数学推导可直接跳过。</p>
+<p><b>程序员与独立开发者</b>：按需深读参数实验、引擎配置、迁移对照、排查步骤与自动评分计算题，建立完整的 3D 调试与验收闭环。</p>
+</div>
+<p>遇到具体问题时，回到<a href="index.html#find">目录搜索</a>，试试「袖子拉丝」或「森林卡顿」。每册开头都可以独立读。公式、参数实验、引擎配置与排查步骤留给想继续追问原理的读者。你随时可以带着新问题回来查。</p>
 <footer><nav><a href="index.html">查看四条学习路线</a><a class="go" href="start.html">从一个纸盒开始 →</a></nav></footer>
 </main></body></html>

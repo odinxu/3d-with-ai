@@ -3,17 +3,17 @@ docs/assets/cover.png	AI 生成封面	9442d1064f3b04d639a577f56e4a7ef0b530030165
 docs/assets/images/01/01.png	历史位图，生成信息不完整	842f577212c14c028123b8e1a388b422f23fabd160ad50a846b7d366a0c068c3	木块正面红星、右面蓝圆、顶面绿三角与展开图逐一对应。
 docs/assets/images/01/02.png	历史位图，生成信息不完整	6ac404bb4b48f470c8bf3c31f9e37353841f4e146da88a59dd979aa26add97ed	平板上方的箭头竖直，球面箭头从球心方向向外发散。
 docs/assets/images/01/03.png	历史位图，生成信息不完整	db2736d2a65a2a8700e87bfd0ccce650e3c919974587378644b83f2523918209	两排橙色球，非金属在上、金属在下，粗糙度从左向右增加。
-docs/assets/images/01/04.svg	tools/技术插图.py	579ee83713826795fe22e9675fc2483d61013361d97a900203e0452e38d72ec8	找第一排砖的下边缘。三图砖缝在相同位置。中图平坦区朝外，四边分别倾斜。右图用同一组方向做简化明暗演示，未做色彩管理。
-docs/assets/images/01/05.svg	tools/技术插图.py	e5cb7497c806837972b8863d22e3460b1d49f1aa64ff3c0c6c4391ba5b9d5998	同一木板、铁条、黄铜铆钉与锁扣。基础色未画高光。裸金属在金属度图里为白，AO 只示意接触处的遮蔽。
-docs/assets/images/01/06.svg	tools/技术插图.py	fc3a11d136599cd9cde29feab9d86d428a659c7d58fc8a0d2d627a32fe08be09	比较中、右两块盾牌。两者外圈是完全相同的十二边形。右图以亮暗模拟凸纹，不能把边缘变圆。
+docs/assets/images/01/04.svg	tools/技术插图.py	579ee83713826795fe22e9675fc2483d61013361d97a900203e0452e38d72ec8	砖墙在基础色、OpenGL 切线空间法线与左上定向光着色下的三栏对照
+docs/assets/images/01/05.svg	tools/技术插图.py	07a57a00f2187c3ff133bdedb99dc3992f4ec9cb3eccbd7e4e56d92ddf7bef80	木箱锁扣在基础色、金属度、粗糙度和环境遮蔽四个贴图通道下的并排对照
+docs/assets/images/01/06.svg	tools/技术插图.py	18316970c478b110bd4aa36b65e932bbfc221ed7e40a98b43d659f8e0236da87	圆形高模盾牌、十二边形平面低模与模拟浮雕明暗的十二边形低模对比
 docs/assets/images/01/07.png	历史位图，生成信息不完整	9272b68973f362a0dd9906e3d493d36d5ece38418e5f73b34706e638544832b2	立方体每个四边面沿橙色对角线拆成两个三角形。
-docs/assets/images/01/08.png	历史位图，生成信息不完整	9ed349cc341dc972ee006a84de13597d0b6a7862dc382f3ede0b86918e6b8d9e	绿色枫叶、黑白透明度图以及裁剪后露出棋盘格背景的叶片。
+docs/assets/images/01/08.png	Codex image_gen 重绘，经视觉复核	8862c6d233515b084b84d8461b419ca8486ed6ff485e33db41aa39888ad636d8	绿色枫叶、黑白透明度图以及裁剪后露出棋盘格背景的叶片。
 docs/assets/images/02/01.png	历史位图，生成信息不完整	5763c77b34e6513748a653008b9192e47c518023a1c36864dc5fa8f02a1d30f8	角色的表面网格、内部骨架与最终外观
 docs/assets/images/02/02.png	历史位图，生成信息不完整	2d097ab6032b6c9563549f3b184f58cc40717f038aa2a3434d01dfb88b6fb3c5	肘部线框的疏密与弯曲对照
-docs/assets/images/02/03.svg	tools/技术插图.py	7f256c9cfd04d50191d4204441762392faa3b34ec497320e05161806202e6fd1	两图肩、肘的位置和两段骨长都不变。右图虚线是手腕绕肘转动的路径，长度以图内单位表示。
-docs/assets/images/02/04.png	历史位图，生成信息不完整	a075b0d4f81be8fe15099a9a87c2ed0db26e6dbe3f466445a044a74d00eb182f	上下两行分别查看上臂骨与前臂骨的影响范围
-docs/assets/images/02/05.svg	tools/技术插图.py	0cbb3cc962865b7ddb8dfd46b712b0cba3c2c4c1106c9ae095b7722b0a871fba	同一只手，墙和腕部目标不变。肩向右平移，肘向下弯。两帧的上臂与前臂分别保持原长，手掌仍贴墙。
-docs/assets/images/02/06.svg	tools/技术插图.py	ffd64cceb63f1466415fb8db81f45eede7091fae26e6959bce69ee04965d5b16	向右行走，蓝为左侧肢体，红为右侧。左脚向前落地时右臂在前。四幅是不同相位，未按等时间采样。
+docs/assets/images/02/03.svg	tools/技术插图.py	7f256c9cfd04d50191d4204441762392faa3b34ec497320e05161806202e6fd1	手臂伸直与仅绕肘关节旋转 90° 的骨骼位置对比
+docs/assets/images/02/04.png	Codex image_gen 重绘，经视觉复核	45aa6d6fd8aa58d6caad8d99eeefb0dd5b04b20213692437af7c7c11f6c959a2	上下两行分别查看上臂骨与前臂骨的影响范围
+docs/assets/images/02/05.svg	tools/技术插图.py	0cbb3cc962865b7ddb8dfd46b712b0cba3c2c4c1106c9ae095b7722b0a871fba	肩部向墙靠近时两段等长手臂弯曲以保持手掌贴墙的 IK 示意
+docs/assets/images/02/06.svg	tools/技术插图.py	ffd64cceb63f1466415fb8db81f45eede7091fae26e6959bce69ee04965d5b16	四幅步态剪影展示左右手脚的对侧摆动
 docs/assets/images/02/07.png	历史位图，生成信息不完整	ecbf37d6c72243b2d25292304e0ca9d2bf775df5e47463ba5a372c2ed3b92b46	手握同一把锤子，随手腕改变朝向
 docs/assets/images/02/08.png	历史位图，生成信息不完整	fcd0c251820370be19ff1d56095ea00c77337477bde2840eda37ec13e966417f	站立、跑动和落地缓冲三种姿势
 docs/assets/images/03/01.png	历史位图，生成信息不完整	255e862a67ce53cbab4418fad62eb9ae8399a625ebd422f29617391af5207f2b	白色线框、木质和金属质感的宝箱
@@ -23,7 +23,7 @@ docs/assets/images/03/04.png	历史位图，生成信息不完整	5f180b5b9527f7
 docs/assets/images/03/05.png	历史位图，生成信息不完整	fb83bf741b6d13b5897abef018df38548c154711d686eadcd495193e8a5348b3	暗摄影棚与明亮庭院中的反射球
 docs/assets/images/03/06.png	历史位图，生成信息不完整	f98eadd3d46e83dc70e95d74f598a2a0c8132e317c3ae6718ce1725c6762e08e	金色星章的普通、细轮廓与粗轮廓版本
 docs/assets/images/03/07.png	历史位图，生成信息不完整	6dd2b381c33f60fde93b82ce3ff67e63dcb6aec16b7634e81cc78c514e649713	水晶自身明亮、带泛光和照亮底座的对比
-docs/assets/images/03/08.svg	tools/技术插图.py	712ddf3fcc16aa568310ec7b161a299acdebf265589d84d388cb82f70bb97584	三个时刻的同一组箱子。只在中间一帧改变乙的颜色并加细边。染色、描边和向外扩散的光晕是三个可分别检查的效果。
+docs/assets/images/03/08.svg	tools/技术插图.py	712ddf3fcc16aa568310ec7b161a299acdebf265589d84d388cb82f70bb97584	甲乙丙三只箱子在未选中、选中乙与取消选择三个时刻的状态对比
 docs/assets/images/04/01.png	历史位图，生成信息不完整	607bde6cc3df6153a2c17c5083613105d2835b252ce9e948736e7a786353fa47	有木屋、松树、木箱与篝火的山村关卡
 docs/assets/images/04/02.png	历史位图，生成信息不完整	e1abc1179a395a09df363a51721a9ffb1f162cf7487db7c3286656973eb82ff9	同一栋房子的纹理视图和按部件分色的视图
 docs/assets/images/04/03.png	历史位图，生成信息不完整	7ef6df0e0d007bff988312efa673a49d0caf1de079ca1afceca7c231ed396111	石墙、长凳与花盆分开摆放和按一组组织的概念图
@@ -34,89 +34,89 @@ docs/assets/images/04/07.png	历史位图，生成信息不完整	50cc5cdf579733
 docs/assets/images/04/08.png	历史位图，生成信息不完整	98c8ceec1ae8427dcdb2f60318142962bde14215f2b546bba659772b3a3bc4dd	同一座小屋与松树，右侧有明显的方向光投影
 docs/assets/images/05/01.png	历史位图，生成信息不完整	74fbc027989ec444e4a0f3a4f855270a3e0591701868e898daf61fdee833b18a	手机中的海岛和构成场景的纹理样本
 docs/assets/images/05/02.png	历史位图，生成信息不完整	ec4f6de44f1bcd6c4d935672590b34be27556883b466cf85df4f33c7ba8dd3dc	同一木纹与金色罗盘图案的不同清晰度示意
-docs/assets/images/05/03.svg	tools/技术插图.py	a839ceea61c5f4f9568b6faee1ad75158318e4518db92c9c1008064446447492	同一张正方形岛屿图，标注每层边长（像素）。长宽各减半，面积变成四分之一。这里只演示比例，未模拟下采样滤波。
+docs/assets/images/05/03.svg	tools/技术插图.py	a839ceea61c5f4f9568b6faee1ad75158318e4518db92c9c1008064446447492	边长 1024、512、256、128 像素的四级 Mipmap 尺寸对比
 docs/assets/images/05/04.png	历史位图，生成信息不完整	0a798b49c3ef47692cb0421a0360550dde3de420994ba2936ba3d64110f0e450	从低角度看伸向灯塔的栈桥
 docs/assets/images/05/05.png	历史位图，生成信息不完整	4cfe132f6be6fe71dc3307c161b183656494bccc63e0d35eb5d668d86386c5dc	金币、宝石、指南针与海星组成的一组航海图标
-docs/assets/images/05/06.svg	tools/技术插图.py	181e3a02c71f8955e8bc63ce64592b6a8150b5e738b45c8011f5a614c6994639	相同像素对应相同表面。黄色面板最近，橙色斜板右侧更近，背景最远。右图只提取黄色面板，尚未模糊。
+docs/assets/images/05/06.svg	tools/技术插图.py	181e3a02c71f8955e8bc63ce64592b6a8150b5e738b45c8011f5a614c6994639	同一机位下颜色、深度与亮区提取三个缓冲画面并排
 docs/assets/images/05/07.png	历史位图，生成信息不完整	fc6fbbcc6e7f0adfd1eaa0a3a1fe949beca3a99b8a4a71798e409dd2e28cbc6a	海滩、丛林与火山三个独立关卡
 docs/assets/images/05/08.png	历史位图，生成信息不完整	4f48befbdf7c44bb8a1f966c57764d4fea3fb361295d20800f84a77723ef9c08	两台手机显示同一个灯塔场景
-docs/assets/images/06/01.svg	tools/技术插图.py	25afc6d54af7f813711d117b87a79716c47df2d2c1bda13b4517dd8b53135cb6	从上往下看，世界 +X 向右，+Z 向纸下，+Y 朝读者。绿三角标出车头，黄灯始终装在车身右侧。绕 +Y 转正 90° 是左转。
+docs/assets/images/06/01.svg	tools/技术插图.py	25afc6d54af7f813711d117b87a79716c47df2d2c1bda13b4517dd8b53135cb6	俯视车辆原地左转 90° 前后世界坐标轴与车灯位置对比
 docs/assets/images/06/02.svg	历史矢量图	0a7359ba808f5eea4bc635865b787f53808878cc671943d00002fd7181fd79e7	一条位移，三种读数
-docs/assets/images/06/03.webp	历史位图，生成信息不完整	412ff573dc6f88d5d5fd959d56d3d7018bd82c30b6e07725928a8ec429af812d	从下往上看，蓝绿色底盘负责行走，橙色转台改变瞄准方向，灯头跟着转台。图中把装配间距夸大，便于观察支点。
-docs/assets/images/06/04.svg	tools/技术插图.py	60bce43440b79be9b47d8f9598922cf96bd17e8c9a2726fedac1eda50dd82810	黄色仅画角度范围，未扣遮挡。上方连线穿墙，中间畅通。下方箱子中心刚好在边界上，需先约定边界算不算命中。
-docs/assets/images/07/01.svg	tools/技术插图.py	30890db1067f99a04bbba0a6838236ba339f95a236f62908fad80988d3a0ddb5	同机位、同朝向的三只等大木桶，前向深度依次为 1、1.5、2。两图只换投影方式，最近的桶保持相同画面高度。
+docs/assets/images/06/03.webp	Codex image_gen 重绘，经视觉复核	c72412f64635e0f3fb20341b62ac0b5683f27a09fcaaa46517633694cb2c4178	履带底盘、橙色转台炮塔与沿炮管轴向拆出的圆镜头及倾斜局部坐标轴
+docs/assets/images/06/04.svg	tools/技术插图.py	60bce43440b79be9b47d8f9598922cf96bd17e8c9a2726fedac1eda50dd82810	黄色扇形视野内无遮挡、墙后遮挡与压在边界上三个箱子的俯视示意
+docs/assets/images/07/01.svg	tools/技术插图.py	30890db1067f99a04bbba0a6838236ba339f95a236f62908fad80988d3a0ddb5	透视投影与正交投影下三只等大木桶的成像大小对比
 docs/assets/images/07/02.svg	历史矢量图	a6cf9444cd30dafe5640adb2aa4b4fa1ff8383fdc58195cd101eaeba0879cf64	成像截面 · 相同高度，深度翻倍
-docs/assets/images/07/03.svg	tools/技术插图.py	d94d9f0f5390b3d38594467e93616510004a90ef1f0f7447d65351ebbd26f610	侧看拍摄现场，三个箱子实际一样大。蓝色视野向远方展开，等高的箱子在远处只占画面高度的一小部分。
-docs/assets/images/07/04.webp	历史位图，生成信息不完整	6dae5552ca1c75a45358fa3edc0fc576659dd72ddcabb925ea0eac455fa4d2af	上方树干挡住了人物。下方人物重新露出。比较两幅图时留意相机与人物之间的通道，别只看人物到树的距离。
-docs/assets/images/08/01.svg	tools/技术插图.py	ee967a8bde71162caee2cfa0a1197f76bb42d692f46a1d0c949a92fde782dc22	侧视排查。先比鞋底和地面的高度，再比投影与鞋底的间距。图中深色条仅代表接触附近的阴影。
+docs/assets/images/07/03.svg	tools/技术插图.py	d94d9f0f5390b3d38594467e93616510004a90ef1f0f7447d65351ebbd26f610	侧视视锥体中近中远三个等高箱子的投影范围示意
+docs/assets/images/07/04.webp	历史位图，生成信息不完整	6dae5552ca1c75a45358fa3edc0fc576659dd72ddcabb925ea0eac455fa4d2af	树干遮挡人物与移开遮挡后重新露出人物的上下对照
+docs/assets/images/08/01.svg	tools/技术插图.py	ee967a8bde71162caee2cfa0a1197f76bb42d692f46a1d0c949a92fde782dc22	鞋底离地、贴地但阴影偏移与脚影对齐三种情况的侧视图
 docs/assets/images/08/02.svg	历史矢量图	668d0264af46abae9122cae21da37dd35d91c78d06a9f71bc0a9528ea28e45d9	同一个表面点，三种入射方向
-docs/assets/images/08/03.png	tools/生成校准球.py	72196019a087702aabbc82bd9890b5c7fe79993618712120bd3796b6d20f4c1d	来自第 3 册材质球实验。三球同底色、同灯位、同环境。比较中球和右球，只调粗糙度。比较左球和右球，只调金属度。这里不模拟落地阴影。
-docs/assets/images/08/04.webp	历史位图，生成信息不完整	cf8804bd473a8fd4529cea14eb865f116b2bea0acd5889d3ce289106ddd9d78d	看窗边和角落的亮度差，再观察地面暖色如何影响周围表面。要让移动物体也随着位置改变受光。
-docs/assets/images/09/01.png	历史位图，生成信息不完整	1294fe49cd48a547f5cf2ccf8bb639b38e0773f2e5f2340d664339b063f43240	观察机器人的机械手与包住躯干的简单形体。碰撞形状的职责是让玩法稳定可控，螺钉和衣角通常无需逐个参与求解。
-docs/assets/images/09/02.svg	tools/技术插图.py	dc29a4e1e358107b46053159cae02c336a1fb6328bdc8b0e5283157d9183fea8	上下两排是同一堵连续的墙。下排浅绿色为假想整段扫掠范围。橙球刚接触左墙面，实际运动可以在此停止。
-docs/assets/images/09/03.webp	历史位图，生成信息不完整	00e57997b1be28ac13a217135dbf32a66b64a4ec42420c9ebae320786564b61f	留意肩膀、脚尖和箱角。外面的规则形状描述能否通过，里面的网格负责呈现动作。
-docs/assets/images/09/04.svg	tools/技术插图.py	27caea7c9d5cd41c9e7083c86f61d08f239d8a4691f7ec16551f811937790c24	正交侧视，球半径和水平速度固定。相邻球影间隔相同时间，采样未必正好落在接触瞬间。首次反弹高度约为初始下落高度的 4/9。
-docs/assets/images/10/01.png	历史位图，生成信息不完整	59bbd7134af4e6e89a16c186dafa42e608a050da910e06ac69695ce4d6417809	从左到右看亮点、闪光、火花与余烬。四个时刻的目的不同，峰值负责确认命中，余烬负责让结束不显得突然。
+docs/assets/images/08/03.png	tools/生成校准球.py	72196019a087702aabbc82bd9890b5c7fe79993618712120bd3796b6d20f4c1d	非金属粗糙、金属光滑与金属粗糙三颗灰色校准球并排对照
+docs/assets/images/08/04.webp	历史位图，生成信息不完整	cf8804bd473a8fd4529cea14eb865f116b2bea0acd5889d3ce289106ddd9d78d	阳光从窗口照入室内并带暖色地面反射光的房间画面
+docs/assets/images/09/01.png	Codex image_gen 重绘，经视觉复核	ca502284cab3e55c4b9d6293f94de40fa92b256a1abf180a74cd2a26662fac38	小机器人本体与右侧半透明青色胶囊碰撞外壳的并排对照
+docs/assets/images/09/02.svg	tools/技术插图.py	dc29a4e1e358107b46053159cae02c336a1fb6328bdc8b0e5283157d9183fea8	仅检查起终点穿墙与连续扫掠检测停在墙面的对比
+docs/assets/images/09/03.webp	Codex image_gen 重绘，经视觉复核	4110c7bd4b037278707a358b97fad4423d5488abffff30d3a32ac6664eb4cb88	网格地面上包裹胶囊碰撞壳的机器人与三只带包围盒的木箱
+docs/assets/images/09/04.svg	tools/技术插图.py	27caea7c9d5cd41c9e7083c86f61d08f239d8a4691f7ec16551f811937790c24	小球以恢复系数 2/3 连续弹跳的等时间采样轨迹图
+docs/assets/images/10/01.png	历史位图，生成信息不完整	59bbd7134af4e6e89a16c186dafa42e608a050da910e06ac69695ce4d6417809	受击反馈从亮点、闪光、火花到余烬的四个阶段连拍
 docs/assets/images/10/02.svg	历史矢量图	09d1033d332462849a13e917a23118700431be55b8317176b922717fe38423f6	命中后的 400 毫秒
-docs/assets/images/10/03.webp	历史位图，生成信息不完整	cb6d16c0990e0434edf424d444bc67ce93691b0c93e4aa85b9cfbf40e823db4c	从最亮的核心看到外圈的碎片，再留意火星消失后留下的烟。把图当成关键姿态，不把画面间距当作真实播放时间。
-docs/assets/images/10/04.webp	历史位图，生成信息不完整	7e983dad7624e68be9a6d5e0cbd3901e0efcd84941287213b66e3e07a5fd37ad	从尾焰紧贴喷口的部分往后看，区分随载体移动的短焰和记录过去路径的长尾。
-docs/assets/images/11/01.png	历史位图，生成信息不完整	87aaa401e22695437f45ebc416019e1a5159a279d3b3c3a140894ff4419f5629	左边找墙角、窗、楼梯与屋顶，右边找它们重复出现的位置。换窗户和招牌能制造变化，门槛高度与道路连接仍需一致。
+docs/assets/images/10/03.webp	历史位图，生成信息不完整	cb6d16c0990e0434edf424d444bc67ce93691b0c93e4aa85b9cfbf40e823db4c	爆炸特效从核心闪光到碎片与烟雾的四格过程图
+docs/assets/images/10/04.webp	历史位图，生成信息不完整	7e983dad7624e68be9a6d5e0cbd3901e0efcd84941287213b66e3e07a5fd37ad	飞行物体紧贴喷口的短尾焰与沿路径拉长的拖尾烟迹
+docs/assets/images/11/01.png	历史位图，生成信息不完整	87aaa401e22695437f45ebc416019e1a5159a279d3b3c3a140894ff4419f5629	左侧建筑模块零件库与右侧组合完成的街道房屋场景
 docs/assets/images/11/02.svg	历史矢量图	c581458f5651be8e022adddb82f04cc9d2974a96fd4ac46202329e72ab35a40a	一座山与一座桥 · 同一水平位置有几个高度？
-docs/assets/images/11/03.webp	历史位图，生成信息不完整	4819b5a9da66612d44e9333664d4d8b893946bc2369b3c548d45600a115cf294	从岛屿边缘看表面网格怎样跨过坡面。观察草地和岩层交界，区分轮廓起伏与贴图颜色的变化。
-docs/assets/images/11/04.webp	历史位图，生成信息不完整	073a0548aa4a39e7077131e1a87446eb74dad969a275c8d22cf0385e22fd3687	比较树干之间的空隙以及道路尽头的亮区。先让眼睛沿路走一遍，再看有哪些树挡住拐点。
-docs/assets/images/12/01.png	历史位图，生成信息不完整	bf4a98a655461c1d0006a4815ea5debff6f7c719b4be56442e1202b05db6581b	观察 U 形障碍。沿直线靠近旗子并不一定能到达。先画出合法通道，再考虑机器人之间怎么让路。
+docs/assets/images/11/03.webp	历史位图，生成信息不完整	4819b5a9da66612d44e9333664d4d8b893946bc2369b3c548d45600a115cf294	海岛边缘坡面网格与草地岩层交界剖面示意图
+docs/assets/images/11/04.webp	历史位图，生成信息不完整	073a0548aa4a39e7077131e1a87446eb74dad969a275c8d22cf0385e22fd3687	林间道路两侧树干空隙与远处出口亮区的引导视图
+docs/assets/images/12/01.png	Codex image_gen 重绘，经视觉复核	d0170afaef69ece50b5e14a66c43ea3f93da60deb1a08aa50129ea25f7ccbb3b	俯视绿色方格草地中橙色机器人从向左开口的 U 形石墙绕行走向青旗
 docs/assets/images/12/02.svg	历史矢量图	b673cad0cc603f38910b7cbe05fc1b11e4d816c26656eb1ba9a22f1e5e905dc7	从出口反推每一格的最少步数
-docs/assets/images/12/03.webp	历史位图，生成信息不完整	fc50a0d8f47ea716f123fd1e368046523a4d1f40c0040cab7a07e1ba2ff11760	把石板地面的中心当成可以停留的位置。先沿通道找一条可走的路线，再想象某段地面变成泥地，移动需要更长时间。
-docs/assets/images/12/04.webp	历史位图，生成信息不完整	0ab51b0a2dd8cb094882000712e66411a7379c28fb0781d8598703be58efceac	两队机器人面对同一个门洞。观察各自的理想方向和实际可用宽度，尤其是拐角处最先相遇的两个单位。
-docs/assets/images/13/01.png	历史位图，生成信息不完整	2af46df25f4b8218a78d98f9eecbbef41ac9e308f88a2789e023593df161b285	从出发、取件到返回，机器人可以一直是同一个节点。变化的是订单状态、移动目标和包裹的归属。
-docs/assets/images/13/02.svg	tools/技术插图.py	03cc6fc9ca2fa985d87b573843ede3003b4c8bc1408b4fe76b8a35b05b5ef83f	按行从左往右读，省略重复帧。末行从启用状态开始，先停用、再销毁。已经停用的对象不会因销毁再停用一次。归池是项目操作。
-docs/assets/images/13/03.webp	历史位图，生成信息不完整	b8a583fda64739963f63162a49b2616d69119a109ccd2155657cd028a187ee59	观察设计稿、装配设备和出厂的机器人。模板描述共同结构，每个实例还要保存自己的当前位置、订单和状态。
-docs/assets/images/13/04.webp	历史位图，生成信息不完整	01b4c50516a9c283a2adc9a25aacfd56a0cbefde985c620168fb301180f1a520	对照在用的工位与等待复用的机器人。归池只意味着暂时不工作，内存中的字段仍可能保留。
-docs/assets/images/14/01.png	历史位图，生成信息不完整	5867a1a5dbd565ddfbe391c2687b556f8fe383814c22c11477e082011fd1cc39	比较桥面、屋顶和橙色机器人的颜色。右侧把大面积环境收进相近色系，给角色保留橙色。两边并非逐像素相同的对照组。
+docs/assets/images/12/03.webp	历史位图，生成信息不完整	fc50a0d8f47ea716f123fd1e368046523a4d1f40c0040cab7a07e1ba2ff11760	俯视石板通道与泥地高代价区域的网格路线示意
+docs/assets/images/12/04.webp	历史位图，生成信息不完整	0ab51b0a2dd8cb094882000712e66411a7379c28fb0781d8598703be58efceac	两队橙蓝机器人在窄门洞口相遇拥堵的俯视画面
+docs/assets/images/13/01.png	历史位图，生成信息不完整	2af46df25f4b8218a78d98f9eecbbef41ac9e308f88a2789e023593df161b285	快递机器人出发、取件与返回三个阶段的连续场景
+docs/assets/images/13/02.svg	tools/技术插图.py	13f0ae6ee1f9adc90709a90809c692e7d96c36b026919803528d5f1387bd395a	Cocos 组件首次启用、停用、重新启用及销毁四条生命周期回调顺序图
+docs/assets/images/13/03.webp	历史位图，生成信息不完整	b8a583fda64739963f63162a49b2616d69119a109ccd2155657cd028a187ee59	预制体模板与装配出的多个不同实例机器人示意图
+docs/assets/images/13/04.webp	历史位图，生成信息不完整	01b4c50516a9c283a2adc9a25aacfd56a0cbefde985c620168fb301180f1a520	在用工位与仓库中等待复用的对象池机器人对照
+docs/assets/images/14/01.png	历史位图，生成信息不完整	5867a1a5dbd565ddfbe391c2687b556f8fe383814c22c11477e082011fd1cc39	杂乱高饱和小镇与冷灰背景衬托橙色机器人的对照图
 docs/assets/images/14/02.svg	历史矢量图	66ccbdbbf32fcd13510a6b7c555fc5a89cc1e870008ae033b7f21891acdbe773	同一套装备，手臂间的空隙决定了什么？
-docs/assets/images/14/03.webp	历史位图，生成信息不完整	0e52e8f96e83fccc811061ae492ae25493535c661e642a2aafe1c8134d68de2e	看锤头、盾面、弓弦和长杖各伸向哪里。用手遮住身体内部细节，判断哪些职业仍能靠外轮廓识别。
-docs/assets/images/14/04.webp	历史位图，生成信息不完整	4d01809bf5e94b2952d8e68e1d9b89b83971f10776ce02468734114d7b99b2d3	先看树冠是阶梯、折面还是圆润团块，再看边缘高光和叶片笔触。给每棵树分别写下造型词和材质词。
-docs/assets/images/15/01.png	历史位图，生成信息不完整	8038e03f931aafead742b082b77ef888782868d3c4efb396bc5a88683884098d	比较两辆车的轮心、底盘和车尾。相似的侧面轮廓方便比对，但轮距、轴距和悬挂都要重新测量。
-docs/assets/images/15/02.svg	tools/技术插图.py	2b413a5ac834f3d1197a55e9823c9750edc533462e3c1d80a588f346014dee0b	俯视同一纸面，+X 朝右，+Z 朝下。黄点代表前灯。中图用 Z 取反示范一次换轴约定，右图是旋转，X 也反号。
-docs/assets/images/15/03.webp	历史位图，生成信息不完整	78663cc49d4d0509430101811da2486ad51becaa7d6ef2eddb827d94029654ea	观察上层车壳与下层底盘、弹簧和车轮。拆分图用于找对应关系，实际挂点以源模型局部坐标为准。
-docs/assets/images/15/04.webp	历史位图，生成信息不完整	e2b542beefe297ce4fa86ad68ad673d0659c76a2eb95ab26b36f89748ce2180c	这是证据不足的反例。灰车的车头方向无法确认，两张图也没有相同起点和输入记录。正式验证要固定碰撞、朝向、出生点和输入。
-docs/assets/images/16/01.png	历史位图，生成信息不完整	3cad4b8fc3e8b76487c46ec01a4a568e780b30ff2be471d37e1581a04eeafe9e	从浮雕、灰色检查稿到着色结果。中间仍有可见起伏，不能从渲染图断定它是低模。要在 Blender 里打开线框并看三角面统计。
+docs/assets/images/14/03.webp	历史位图，生成信息不完整	0e52e8f96e83fccc811061ae492ae25493535c661e642a2aafe1c8134d68de2e	持锤、盾、弓、杖四个职业角色的外轮廓辨识图
+docs/assets/images/14/04.webp	历史位图，生成信息不完整	4d01809bf5e94b2952d8e68e1d9b89b83971f10776ce02468734114d7b99b2d3	四种不同三维美术风格的松树造型与材质对照
+docs/assets/images/15/01.png	历史位图，生成信息不完整	8038e03f931aafead742b082b77ef888782868d3c4efb396bc5a88683884098d	锈迹货车与六轮月球车在侧面轮廓和轮轴上的对照
+docs/assets/images/15/02.svg	tools/技术插图.py	2b413a5ac834f3d1197a55e9823c9750edc533462e3c1d80a588f346014dee0b	俯视坐标系中原始位置、只翻转 Z 轴与绕 Y 轴旋转 180° 的前灯位置对照
+docs/assets/images/15/03.webp	历史位图，生成信息不完整	78663cc49d4d0509430101811da2486ad51becaa7d6ef2eddb827d94029654ea	小车外壳、底盘、弹簧与四轮的上下分层拆解图
+docs/assets/images/15/04.webp	历史位图，生成信息不完整	e2b542beefe297ce4fa86ad68ad673d0659c76a2eb95ab26b36f89748ce2180c	双车道测试跑道上灰盒车与贴图车的并行对比反例图
+docs/assets/images/16/01.png	历史位图，生成信息不完整	3cad4b8fc3e8b76487c46ec01a4a568e780b30ff2be471d37e1581a04eeafe9e	战斧高模浮雕、灰色线框稿与着色成品的三连对照
 docs/assets/images/16/02.svg	历史矢量图	04ace85a0ee41f34bccf0cd43f1ed50fb1344223c09331de1b1e7bb72667505e	烘焙截面 · 为什么笼子要包住高模？
-docs/assets/images/16/03.webp	历史位图，生成信息不完整	c9f8dde9822233b346b62c49dcf24dbe532235dd77349b3ddb8737a70665d054	左侧的线框能看出弧面用了多少段，右侧的刻纹展示材质细节。两件斧头是造型对照，不能当成配对烘焙的实际源文件。
-docs/assets/images/16/04.svg	tools/技术插图.py	23dfe7402f103685644f25e1288fd18edc42163ec1e649d7c4c5a335c2e9971a	把斧身和柄简化成平板，只看两个正面。左边相接，右边分为两块 UV 岛。格数与方向一一对应，背面、厚度条和端盖省略。
-docs/assets/images/17/01.png	历史位图，生成信息不完整	859e36160f26c9da52bf923dbc1d31f6b0621a91f5f3f67d8d3930dc95a84733	图里只能看出前后脚与台阶的关系。还需索取摆动脚腾空经过棱边的中间帧，确认鞋尖有足够高度。只约束脚底高度仍可能踢到台阶。
+docs/assets/images/16/03.webp	历史位图，生成信息不完整	c9f8dde9822233b346b62c49dcf24dbe532235dd77349b3ddb8737a70665d054	左侧低段数线框战斧与右侧雕花刻纹高模战斧对照
+docs/assets/images/16/04.svg	tools/技术插图.py	23dfe7402f103685644f25e1288fd18edc42163ec1e649d7c4c5a335c2e9971a	斧身 8×4 与斧柄 2×7 方格在模型正面与两块 UV 岛上的对应示意
+docs/assets/images/17/01.png	历史位图，生成信息不完整	859e36160f26c9da52bf923dbc1d31f6b0621a91f5f3f67d8d3930dc95a84733	角色双脚高低错落踏上台阶的侧斜视姿态图
 docs/assets/images/17/02.svg	历史矢量图	6aed7da0a3f54ef069eb7378b3635fae21d84763a9260b9b6d9b50d7835cc3f4	相同脚踝目标，两种膝盖方向
-docs/assets/images/17/03.svg	tools/技术插图.py	d0ddac0e449113d3f0407083d69b07a0a0483b4d256cd4c6130bdfbd898e3dec	三帧取自左脚掌平贴地面的短时段，蓝脚与地砖标记保持对齐，红脚向前摆。自然抬跟时应改看仍着地的脚尖。
-docs/assets/images/17/04.webp	历史位图，生成信息不完整	f62240eaeae504641e09c050164a1e1c7a84693b51bce419d59ed909ac742edf	比较双臂展开时肩、肘、手腕与髋部的相对高度。参考姿势相似，身体长度和关节局部轴仍可能完全不同。
-docs/assets/images/18/01.png	历史位图，生成信息不完整	241d49604df698d994d9b387c818cac153a44a478d0f0acd2d6ec14c3e87ccf2	比较盾牌轮廓、亮边与飞离的火星。表面消失可以由着色器完成，飞出去的独立火星通常还要粒子系统配合。
+docs/assets/images/17/03.svg	tools/技术插图.py	d0ddac0e449113d3f0407083d69b07a0a0483b4d256cd4c6130bdfbd898e3dec	三帧侧视行走中支撑脚与地砖标记保持对齐的示意
+docs/assets/images/17/04.webp	历史位图，生成信息不完整	f62240eaeae504641e09c050164a1e1c7a84693b51bce419d59ed909ac742edf	四种不同身高臂展比例角色展开双臂的骨架对比
+docs/assets/images/18/01.png	历史位图，生成信息不完整	241d49604df698d994d9b387c818cac153a44a478d0f0acd2d6ec14c3e87ccf2	护盾从完整、边缘亮带消融到火星飞散的三阶段图
 docs/assets/images/18/02.svg	历史矢量图	676489a21777dbd6fb546d35f6dd6ebe261ad8b5f438cbe3d0a08272274dd31d	一组噪声样本，三种消失进度
-docs/assets/images/18/03.svg	tools/技术插图.py	b8a2230f0732a3edf61e11bf42bcbeaed93331e758182be8ef4a467a2885b591	格子盾牌使用同一条锯齿边界。中图白色保留、黑色丢弃。右图每行只把紧贴缺口的最后一个保留格涂橙，外圈没有整圈发亮。
-docs/assets/images/18/04.webp	历史位图，生成信息不完整	598e389cdff43cdec10099e1df11f4892ba3e08bc481f3f4f4b6245c42da766d	比较两只玉雕上眼窝、下颌和鳞片的亮暗分界。右侧更强调色块与描线，模型的主要体积仍由受光方向解释。
-docs/assets/images/19/01.svg	tools/技术插图.py	f4fbf67451a39198c487054eebfb769517e6ccdb8c2c8800519fb1e0a235add6	相同像素对应相同表面。黄色面板最近，橙色斜板右侧更近，背景最远。右图把朝向编码为颜色，斜板朝左，面板和背景都正对镜头。深度仅示意远近次序。
-docs/assets/images/19/02.svg	历史矢量图	df5ae6862cf507b30b10ad9df560a5936d7d9e5ee715d8e647dde07e0b1d6105	同一像素的深度记录
-docs/assets/images/19/03.svg	tools/技术插图.py	52589eb75f80c97957598f756575b4a02248ff1ac17a7f4b3449a6e09efd75a1	两边使用同一组三个顶点。右侧格子中心在三角形内才涂满橙色。这个例子没有中心恰在边上的格子，也未开启多重采样。
-docs/assets/images/19/04.webp	历史位图，生成信息不完整	a6c225dfa2f59631ec9af11a28770de6cd70ec9b54c1ba29de8db56f4bf80423	观察琥珀色玻璃覆盖的背景条纹。透过玻璃还能看见背景，所以在计算玻璃颜色时，需要知道背景原本是什么色。
-docs/assets/images/20/01.png	历史位图，生成信息不完整	eb129c65a79f846d0b3c04eae844992dade1864a19b789e36a2cfa6e9b208e44	海滩、丛林和火山装在不同箱子里。按游戏流程安排下载时机，还要看三地是否引用同一个角色或材质。
+docs/assets/images/18/03.svg	tools/技术插图.py	b8a2230f0732a3edf61e11bf42bcbeaed93331e758182be8ef4a467a2885b591	完整盾牌、黑白消融遮罩与仅沿缺口边界加橙色亮边的像素对照
+docs/assets/images/18/04.webp	历史位图，生成信息不完整	598e389cdff43cdec10099e1df11f4892ba3e08bc481f3f4f4b6245c42da766d	写实玉雕与三渲二赛璐璐色块描线风格的对照图
+docs/assets/images/19/01.svg	tools/技术插图.py	f4fbf67451a39198c487054eebfb769517e6ccdb8c2c8800519fb1e0a235add6	同一机位下颜色、深度与观察空间法线三个缓冲画面并排
+docs/assets/images/19/02.svg	历史矢量图	48005b365cda9549a2bfa3c508328db6daa004812e9365d0314daa7151efd4ce	同一像素的深度记录
+docs/assets/images/19/03.svg	tools/技术插图.py	dd10566f0ecd6f284330adbcfe26a0d05e59d94324b7318ef0eead4f802db554	连续红色三角形与其在像素网格上按格心单点采样的光栅化结果对比
+docs/assets/images/19/04.webp	历史位图，生成信息不完整	a6c225dfa2f59631ec9af11a28770de6cd70ec9b54c1ba29de8db56f4bf80423	琥珀色半透明玻璃覆盖背景条纹拱墙的透射效果
+docs/assets/images/20/01.png	历史位图，生成信息不完整	eb129c65a79f846d0b3c04eae844992dade1864a19b789e36a2cfa6e9b208e44	分别装有海滩、丛林与火山资源的三个分包箱示意图
 docs/assets/images/20/02.svg	历史矢量图	dff611b8f8fb112b9a9cfe9b594cb3e4a33f741482a4c45d473e63f658e43eba	启动时间轴 · 把独立工作放在同一段时间里
-docs/assets/images/20/03.webp	历史位图，生成信息不完整	66a6645d1fb16a5dd913b4ed134ce9e3b0382352c5a61a156ec5ca5dabd3134c	出生点、金币与第一段障碍决定首次操作。海面另一边的火山可以先用远景替身表达，不必同时准备完整关卡。
-docs/assets/images/20/04.webp	历史位图，生成信息不完整	ccaaacc3b6498b25b9947866946fa6c309cfcd0ca8e1472bc1d799f12ffb9cef	传送带上的箱子、拆出的树木和屏幕上的关卡，对应传输、创建运行资源与实例化三个阶段。同一棵树可能同时占用不同类型的空间。
-docs/assets/images/21/01.png	历史位图，生成信息不完整	39861693ab07bc834286f4d7df85dbee23c53ea4ccffca039df1b53321b7f1ef	两台设备里，操作区都靠近拇指，中央保留游戏视野。比较横竖屏时信息排列的变化，注意背景可以延伸到按钮不宜进入的区域。
+docs/assets/images/20/03.webp	历史位图，生成信息不完整	66a6645d1fb16a5dd913b4ed134ce9e3b0382352c5a61a156ec5ca5dabd3134c	海滩起点与海面远处作为远景替身的火山岛画面
+docs/assets/images/20/04.webp	历史位图，生成信息不完整	ccaaacc3b6498b25b9947866946fa6c309cfcd0ca8e1472bc1d799f12ffb9cef	传送带装箱、拆分资产与渲染上屏的加载流程隐喻
+docs/assets/images/21/01.png	历史位图，生成信息不完整	39861693ab07bc834286f4d7df85dbee23c53ea4ccffca039df1b53321b7f1ef	竖屏与横屏手机安全区内按键布局与视野对照图
 docs/assets/images/21/02.svg	历史矢量图	195859d86c345edb26cfec46b3039f9551edf58cdd38bbd49b32b303026aec71	右边距固定时，锚点改变的是节点坐标
-docs/assets/images/21/03.svg	tools/技术插图.py	3d2bb39fd873040020a0fb03b625b70a18e3f2bccac187c9acc8ae20dafc5525	检查顶部凹口和底部手势区。圆形触摸范围比图标略宽，但没有越出可用区域，也不相互重叠。正式交付要索取真实设备叠图。
-docs/assets/images/21/04.webp	历史位图，生成信息不完整	11aa562b426ecee286d0d9003c5b7ee948b921f32d1955023245060c1100cc89	比较近景与远景，注意头顶位置与角色画面高度。图中血条也有尺度变化，实际可选固定 UI 大小或随距离缩放。
-docs/assets/images/22/01.png	历史位图，生成信息不完整	94ea3b267d9d4935a42d3cf44b876d965f1146e24c9c50ec546744d6b86ebc48	画面里有两个固定声源和一个移动角色。分别想象听者放在角色头部或相机上，走到桥边时，两套距离会有什么不同？
+docs/assets/images/21/03.svg	tools/技术插图.py	3d2bb39fd873040020a0fb03b625b70a18e3f2bccac187c9acc8ae20dafc5525	手机屏幕刘海、底部手势区、安全框与摇杆动作键触摸热区示意图
+docs/assets/images/21/04.webp	历史位图，生成信息不完整	11aa562b426ecee286d0d9003c5b7ee948b921f32d1955023245060c1100cc89	近景与远景机器人头顶血条位置与尺度变化对照
+docs/assets/images/22/01.png	历史位图，生成信息不完整	94ea3b267d9d4935a42d3cf44b876d965f1146e24c9c50ec546744d6b86ebc48	露台上的金色钟楼、探索者与远处瀑布声源示意图
 docs/assets/images/22/02.svg	历史矢量图	0a38c4e3fa3701e700c5b1b6ac3757a6a80f6996245431b6eebc8a25cdb36bc6	相同的左右投影，两个不同的声源方向
-docs/assets/images/22/03.webp	历史位图，生成信息不完整	4e7131828eb4dc0d70292e18d64176c9d643d65246301f801ac38a87d3b33915	面对庭院，左侧是瀑布，右侧是钟楼。想象角色站着不动，镜头绕到对面。先根据你希望玩家怎样判断方向，决定使用谁的朝向。
-docs/assets/images/22/04.webp	历史位图，生成信息不完整	382b1c000d1d252abac1c9fb195992ce24c7cafbb5abf3c2bfe061400b0d5a25	两幅图的墙和人物位置不同，只适合认识遮挡。实测时固定相机、声源与听者，只切换门的开关。直线路径被挡住时仍可能听到绕射与反射，游戏里可以先近似为衰减和平滑过渡。
-docs/assets/images/23/01.png	历史位图，生成信息不完整	1c250db30a3a6c9c2d2f3720f802a96b4f76cc4e6fc532d2b944eeb983d51208	观察三排跑道的间距、落脚台和连续障碍。先单独教一种跳跃，再缩短反应时间，最后才把已学动作组合起来。
+docs/assets/images/22/03.webp	历史位图，生成信息不完整	4e7131828eb4dc0d70292e18d64176c9d643d65246301f801ac38a87d3b33915	庭院中左侧瀑布、右侧钟楼与中央人物双耳听觉图
+docs/assets/images/22/04.webp	历史位图，生成信息不完整	382b1c000d1d252abac1c9fb195992ce24c7cafbb5abf3c2bfe061400b0d5a25	石墙隔断声波与门洞开启传递声波的对比示意图
+docs/assets/images/23/01.png	历史位图，生成信息不完整	1c250db30a3a6c9c2d2f3720f802a96b4f76cc4e6fc532d2b944eeb983d51208	三排由简入难递进排列的浮空跳跃跑道场景
 docs/assets/images/23/02.svg	历史矢量图	e8876a5d41deaddce4579e0ae1b9937f6a1f649b26f39864cdede27b347bbb45	跳远 6 米，坑宽 5 米，能提前多远起跳？
-docs/assets/images/23/03.svg	tools/技术插图.py	9c6406e415677ecb0750cbcf20ced2b58f86653a5ca56191510ebc588f0f5a03	每米画 100 个单位，坑宽 5 米。脚底中心提前半米起跳，飞行 6 米后落在对岸内半米。忽略脚的宽度和停步距离。
-docs/assets/images/23/04.webp	历史位图，生成信息不完整	a94d8633b2764dc3409efdee8c016ba1ccd3a93271472a67ce9e2c490c2dc38e	把几排训练目标当成同一次测试的不同防御条件。状态条只提供反馈，实际击败次数从伤害与生命记录计算。
-docs/assets/images/24/01.png	历史位图，生成信息不完整	97bcd707568148c1bffa90865a2dd854c631fdebc1e8275e63d9557a2887ec43	把入村、走到宝箱、开启宝箱当成三个事件。图中人物用于说明阶段，人数和比例均使用下方的假设数据。
+docs/assets/images/23/03.svg	tools/技术插图.py	9c6406e415677ecb0750cbcf20ced2b58f86653a5ca56191510ebc588f0f5a03	提前半米起跳、飞越 5 米坑宽并落入对岸半米内的跳跃抛物线图
+docs/assets/images/23/04.webp	历史位图，生成信息不完整	a94d8633b2764dc3409efdee8c016ba1ccd3a93271472a67ce9e2c490c2dc38e	三排不同防御条件训练木桩与分段血条反馈图
+docs/assets/images/24/01.png	历史位图，生成信息不完整	97bcd707568148c1bffa90865a2dd854c631fdebc1e8275e63d9557a2887ec43	入村、走向宝箱与开启宝箱三个转化阶段场景图
 docs/assets/images/24/02.svg	历史矢量图	b21536f45791cea575c0f20966a7747d2b97e5a94a9d3f0ba67d940b747449ab	用户漏斗 · 先沿着同一批玩家向下看
-docs/assets/images/24/03.webp	历史位图，生成信息不完整	86b0447adc8c1b9f2636555998bf9cdf6c1c62889790398cb92960879522e1b1	两条路分别代表普通重试与可选复活。先让玩家看清两条路各自的结果，再观察实际选择。
-docs/assets/images/24/04.webp	历史位图，生成信息不完整	fd6a9f15d7bd5e1a1cb59050d0542c51ea76d4bbbf7b327d9152e868852af174	两条赛道应保持关卡、出生点和结算条件一致。颜色只代表分组，不能让快的玩家主动选择其中一组。
-docs/assets/images/25/01.png	历史位图，生成信息不完整	ce4e31e17d323078caf249365bd37062b3c3de799a3cda4ba35ef821516e0e39	同一个原创机器人从正面、侧面和背面观察。留意背包厚度与靴子侧影。鞋底纹路与手臂间隙另要底视图和屈肘录像。概念图可用于说明目标，最终还要旋转真实网格检查。
+docs/assets/images/24/03.webp	历史位图，生成信息不完整	86b0447adc8c1b9f2636555998bf9cdf6c1c62889790398cb92960879522e1b1	中央失败旗杆与左侧重试、右侧复活图标的双岔路
+docs/assets/images/24/04.webp	历史位图，生成信息不完整	fd6a9f15d7bd5e1a1cb59050d0542c51ea76d4bbbf7b327d9152e868852af174	青色与橙色两条完全一致的并行障碍对照赛道
+docs/assets/images/25/01.png	Codex image_gen 重绘，经视觉复核	da77dbb8c17eafacd5bbed3d57e1dfff05b49d9f67db4a6a3e5b244e7d482f00	橙色背包机器人正面、侧面与背面三视图造型参考
 docs/assets/images/25/02.svg	历史矢量图	27fc23070b380a95d845cd166da334cc258cbf35c0d8f3552455e043e14dea4c	十次请求，如何记录不同阶段的失败？
-docs/assets/images/25/03.webp	历史位图，生成信息不完整	7c97d49d8d040a9a12908d9aca4e6f94938b20b236396c560a1f89ff8ef84e6f	木箱测试硬边，小车测试部件与轮心，机器人测试关节，树测试薄片和遮挡。它们对网格结构的要求各不相同。
-docs/assets/images/25/04.webp	历史位图，生成信息不完整	40b615bc17a0b31304c8dd27ea41ff76351b54467e7ef98963931608d9309993	对照前后视图和肘部放大区域。观察手臂与躯干有没有粘连，关节内侧是否有足够空间。最终要以网格弯曲后的实际结果判断。
+docs/assets/images/25/03.webp	历史位图，生成信息不完整	7c97d49d8d040a9a12908d9aca4e6f94938b20b236396c560a1f89ff8ef84e6f	木箱、小车、机器人与树木四类基准测试资产集合
+docs/assets/images/25/04.webp	历史位图，生成信息不完整	40b615bc17a0b31304c8dd27ea41ff76351b54467e7ef98963931608d9309993	机器人前后视图及肘部关节间隙局部放大镜特写

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第 02 册 · 3D角色绑定与动画图解 · Cocos 3D</title>
+<title>第 02 册 · 3D 角色绑定与动画图解 · 看懂 3D，带 AI 做游戏</title>
 <style>
 *{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;background:#f7f6f0;color:#202e39;font:17px/1.85 system-ui,"PingFang SC",sans-serif}main{width:min(1120px,93%);margin:auto;display:grid;grid-template-columns:215px minmax(0,810px);gap:5%}article{min-width:0}nav{position:sticky;top:22px;align-self:start;max-height:94vh;overflow:auto}summary{font-weight:700;cursor:pointer}nav a{display:block;padding:5px 10px;font-size:15px;text-decoration:none;color:#415462;border-left:2px solid #d5ded9}nav a.active,nav a:hover{background:#dfede7;color:#005c50;border-color:#007264}a,b,strong,output{color:#00665a}header{padding:50px 0 32px}small,h2 span{color:#9b461a;font-weight:650;letter-spacing:.12em;font-size:14px}h1,h2,h3{line-height:1.35;margin:14px 0}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.04em}h2{font-size:clamp(24px,3vw,33px)}h2 span{display:block;margin-bottom:10px}h3{margin-top:28px;font-size:21px}section{border-top:1px solid #bbc9c4;padding:25px 0 42px}p{margin:14px 0}figure{margin:24px 0}img{width:100%;height:auto;display:block;border-radius:10px;cursor:zoom-in}figcaption{color:#465868;font-size:15px;margin:10px 0}aside,#mat-lab,section details{background:#e7f0eb;padding:16px 20px;border-radius:10px;margin:20px 0}aside{border-left:4px solid #228271}ul,ol{padding-left:1.4em}li{margin-bottom:8px}table{border-collapse:collapse;width:100%;font-size:16px;overflow-wrap:anywhere}td,th{padding:10px;text-align:left;border-bottom:1px solid #cdd8d5;vertical-align:top}th{background:#e5ece8}td:first-child{font-weight:600;width:29%}input{accent-color:#00665a}input[type=range]{display:block;width:100%}.viz-controls,.viz-row{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.form-label{flex:1 1 180px}hr{border:0;border-top:1px solid #b4c9bf}dialog{padding:0;max-width:96vw;max-height:94vh;border:0;background:white}dialog::backdrop{background:#101922dd}dialog img{width:1536px;max-width:none;cursor:zoom-out}button{font:inherit;background:#005e53;color:white;border:0;padding:6px 15px;border-radius:6px;cursor:pointer}dialog button{position:fixed;top:2vh;right:3vw}footer{padding-bottom:60px;font-size:15px}#toplink{position:fixed;right:12px;bottom:14px;background:#005e53;color:white;text-decoration:none;padding:5px 12px;border-radius:20px;font-size:14px}
 @media(max-width:850px){main{display:block;width:91%}nav{position:static;max-height:none;padding-top:16px}nav a{display:inline-block;padding:4px 8px;font-size:14px}header{padding:24px 0}td,th{padding:7px;font-size:14px}body{font-size:16px}aside,#mat-lab{padding:12px}}
@@ -23,11 +23,11 @@
 <a href="#cocos">12　导出与 Cocos</a>
 <a href="#debug">13　排错与自测</a>
 <a href="#ch14">14　父子旋转</a><a href="#ch15">15　权重归一</a><a href="#ch16">16　蒙皮位移</a><a href="#ch17">17　关键帧间隔</a><a href="#ch18">18　脚底滑移</a><a href="#ch19">19　综合练习</a></details></nav>
-<script>(()=>{const menu=document.querySelector('nav details'),small=matchMedia('(max-width:850px)');menu.open=!small.matches;small.addEventListener?.('change',()=>menu.open=!small.matches)})()</script><article><header><div class="links"><a href="../index.html">全 25 册目录</a><a href="01.html">上一册</a><a href="03.html">下一册</a><a href="#ch14">参数实验</a><a href="#ch19">综合练习</a><span class="turn">02 / 25</span></div><small>COCOS CREATOR 3.8　/　模型、材质与性能　·　第 02 册</small>
-<h1>让 3D 角色动起来</h1><!--learn:begin--><div id="save-warning" hidden></div>
+<script>(()=>{const menu=document.querySelector('nav details'),small=matchMedia('(max-width:850px)');menu.open=!small.matches;small.addEventListener?.('change',()=>menu.open=!small.matches)})()</script><article><header><div class="links"><a href="../index.html">全 25 册目录</a><a href="01.html">上一册</a><a href="03.html">下一册</a><a href="#ch14">参数实验</a><a href="#ch19">综合练习</a><span class="turn">02 / 25</span></div><small>COCOS CREATOR 3.8　/　模型与实时渲染　·　第 02 册</small>
+<h1>3D 角色绑定与动画图解</h1><!--learn:begin--><div id="save-warning" hidden></div>
 <div class="book-progress" id="ai-task">
 <small>无公式小课　/　角色与美术　2 / 6　 ·　<a href="../index.html">换路线</a></small>
-<h3>为什么角色能挥手，袖子却像被夹住？</h3><p><b>现场</b>　袖子在抬手时被腰带拽出了一根尖刺。</p><p>骨骼带动角色，权重决定每个点跟哪根骨头走、跟多少。先看手臂骨头是否走错，再看袖子是否跟错。关节附近整圈塌陷，还要看表面的网格是否留够了弯曲空间。</p>
+<h2 class="task-q">为什么角色能挥手，袖子却像被夹住？</h2><p><b>现场</b>　袖子在抬手时被腰带拽出了一根尖刺。</p><p>骨骼带动角色，权重决定每个点跟哪根骨头走、跟多少。先看手臂骨头是否走错，再看袖子是否跟错。关节附近整圈塌陷，还要看表面的网格是否留够了弯曲空间。</p>
 <details class="observe" data-ref="weights"><summary>看图试一试 · 比较上臂和前臂的影响范围。肘部能同时跟两根骨头走吗？</summary><div></div>
 <details><summary>看完再揭晓</summary><p>可以。关节处的平滑过渡有助于弯曲，孤立尖刺和整片袖子跟腰移动都值得排查。</p><a href="#weights">读插图原文 →</a></details></details>
 <div class="judgment"><small>交付判断 · 选一项，可重试</small><p><b>骨头轨迹正确，只有袖口一个点留在腰上。先查什么？</b></p><button type="button" data-answer="1" data-why="能直接验证腰部骨头是否误拉袖口。">A　让 AI 高亮这个点受哪些骨头牵引</button><button type="button" data-answer="0" data-why="新增点也可能继承错误牵引。">B　在整个角色上增加更多小面</button><button type="button" data-answer="0" data-why="同一姿势的错误仍然存在。">C　把挥手动画放慢一半</button><p role="status" aria-live="polite"></p></div>
@@ -40,7 +40,7 @@
 <b>学习记录</b><p id="progress-copy"></p><progress id="progress-bar" aria-label="全册已读进度"></progress>
 <div id="retry"></div><p><a id="resume-here" href="#overview">选读正文</a><a id="guided"></a></p>
 <small>小课按交付判断单独计分。以下正文、软件步骤和计算题都可选读。节末可标记已读。</small>
-<div class="related">相关章节　<a href="#overview">1 · 角色的六个层次</a><a href="#bind">4 · 绑定与参考姿势</a><a href="#weights">5 · 蒙皮与权重</a><a href="#socket">9 · 武器与换装</a></div></div><!--learn:end-->
+<div class="related">相关章节　<a href="#overview">1 · 角色的六个层次</a><a href="#bind">4 · 绑定与参考姿势</a><a href="#weights">5 · 蒙皮与权重</a><a href="#socket">9 · 武器与换装</a></div></div><!--learn:end--><p class="subtitle"><b>让 3D 角色动起来</b></p>
 <h3>从袖子上的一个点，看到整套角色动画</h3>
 <p>想象一位穿橙色夹克的信使，抬手握住一把锤子。手腕绕着肘部转，袖子内侧挤出褶皱，手里的锤子却一点也没弯。这三件事需要三种不同的处理。</p>
 <p>先看角色怎样搭起来，再用两个实验分别控制形变和时间。最后可让 AI 在 Blender 中制作能弯曲的手臂，交付 Cocos Creator 3.8 中的验收录像。</p>
@@ -50,16 +50,16 @@
 <section id="overview"><h2><span>第 1 步　角色的六个层次</span>一个静止的角色，离跑起来还差什么？</h2>
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="角色的表面网格、内部骨架与最终外观" src="../assets/images/02/01.png"><figcaption><b>图 01</b>　观察肩膀和手肘。左边看皮肤怎么分块，中间找转轴，右边看玩家最终看到的外观。三个视图分别强调不同信息。</figcaption></figure>
-<p>上一册讲的 UV 决定袖子从图片的哪里取颜色。现在换个问题，<b>当手臂弯曲时，袖子上的某个顶点应该移动到哪里？</b> 从这里出发，可以把六个常混在一起的词分开。</p>
+<p><a href="01.html">上一册</a>讲的 UV 决定袖子从图片的哪里取颜色。现在换个问题，<b>当手臂弯曲时，袖子上的某个顶点应该移动到哪里？</b> 从这里出发，可以把六个常混在一起的词分开。</p>
 <table><tr><th>概念</th><th>每一层具体解决什么问题</th></tr>
 <tr><td>拓扑<br>Topology</td><td>顶点彼此怎样连成面？肘部附近有没有足够的几圈顶点去形成转弯？</td></tr>
 <tr><td>骨骼<br>Skeleton</td><td>肩、肘、腕各绕哪里转？上臂抬起来，哪些部位一起跟着走？</td></tr>
-<tr><td>绑定<br>Rigging / Binding</td><td>制作人员用什么控制角色？网格和骨架怎样关联？这两个意思在中文里都常叫“绑定”。</td></tr>
+<tr><td>绑定<br>Rigging / Binding</td><td>制作人员用什么控制角色？网格和骨架怎样关联？这两个意思在中文里都常叫「绑定」。</td></tr>
 <tr><td>蒙皮<br>Skinning</td><td>每一帧，怎样把骨骼的运动换算为网格顶点的新位置？衣服和头发也可以蒙皮。</td></tr>
 <tr><td>权重<br>Weights</td><td>这个点受上臂和前臂各影响多少？相邻顶点可以有不同的答案。</td></tr>
 <tr><td>动画<br>Animation</td><td>哪一刻开始抬手、多久到达最高点、何时放下？用随时间变化的姿势来描述。</td></tr></table>
 <aside><b>先分清两种顺序。</b> 制作时通常先做网格、搭骨架、绑定、调权重，再做动作。播放时，引擎先在当前时间读取动作，算各关节姿势，最后根据权重让网格变形。做一次绑定，可以播放很多段动作。</aside>
-<p class="note">插图由 AI 生成，用于说明概念。角色服饰和线框细节会有差异，骨架位置与网格密度以实际工程为准。点击任意插图可放大，用 Esc 退出。</p>
+<p class="note">场景示意插图由 AI 辅助生成，结构图解为程序矢量绘制。角色服饰和线框细节会有差异，骨架位置与网格密度以实际工程为准。点击任意插图可放大，用 Esc 退出。</p>
 </section>
 <section id="topology"><h2><span>第 2 步　拓扑与布线</span>肘部为什么要多留几圈边？</h2>
 
@@ -79,7 +79,7 @@
 </section>
 <section id="bones"><h2><span>第 3 步　骨骼与层级</span>转动肩膀，手为什么一起移动？</h2>
 
-<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="两图肩、肘的位置和两段骨长都不变。右图虚线是手腕绕肘转动的路径，长度以图内单位表示。" src="../assets/images/02/03.svg"><figcaption><b>图 03</b>　两图肩、肘的位置和两段骨长都不变。右图虚线是手腕绕肘转动的路径，长度以图内单位表示。</figcaption></figure>
+<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="手臂伸直与仅绕肘关节旋转 90° 的骨骼位置对比" src="../assets/images/02/03.svg"><figcaption><b>图 03</b>　两图肩、肘的位置和两段骨长都不变。右图虚线是手腕绕肘转动的路径，长度以图内单位表示。</figcaption></figure>
 <p>游戏里的<b>骨架 Skeleton</b> 是一组有父子关系的局部坐标系。Blender 里装这些骨骼的对象叫 <b>Armature</b>。显示成细棒或尖锥的是骨段（Bone），连接处常叫关节（Joint）。图中的彩色骨头只是编辑辅助显示，最终渲染的是外面的网格。</p>
 <h3>沿着身体走一遍父子关系</h3>
 <p>一种常见安排是把 <b>Root</b> 放在地面附近管理整体运动，骨盆 <b>Hips</b> 在上方承接躯干和双腿。沿脊柱往上经过胸、锁骨、上臂、前臂、手掌，最后分到各根手指。角色向前跑时，骨盆还能在根节点之上独立上下起伏。具体资产也可能直接用骨盆作根。</p>
@@ -87,7 +87,7 @@
 <aside><b>算一次转角。</b> 在同一平面、同一转轴下，假设伸直朝右为 0°。上臂抬高 30°，前臂相对上臂再转 60°，前臂在画面里就朝向 90°。把肩再抬高 10°，肘的局部角度仍是 60°，手也会随之改变位置。一般的三维旋转要按顺序组合，不能直接把三个轴的角度相加。</aside>
 <p><b>骨轴也很重要。</b> 两根骨头可以头尾位置完全相同，却绕自己的长轴有不同的朝向。Blender 中这种轴向设定涉及 Bone Roll。复制左右动作或重定向后手腕翻转时，检查骨骼局部轴和参考姿势，不要急着重刷权重。</p>
 </section>
-<section id="bind"><h2><span>第 4 步　绑定与参考姿势</span>“已经绑好骨骼”到底完成了什么？</h2>
+<section id="bind"><h2><span>第 4 步　绑定与参考姿势</span>「已经绑好骨骼」到底完成了什么？</h2>
 <p>问资产供应方三个问题，最容易判断角色拿来能做什么。能否摆动骨架？摆动后衣服会不会跟随？有没有可播放的动作片段？三个答案可以彼此不同。</p>
 <table><tr><th>制作步骤</th><th>交付物与验证方式</th></tr>
 <tr><td>搭骨架</td><td>放好关节、设置骨骼方向和父子关系。只转前臂，检查旋转中心在不在肘部。</td></tr>
@@ -96,14 +96,14 @@
 <tr><td>修正蒙皮</td><td>调权重、做极限动作测试，必要时加辅助骨或修正形状。自然站好只是第一步。</td></tr></table>
 <h3>静止姿势、绑定姿势、动画第一帧</h3>
 <p><b>Rest Pose</b> 是骨架默认的参考结构。<b>Bind Pose</b> 是网格与关节建立绑定关系时所依据的姿势。两者经常一致。<b>动画第一帧</b>则可能是弓步、落地或举剑，未必是参考姿势。T Pose 表示两臂水平展开，A Pose 表示手臂斜向下，它们描述摆姿外形。</p>
-<p>想象给袖子上的一个点做标记。绑定时它在肘心右边 5 厘米。以后肘心移到别处，引擎仍需知道这 5 厘米的相对关系。<b>逆绑定矩阵（Inverse Bind Matrix）</b>用来把原始顶点换到绑定时的关节局部空间，然后用关节当前的变换送回目标空间。</p>
+<p>想象给袖子上的一个点做标记。绑定时它在肘心右边 5 厘米。以后肘心移到别处，引擎仍需知道这 5 厘米的相对关系。<b>逆绑定矩阵（Inverse Bind Matrix）</b>用来把原始顶点换到绑定时的关节局部空间，然后用关节当前的变换送回目标空间（伪公式：<code>新顶点位置 = 当前关节矩阵 × 逆绑定矩阵 × 绑定时顶点位置</code>）。</p>
 <aside><b>快速自检</b>　把所有关节放回当初绑定的姿势，网格应该回到原形。如果一启用蒙皮就整件衣服飞走，先查骨架引用、绑定矩阵和对象空间。若静止正常、屈肘时才局部拉丝，再查权重。</aside>
 </section>
 <section id="weights"><h2><span>第 5 步　蒙皮与权重</span>给袖子上的顶点分配影响力</h2><p>下面两行是影响范围示意，袖口和网格不完全相同。要核对某个点的实际权重，必须在同一网格上查看同一顶点的数值。</p>
 
 <figure><img width="1536" height="1024" tabindex="0" role="button" alt="上下两行分别查看上臂骨与前臂骨的影响范围" src="../assets/images/02/04.png"><figcaption><b>图 04</b>　先选上臂骨看上排，再切换到前臂骨看下排。红色代表当前选中的骨骼影响大，蓝色代表影响小。这里只演示两根骨骼，实际手掌通常另有手骨。</figcaption></figure>
 <p>在 Blender 中切换到权重绘制（Weight Paint），看到的颜色表示<b>当前骨骼对应的顶点组</b>的数值。它和 UV 贴图是两种数据。把贴图从 1K 换成 4K 不会增加可以调权重的顶点数量。</p>
-<p>一个顶点常会记录几对“关节编号、权重”。例如上臂编号 3、前臂编号 4，某点的两项记录是（3，0.35）和（4，0.65）。常见蒙皮要求有效权重非负、总和为 1。下面是假设只有两根变形骨的示例。</p>
+<p>一个顶点常会记录几对「关节编号、权重」。例如上臂编号 3、前臂编号 4，某点的两项记录是（3，0.35）和（4，0.65）。常见蒙皮要求有效权重非负、总和为 1。下面是假设只有两根变形骨的示例。</p>
 <table><tr><th>位置</th><th>上臂</th><th>前臂</th><th>弯曲时的结果</th></tr>
 <tr><td>上臂中部</td><td>1</td><td>0</td><td>只跟上臂</td></tr>
 <tr><td>靠上臂</td><td>0.8</td><td>0.2</td><td>略随前臂移动</td></tr>
@@ -162,7 +162,7 @@ root.oninput=draw;root.querySelector('button').onclick=()=>{bend.value=85;weight
 </section>
 <section id="ik"><h2><span>第 6 步　FK 与 IK</span>怎样让手掌一直贴着墙？</h2>
 
-<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="同一只手，墙和腕部目标不变。肩向右平移，肘向下弯。两帧的上臂与前臂分别保持原长，手掌仍贴墙。" src="../assets/images/02/05.svg"><figcaption><b>图 05</b>　同一只手，墙和腕部目标不变。肩向右平移，肘向下弯。两帧的上臂与前臂分别保持原长，手掌仍贴墙。</figcaption></figure>
+<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="肩部向墙靠近时两段等长手臂弯曲以保持手掌贴墙的 IK 示意" src="../assets/images/02/05.svg"><figcaption><b>图 05</b>　同一只手，墙和腕部目标不变。肩向右平移，肘向下弯。两帧的上臂与前臂分别保持原长，手掌仍贴墙。</figcaption></figure>
 <p><b>FK（Forward Kinematics，正向运动学）</b>由近到远摆关节。先转上臂，再弯肘，最后调手腕，手掌位置由这些旋转共同决定。挥手、甩臂和挥锤的弧线很适合这样设计。</p>
 <p><b>IK（Inverse Kinematics，逆向运动学）</b>先给末端设目标，再求各关节怎样转。把手腕控制器放在墙前，身体向前，求解器负责调整肩肘。要让掌心贴平，还要约束手的方向，并考虑手腕到掌心的偏移。</p>
 <aside><b>为什么需要极向目标 Pole Target？</b> 手到达同一点时，肘还能朝外、朝下或朝内。极向目标给弯曲平面一个参考。若手臂完全伸直，弯曲方向可能不稳定，常给肘保留一点初始弯曲。目标超过两段手臂总长时，还得移动身体、限制目标或允许拉伸。</aside>
@@ -215,7 +215,7 @@ root.oninput=stop;draw()
 </section>
 <section id="walk"><h2><span>第 8 步　步态与根运动</span>脚底为什么像踩在冰上？</h2>
 
-<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="向右行走，蓝为左侧肢体，红为右侧。左脚向前落地时右臂在前。四幅是不同相位，未按等时间采样。" src="../assets/images/02/06.svg"><figcaption><b>图 06</b>　向右行走，蓝为左侧肢体，红为右侧。左脚向前落地时右臂在前。四幅是不同相位，未按等时间采样。</figcaption></figure>
+<figure><img class="diagram" width="1200" height="552" role="button" tabindex="0" alt="四幅步态剪影展示左右手脚的对侧摆动" src="../assets/images/02/06.svg"><figcaption><b>图 06</b>　向右行走，蓝为左侧肢体，红为右侧。左脚向前落地时右臂在前。四幅是不同相位，未按等时间采样。</figcaption></figure>
 <p>走路要有承重感。前脚接触地面，膝盖略弯吸收冲击，身体越过支撑脚，另一条腿向前摆，随后两侧角色互换。<b>同一只脚从这一次落地到下一次落地</b>才是完整步态周期。跑步还可能出现双脚同时离地的腾空期。</p>
 <h3>谁负责让角色向前走？</h3>
 <p><b>原地动画 In-place</b> 在角色局部空间原地迈腿，玩法或物理系统移动角色节点。<b>根运动 Root Motion</b> 把位移或转向记录在动作的根轨道上，运行时需要明确怎样提取、应用并与碰撞协调。根骨在文件里会移动，并不保证场景中的碰撞体自动跟着移动。</p>
@@ -243,11 +243,11 @@ root.oninput=stop;draw()
 <tr><td>Air 空中</td><td>离开地面</td><td>按竖直速度区分起跳和下落，检测着地后进入缓冲。</td></tr>
 <tr><td>Land 落地</td><td>从空中转为接地</td><td>短暂屈膝，根据当前输入回待机或移动，避免反复重播。</td></tr></table>
 <p>这些阈值只用于讲解。交叉淡化（Crossfade）可以让两个姿势在一小段时间内逐渐交接。切换太短会跳，太长会拖慢响应。分层和骨骼遮罩可以让腿继续跑、上身挥手。</p>
-<aside><b>三种“权重”不要混。</b> 蒙皮权重决定一个点跟谁。动画混合权重决定当前姿势来自走路还是跑步。形态键权重决定笑容或肌肉修正叠加多少。把跑步混合调到 80%，不会重写袖子的顶点组。</aside>
+<aside><b>三种「权重」不要混。</b> 蒙皮权重决定一个点跟谁。动画混合权重决定当前姿势来自走路还是跑步。形态键权重决定笑容或肌肉修正叠加多少。把跑步混合调到 80%，不会重写袖子的顶点组。</aside>
 <p>脚落地时可以通过动画事件播放脚步声。挥锤的命中还需配合玩法的攻击窗口、碰撞检测和去重策略。测试动作被打断、倍速播放与循环边界，防止一击触发两次或中断后继续伤害。</p>
 </section>
 <section id="blender"><h2><span>第 11 步　Blender 动手练习</span>用一根圆柱做出第一条能弯的袖子</h2>
-<p>请让具备建模工具的 AI 交付直臂、半弯、完全屈肘三张纯色检查图和连续录像。以下制作步骤供执行方选读。打开一个空白 Blender 场景，用一根沿 Z 轴竖立、中心在原点、深度 4、半径 0.35 的圆柱练习。以下用默认键位和英文菜单名，快捷键在 3D 视图内使用。</p>
+<p>请让具备建模工具的 AI 交付直臂、半弯、完全屈肘三张纯色检查图和连续录像。以下制作步骤供执行方选读（具备终端权限的 AI 也可用无头 <code>bpy</code> 脚本自动建圆柱、绑骨、渲染直/半/全弯三张检查图，普通读者可直接跳过）。打开一个空白 Blender 场景，用一根沿 Z 轴竖立、中心在原点、深度 4、半径 0.35 的圆柱练习。以下用默认键位和英文菜单名，快捷键在 3D 视图内使用。</p>
 <ol>
 <li><b>准备网格。</b> 对象模式添加 Cylinder，在添加面板设置上述尺寸，圆周可先用 12 个顶点。进入编辑模式，在侧面用 Ctrl R 加 7 道水平环切，确认后让间距均匀。中间一圈在 Z = 0。若用对象缩放调整尺寸，在绑定前确认缩放并按需应用。</li>
 <li><b>建立两根骨头。</b> 回对象模式，在原点添加单骨 Armature。开启骨架的 In Front 方便透视查看。进入骨架编辑模式，选中整根默认骨，G Z −2 把它移到下方。只选尾端，G Z 1 让尾端到原点。从这个尾端 E Z 2 挤出第二根骨。检查三个关节点分别位于 −2、0、2。</li>
@@ -263,15 +263,15 @@ root.oninput=stop;draw()
 <ul><li><b>骨架与绑定。</b> glTF 的 skin.joints 列出关联关节，inverseBindMatrices 可保存逆绑定矩阵。网格上的 JOINTS_0 是关节列表中的索引，WEIGHTS_0 是对应权重。第一组每点有四个槽位，格式可有后续组；实际能保留几项要看导出器和引擎。</li>
 <li><b>网格。</b> 只有骨架和动画，没有匹配的蒙皮网格时，可能能看到骨骼在动，却看不到角色形变。限制影响骨数后要重新归一化，并检查手指、肩、裙摆。</li>
 <li><b>动作。</b> 动画通道可以给节点的位置、旋转、缩放或形态权重打键。命名清楚的 Idle、Walk、Run 更方便检查。骨架能摆姿势，文件里也可能一个动画片段都没有。</li></ul>
-<h3>三个地方都叫“烘焙”，分别留下什么？</h3>
+<h3>三个地方都叫「烘焙」，分别留下什么？</h3>
 <table><tr><th>场合</th><th>把什么变成什么</th></tr>
-<tr><td>上一册的高低模</td><td>高模的表面朝向细节写入低模可用的法线贴图。</td></tr>
+<tr><td><a href="01.html">上一册</a>的高低模</td><td>高模的表面朝向细节写入低模可用的法线贴图。</td></tr>
 <tr><td>Blender 动作导出</td><td>把约束、控制器、IK 求解后的结果按时间采样，记录到目标骨骼轨道。游戏通常无法直接运行原来的 Blender 控制系统。</td></tr>
 <tr><td>Creator 预烘焙</td><td>把骨骼动画预先计算为便于运行时采样的数据。换取播放效率，同时限制运行时逐骨修改的灵活性。</td></tr></table>
 <h3>Creator 3.8 检查顺序</h3>
 <ol><li>先把导出的 GLB 或 FBX 导回空场景，确认比例、朝向、根骨、片段数量与循环正常。再进入 Creator，检查模型子资源、动画片段及其路径，保留原始导入文件。</li>
 <li><b>SkinnedMeshRenderer</b> 负责蒙皮网格。核对网格、材质、骨架与蒙皮根节点引用。用同一段弯肘动作对照 Blender 和 Creator，避免边改灯光边判断变形。</li>
-<li>简单的固定片段可先用 <b>SkeletalAnimation</b> 预烘焙播放。需要程序修改骨骼、动态 IK 或复杂混合时，评估实时计算与动画图。使用 <b>AnimationController</b> 管理动画图时，明确谁在驱动骨架，避免两个播放系统同时写相同节点。</li>
+<li>简单的固定片段可先用 <b>SkeletalAnimation</b> 预烘焙播放。需要程序修改骨骼、动态 IK 或复杂混合时，评估实时计算与动画图。使用 <b>AnimationController</b> 管理动画图时，明确谁在驱动骨架，避免两个播放系统同时写相同节点；且 Creator 3.8 中 <b>AnimationController（Marionette）与预烘焙模式（useBakedAnimation = true）不可共存</b>，启用动画图混合或实时 IK 时须关闭预烘焙。</li>
 <li>预烘焙时直接把锤子放在手骨子节点下可能不跟手。使用 SkeletalAnimation 的 <b>Sockets</b>，Path 选目标手骨路径，Target 指定动画节点下的空节点，把锤子放在该目标节点下，再调局部位置和旋转。</li>
 <li>检查根运动、脚底接触、循环过渡、命中事件和道具。最后在目标设备测试多角色同屏的 CPU、GPU 帧时间、绘制次数、骨骼与动画数据内存。避免用脚本逐帧改写全身顶点。</li></ol>
 <h3>换一个 AI 角色，旧动作能直接复用吗？</h3>
@@ -289,7 +289,7 @@ root.oninput=stop;draw()
 <tr><td>编辑器里握锤，运行后锤子悬空</td><td><a href="#cocos">预烘焙与 Socket</a> 的路径、目标和局部偏移。</td></tr>
 <tr><td>导出后少动作或朝向扭曲</td><td>回读导出文件，检查导出片段范围、约束烘焙、坐标系与<a href="#cocos">重定向</a>参考姿势。</td></tr></table>
 <h3>拿到 Tripo 或 PolyGen 角色，试这五个动作</h3>
-<p>给每个候选模型拍下同角度的站姿、举手过头、深屈肘、深蹲和完整步行循环。再记录有无现成骨架、权重、可播放片段，各花多少时间修复。缺少绑定的静态模型先标为“尚未测试形变”，别把静态预览当作动画效果。</p>
+<p>给每个候选模型拍下同角度的站姿、举手过头、深屈肘、深蹲和完整步行循环。再记录有无现成骨架、权重、可播放片段，各花多少时间修复。缺少绑定的静态模型先标为「尚未测试形变」，别把静态预览当作动画效果。</p>
 
 <details><summary>手臂完全伸直时调权重，为什么看不到变化？</summary>在实验的绑定姿势下，两根骨给出的候选位置重合。弯起来再检查，位置差异才会显现。</details>
 
@@ -321,20 +321,20 @@ root.oninput=stop;draw()
 <figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为相隔帧数。绿线按当前采样帧率计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>相隔帧数 <output></output><input type="range" min="1" max="60" value="12" step="1"></label><label>采样帧率 <output></output><input type="range" min="10" max="60" value="30" step="5"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>相隔帧数</th><th>采样帧率</th><th>时间毫秒</th></tr></thead><tbody></tbody></table></div>
 <details><summary>一帧显示时跨过了命中关键帧，是否一定漏击？</summary><p>用上次到本次经过的时间区间判断事件是否被跨过，并防止同一轮重复触发。只检查时间完全相等容易漏掉。</p></details></section>
 <section id="ch18"><h2><span>第 18 步　脚底滑移</span>支撑阶段，脚底相对路面滑了几厘米？</h2><p>固定前进方向为正，只取脚应贴地的一小段。若角色向前走 40 厘米，脚相对骨盆后退 44 厘米，脚在世界里就向后滑了 4 厘米。</p>
-<p class="formula">脚的世界位移 = 根节点前进量 − 脚相对根的后移量</p><p>这里只考虑直线平地，骨盆相对根没有额外位移。真正走路时要分别观察脚跟和脚尖，摆动期的移动不能算进打滑。</p><h3>动手试一试</h3><p>把两项调成相同，再把根节点前进量增加 10。对照上一册的单轴位移概念，指出脚相对地面朝哪边滑。</p>
+<p class="formula">脚的世界位移 = 根节点前进量 − 脚相对根的后移量</p><p>这里只考虑直线平地，骨盆相对根没有额外位移。真正走路时要分别观察脚跟和脚尖，摆动期的移动不能算进打滑。</p><h3>动手试一试</h3><p>把两项调成相同，再把根节点前进量增加 10。对照本册第 16 步的位移方向（正负号表示前后），指出脚相对地面朝哪边滑。</p>
 <div class="study" data-units='["根节点前进厘米","脚相对根后移厘米","世界滑移厘米"]'>
 <figure><img tabindex="0" role="button" alt="交互曲线"><figcaption>横轴为根节点前进厘米。绿线按当前脚相对根后移厘米计算，橙点标出读数。蓝色为保存的对照，重合时会被覆盖。连线只辅助读数。</figcaption></figure><div class="cols"><label>根节点前进厘米 <output></output><input type="range" min="0" max="100" value="40" step="2"></label><label>脚相对根后移厘米 <output></output><input type="range" min="0" max="100" value="44" step="2"></label></div><p role="status"></p><button>还原参数</button><button>保存为对照</button><button>切换极值</button><table><thead><tr><th>试验</th><th>根节点前进厘米</th><th>脚相对根后移厘米</th><th>世界滑移厘米</th></tr></thead><tbody></tbody></table></div>
 <details><summary>根运动开启后脚向前冲，先查什么？</summary><p>检查动画根位移是否与移动脚本同时叠加。再比较播放速度和碰撞修正后真正走出的距离。</p></details></section>
 <section id="ch19"><h2><span>第 19 步　综合练习</span>复核一次挥锤与迈步</h2><p>先检查父骨传递的角度，再分别核实权重分配、袖口位置、关键帧时长和脚底接触。注意角度、百分数、厘米和毫秒的区别。</p><p>先独立计算，再核对答案。百分数直接填数字，整数答案请填准确值，非整数建议保留四位小数，允许约 0.5% 的相对误差。「载入实验」会重置对应图表，并填入本题条件。提交记录保存在当前浏览器，最近一次提交计分，可在总目录导出备份。</p><p class="grade" role="status"></p>
-<div class="solve" data-values="-35,80"><h3><small>1 / 5　父子旋转</small>基座反向转动后前臂世界角是多少？</h3><!--learn:begin--><p class="given">本题采用　同轴平面旋转时，世界角 = 父级世界角 + 子级局部角。</p><!--learn:end--><p>上臂世界角 ° = -35　·　前臂局部角 ° = 80</p><label>前臂世界角 ° <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<div class="solve" data-values="-35,80"><h3><small>1 / 5　父子旋转</small>基座反向转动后前臂世界角是多少？</h3><!--learn:begin--><p class="given">本题采用　同轴平面旋转时，世界角 = 父级世界角 + 子级局部角。</p><!--learn:end--><p>上臂世界角 ° = -35　·　前臂局部角 ° = 80</p><label>前臂世界角 ° <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
 <details><summary>解题思路</summary><p>按同轴约定把负三十五度与正八十度相加，保留正负号。</p></details></div>
-<div class="solve" data-values="30,90"><h3><small>2 / 5　权重归一</small>上臂最终贡献百分之几？</h3><!--learn:begin--><p class="given">本题采用　归一化权重 = 当前原始值 ÷ 所有影响值之和。</p><!--learn:end--><p>上臂原始权重 % = 30　·　前臂原始权重 % = 90</p><label>上臂占比 % <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<div class="solve" data-values="30,90"><h3><small>2 / 5　权重归一</small>上臂最终贡献百分之几？</h3><!--learn:begin--><p class="given">本题采用　归一化权重 = 当前原始值 ÷ 所有影响值之和。</p><!--learn:end--><p>上臂原始权重 % = 30　·　前臂原始权重 % = 90</p><label>上臂占比 % <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
 <details><summary>解题思路</summary><p>总票数是一百二十，上臂占三十。把比例转成百分数再填写。</p></details></div>
-<div class="solve" data-values="75,-6"><h3><small>3 / 5　蒙皮位移</small>上臂候选 X 为 2 厘米，混合后的袖口 X 坐标是多少厘米？</h3><!--learn:begin--><p class="given">本题采用　最终位置 = 上臂候选 2 × (1−w) + 前臂候选 × w。w 是前臂影响权重，前臂候选坐标要保留符号。</p><!--learn:end--><p>前臂影响 % = 75　·　前臂候选 X 厘米 = -6</p><label>最终 X 厘米 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<div class="solve" data-values="75,-6"><h3><small>3 / 5　蒙皮位移</small>上臂候选 X 为 2 厘米，混合后的袖口 X 坐标是多少厘米？</h3><!--learn:begin--><p class="given">本题采用　最终位置 = 上臂候选 2 × (1−w) + 前臂候选 × w。w 是前臂影响权重，前臂候选坐标要保留符号。</p><!--learn:end--><p>前臂影响 % = 75　·　前臂候选 X 厘米 = -6</p><label>最终 X 厘米 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
 <details><summary>解题思路</summary><p>上臂贡献 2 的四分之一，前臂贡献负 6 的四分之三。填带符号的厘米值。</p></details></div>
-<div class="solve" data-values="18,45"><h3><small>4 / 5　关键帧间隔</small>蓄力到命中的间隔是多少毫秒？</h3><!--learn:begin--><p class="given">本题采用　间隔毫秒 = (结束帧号 − 开始帧号) ÷ 每秒帧数 × 1000。</p><!--learn:end--><p>相隔帧数 = 18　·　采样帧率 = 45</p><label>时间毫秒 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<div class="solve" data-values="18,45"><h3><small>4 / 5　关键帧间隔</small>蓄力到命中的间隔是多少毫秒？</h3><!--learn:begin--><p class="given">本题采用　间隔毫秒 = (结束帧号 − 开始帧号) ÷ 每秒帧数 × 1000。</p><!--learn:end--><p>相隔帧数 = 18　·　采样帧率 = 45</p><label>时间毫秒 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
 <details><summary>解题思路</summary><p>十八个间隔除以每秒四十五个间隔，换算为毫秒。不要把两个端点重复计算。</p></details></div>
-<div class="solve" data-values="54,62"><h3><small>5 / 5　脚底滑移</small>脚底的带符号滑移是多少？</h3><!--learn:begin--><p class="given">本题采用　脚的世界位移 = 根节点前进量 − 脚相对根的后移量。</p><!--learn:end--><p>根节点前进厘米 = 54　·　脚相对根后移厘米 = 62</p><label>世界滑移厘米 <input type="number" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
+<div class="solve" data-values="54,62"><h3><small>5 / 5　脚底滑移</small>脚底的带符号滑移是多少？</h3><!--learn:begin--><p class="given">本题采用　脚的世界位移 = 根节点前进量 − 脚相对根的后移量。</p><!--learn:end--><p>根节点前进厘米 = 54　·　脚相对根后移厘米 = 62</p><label>世界滑移厘米 <input type="number" inputmode="text" step="any" placeholder="填入数值"></label><button>核对答案</button> <button>载入实验</button><p role="status"></p>
 <details><summary>解题思路</summary><p>从向前的五十四厘米中减去相对根节点向后的六十二厘米。负值表示脚相对地面向后滑。</p></details></div><p>关联阅读　<a href="17.html">第 17 册 · 高级角色动画与重定向</a></p></section><footer><div class="links"><a href="../index.html">全 25 册目录</a><a href="01.html">上一册</a><a href="03.html">下一册</a><a href="#ch14">参数实验</a><a href="#ch19">综合练习</a><span class="turn">02 / 25</span></div><h3>延伸阅读 · 官方资料（联网）</h3>
 <a href="https://docs.blender.org/manual/en/latest/animation/armatures/skinning/parenting.html">Blender · 骨架父级与自动权重</a>
 <a href="https://github.khronos.org/glTF-Tutorials/gltfTutorial/gltfTutorial_020_Skins.html">Khronos · glTF 的蒙皮、关节索引和逆绑定矩阵</a>
@@ -378,9 +378,7 @@ open.onclick=()=>{let el=document.querySelectorAll('.study')[i],fields=el.queryS
 let el=document.querySelectorAll('.study')[i],back=document.createElement('button');back.className='return';back.textContent='返回本题';back.hidden=true;back.onclick=()=>parent.scrollIntoView({block:'center'});el.appendChild(back)
 });
 })();</script>
-<script>(()=>{const qs=[...document.querySelectorAll('.solve')],meter=document.querySelector('.grade')
-function refresh(){let n=qs.filter(e=>e.dataset.correct==='1').length;meter.textContent='本册计算题　'+n+' / '+qs.length+' 道正确'+(n===qs.length?'　全部答对，试试用自己的项目数据复算。':'')}
-qs.forEach(q=>{q.querySelector('input').addEventListener('input',()=>{q.dataset.correct='0';q.querySelector('[role=status]').textContent='';refresh()});q.querySelector('button').addEventListener('click',refresh)});refresh()})()</script><a id="toplink" href="#top">↑ 页首</a>
+<a id="toplink" href="#top">↑ 页首</a>
 <dialog aria-label="原图"><button>关闭 ×</button><img alt=""></dialog>
 
 <script>
@@ -393,4 +391,4 @@ modal.onclick=()=>modal.close()
 const links=[...document.querySelectorAll('nav a')]
 function mark(){let current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<105).pop();links.forEach(a=>a.classList.toggle('active',a===current))}
 window.addEventListener('scroll',mark);mark()
-</script><!--learn:begin--><script type="application/json" id="course-data">[{"file":"chapters/01.html","sections":["start","uv","normal","pbr","map","chest","bake","mesh","alpha","file","cost","lookup","ch13","ch14","ch15","ch16","ch17","ch18"],"basic":["start","uv","chest","file"],"track":[1,7,8,14,25],"search":"木箱贴图 这个木箱是形状不对，还是花纹贴错了？ 把红星换成月亮后，木箱正面的月亮印章又瘦又长，转到侧面看，箱子轮廓仍然方正。"},{"file":"chapters/02.html","sections":["overview","topology","bones","bind","weights","ik","time","walk","socket","game","blender","cocos","debug","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["overview","bind","weights","socket"],"track":[16,2,17,3,18,19],"search":"袖子拉丝 为什么角色能挥手，袖子却像被夹住？ 袖子在抬手时被腰带拽出了一根尖刺。"},{"file":"chapters/03.html","sections":["relations","material","effect","vs","models","pbr","maps","pass","bloom","instances","practice","fix","ch13","ch14","ch15","ch16","ch17","ch18"],"basic":["instances","relations","material","bloom"],"track":[16,2,17,3,18,19],"search":"整排发亮 我只想让选中的宝箱发光，为什么全场都亮了？ 三个箱子共用一种外观，点亮其中一个，另外两个也发光了。"},{"file":"chapters/04.html","sections":["overview","frame","draw","batch","inst","lod","combined","culling","pixels","shadow","other","measure","check","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["overview","combined","pixels","check"],"track":[15,4,5,20,13,24],"search":"森林卡顿 树已经很简单了，为什么一整片森林还会卡？ 一棵树很流畅，一百棵树就卡。"},{"file":"chapters/05.html","sections":["life","vram","formats","calc","mips","sampling","assets","creator","targets","wx","release","devices","trouble","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["life","release","devices"],"track":[15,4,5,20,13,24],"search":"切关退出 下载变小了，为什么切关还是退出？ 更新包小了，切第二关时手机仍会退出。"},{"file":"chapters/06.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch1","ch5","ch10"],"track":[6,9,12,11,21,10,22,23],"search":"车灯转向 车转弯后，灯还会跟着车吗？ 车停在原地向左转，车灯却仍照着原来的墙。"},{"file":"chapters/07.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch10","ch3","ch5"],"track":[1,7,8,14,25],"search":"镜头遮挡 镜头怎么才能既看清主角又不挡路？ 镜头跟着主角跑，贴墙拐弯时突然只看见一堵墙。"},{"file":"chapters/08.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch12","ch1","ch2"],"track":[1,7,8,14,25],"search":"落地阴影 为什么角色像漂在地上？ 角色像浮在石板路上，鞋底下有一条亮缝。"},{"file":"chapters/09.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch6","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"卡在门口 为什么看着能过门，角色却卡住？ 门比角色宽，走到门前却过不去。"},{"file":"chapters/10.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch12","ch1"],"track":[6,9,12,11,21,10,22,23],"search":"打空误报 攻击有没有打中，玩家能一眼看出来吗？ 刀还没碰到敌人，画面就闪白，玩家以为打中了。"},{"file":"chapters/11.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch12","ch9","ch8"],"track":[6,9,12,11,21,10,22,23],"search":"路标难找 玩家怎样一眼看出要往哪儿走？ 岔路尽头有宝箱，但第一次玩的人总往死胡同走。"},{"file":"chapters/12.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch9","ch12","ch3"],"track":[6,9,12,11,21,10,22,23],"search":"人群堵塞 敌人都知道出口，为什么还会堵住？ 一群敌人挤在门口，谁都不肯进去。"},{"file":"chapters/13.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch8","ch12","ch3"],"track":[15,4,5,20,13,24],"search":"重复发奖 为什么重进一关后奖励变成两份？ 第一次通关领一次金币，重进后却领了两次。"},{"file":"chapters/14.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch4","ch12"],"track":[1,7,8,14,25],"search":"敌我辨认 风格很漂亮，为什么看不清敌我？ 暗树林里，敌人和队友都成了同样的小黑点。"},{"file":"chapters/15.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch4","ch1","ch9","ch12"],"track":[15,4,5,20,13,24],"search":"换壳手感 如何换美术而不把玩法改掉？ 赛车换了外壳，玩家说刹车变迟了。"},{"file":"chapters/16.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch9","ch12"],"track":[16,2,17,3,18,19],"search":"武器轮廓 哪些细节要真实建出来，哪些交给表面？ 战斧正面刻花精致，侧过来斧身像一张纸。"},{"file":"chapters/17.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch4","ch12"],"track":[16,2,17,3,18,19],"search":"脚底打滑 换了身高后，为什么脚底滑、手够不着？ 长腿角色单独走路没问题，从慢走切到跑步时脚底向后滑。"},{"file":"chapters/18.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12"],"basic":["ch4","ch11","ch2"],"track":[16,2,17,3,18,19],"search":"护盾残影 如何描述一个逐渐碎掉的护盾？ 护盾碎掉时边缘发亮，播放结束地上却有一块完整的盾影。"},{"file":"chapters/19.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch9","ch12","ch2"],"track":[16,2,17,3,18,19],"search":"玻璃穿插 为什么透明玻璃后面的东西不见了？ 隔着两片交叉的玻璃看透明贴字路牌，转动镜头时一半文字忽然消失。"},{"file":"chapters/20.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch1","ch5","ch12"],"track":[15,4,5,20,13,24],"search":"首屏点不动 玩家真正能开始玩的那一刻有多晚？ 加载画面一秒就消失，点跳跃却要等好几秒才有反应。"},{"file":"chapters/21.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch11","ch12","ch9"],"track":[6,9,12,11,21,10,22,23],"search":"双指冲突 同一个按钮在不同手机上都好按吗？ 左手按着摇杆，右手松开技能键，角色也停住了。"},{"file":"chapters/22.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch2","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"声音方向 转身时，声音能帮人找到目标吗？ 角色站定，钟楼起初在镜头左边，镜头转到钟楼位于画面右边，钟声的方向跟着变了。"},{"file":"chapters/23.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch2","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"断桥太难 这一跳难，是手慢还是提示太晚？ 新手总在断桥前掉下去，熟悉路线的人却轻松通过。"},{"file":"chapters/24.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch9","ch12"],"track":[15,4,5,20,13,24],"search":"广告效果 看完复活广告的人次日回来更多，就表示入口有效吗？ 看完复活广告的玩家第二天回来得更多，团队准备据此增加广告。"},{"file":"chapters/25.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch13","ch1","ch12"],"track":[1,7,8,14,25],"search":"礼盒验收 月亮礼盒能交给游戏使用了吗？ 月亮礼盒正面图很漂亮，打开盖子却连着底座一起翻起来。"}]</script><script src="../assets/progress.js"></script><!--learn:end--></body></html>
+</script><!--learn:begin--><script type="application/json" id="course-data">[{"file":"chapters/01.html","sections":["start","uv","normal","pbr","map","chest","bake","mesh","alpha","file","cost","lookup","ch13","ch14","ch15","ch16","ch17","ch18"],"basic":["start","uv","chest","file"],"track":[1,7,8,14,25],"search":"木箱贴图 这个木箱是形状不对，还是花纹贴错了？ 把红星换成月亮后，木箱正面的月亮印章又瘦又长，转到侧面看，箱子轮廓仍然方正。"},{"file":"chapters/02.html","sections":["overview","topology","bones","bind","weights","ik","time","walk","socket","game","blender","cocos","debug","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["overview","bind","weights","socket"],"track":[16,2,17,3,18,19],"search":"袖子拉丝 为什么角色能挥手，袖子却像被夹住？ 袖子在抬手时被腰带拽出了一根尖刺。"},{"file":"chapters/03.html","sections":["relations","material","effect","vs","models","pbr","maps","pass","bloom","instances","practice","fix","ch13","ch14","ch15","ch16","ch17","ch18"],"basic":["relations","material","bloom","instances"],"track":[16,2,17,3,18,19],"search":"整排发亮 我只想让选中的宝箱发光，为什么全场都亮了？ 三个箱子共用一种外观，点亮其中一个，另外两个也发光了。"},{"file":"chapters/04.html","sections":["overview","frame","draw","batch","inst","lod","combined","culling","pixels","shadow","other","measure","check","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["overview","combined","pixels","check"],"track":[15,4,5,20,13,24],"search":"森林卡顿 树已经很简单了，为什么一整片森林还会卡？ 一棵树很流畅，一百棵树就卡。"},{"file":"chapters/05.html","sections":["life","vram","formats","calc","mips","sampling","assets","creator","targets","wx","release","devices","trouble","ch14","ch15","ch16","ch17","ch18","ch19"],"basic":["life","release","devices"],"track":[15,4,5,20,13,24],"search":"切关退出 下载变小了，为什么切关还是退出？ 更新包小了，切第二关时手机仍会退出。"},{"file":"chapters/06.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch1","ch5","ch10"],"track":[6,9,12,11,21,10,22,23],"search":"车灯转向 车转弯后，灯还会跟着车吗？ 车停在原地向左转，车灯却仍照着原来的墙。"},{"file":"chapters/07.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch10","ch3","ch5"],"track":[1,7,8,14,25],"search":"镜头遮挡 镜头怎么才能既看清主角又不挡路？ 镜头跟着主角跑，贴墙拐弯时突然只看见一堵墙。"},{"file":"chapters/08.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch1","ch2","ch5"],"track":[1,7,8,14,25],"search":"落地阴影 为什么角色像飘在地上？ 角色像飘在石板路上，鞋底下有一条亮缝。"},{"file":"chapters/09.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch6","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"卡在门口 为什么看着能过门，角色却卡住？ 门比角色宽，走到门前却过不去。"},{"file":"chapters/10.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch12","ch1"],"track":[6,9,12,11,21,10,22,23],"search":"打空误报 攻击有没有打中，玩家能一眼看出来吗？ 刀还没碰到敌人，画面就闪白，玩家以为打中了。"},{"file":"chapters/11.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch12","ch9","ch8"],"track":[6,9,12,11,21,10,22,23],"search":"路标难找 玩家怎样一眼看出要往哪儿走？ 岔路尽头有宝箱，但第一次玩的人总往死胡同走。"},{"file":"chapters/12.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch9","ch12","ch3"],"track":[6,9,12,11,21,10,22,23],"search":"人群堵塞 敌人都知道出口，为什么还会堵住？ 一群敌人挤在门口，谁都不肯进去。"},{"file":"chapters/13.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch1","ch12","ch3"],"track":[15,4,5,20,13,24],"search":"重复发奖 为什么重进一关后奖励变成两份？ 第一次通关领一次金币，重进后却领了两次。"},{"file":"chapters/14.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch4","ch12"],"track":[1,7,8,14,25],"search":"敌我辨认 风格很漂亮，为什么看不清敌我？ 暗树林里，敌人和队友都成了同样的小黑点。"},{"file":"chapters/15.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch4","ch1","ch9","ch12"],"track":[15,4,5,20,13,24],"search":"换壳手感 如何换美术而不把玩法改掉？ 赛车换了外壳，玩家说刹车变迟了。"},{"file":"chapters/16.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch9","ch12"],"track":[16,2,17,3,18,19],"search":"武器轮廓 哪些细节要真实建出来，哪些交给表面？ 战斧正面刻花精致，侧过来斧身像一张纸。"},{"file":"chapters/17.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch4","ch12"],"track":[16,2,17,3,18,19],"search":"脚底打滑 换了身高后，为什么脚底滑、手够不着？ 长腿角色单独走路没问题，从慢走切到跑步时脚底向后滑。"},{"file":"chapters/18.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12"],"basic":["ch4","ch11","ch2"],"track":[16,2,17,3,18,19],"search":"护盾残影 如何描述一个逐渐碎掉的护盾？ 护盾碎掉时边缘发亮，播放结束地上却有一块完整的盾影。"},{"file":"chapters/19.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch2","ch12","ch9"],"track":[16,2,17,3,18,19],"search":"玻璃穿插 为什么透明玻璃后面的东西不见了？ 隔着两片交叉的玻璃看透明贴字路牌，转动镜头时一半文字忽然消失。"},{"file":"chapters/20.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch1","ch5","ch12"],"track":[15,4,5,20,13,24],"search":"首屏点不动 玩家真正能开始玩的那一刻有多晚？ 加载画面一秒就消失，点跳跃却要等好几秒才有反应。"},{"file":"chapters/21.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch11","ch12","ch9"],"track":[6,9,12,11,21,10,22,23],"search":"双指冲突 同一个按钮在不同手机上都好按吗？ 左手按着摇杆，右手松开技能键，角色也停住了。"},{"file":"chapters/22.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch2","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"声音方向 转身时，声音能帮人找到目标吗？ 角色站定，钟楼起初在镜头左边，镜头转到钟楼位于画面右边，钟声的方向跟着变了。"},{"file":"chapters/23.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch2","ch12"],"track":[6,9,12,11,21,10,22,23],"search":"断桥太难 这一跳难，是手慢还是提示太晚？ 新手总在断桥前掉下去，熟悉路线的人却轻松通过。"},{"file":"chapters/24.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13"],"basic":["ch5","ch9","ch12"],"track":[15,4,5,20,13,24],"search":"广告效果 看完复活广告的人次日回来更多，就表示入口有效吗？ 看完复活广告的玩家第二天回来得更多，团队准备据此增加广告。"},{"file":"chapters/25.html","sections":["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","ch12","ch13","ch14"],"basic":["ch13","ch1","ch12"],"track":[1,7,8,14,25],"search":"礼盒验收 月亮礼盒能交给游戏使用了吗？ 月亮礼盒正面图很漂亮，打开盖子却连着底座一起翻起来。"}]</script><script src="../assets/progress.js"></script><!--learn:end--></body></html>

@@ -1,6 +1,6 @@
 # 1.0.0 本地验收
 
-原书基准为独立前的 Docs 提交 `65a72d4`。本次在 macOS、Python 3.12 和本机 Chrome 的独立测试会话完成。复测命令见[贡献指南](../../../CONTRIBUTING.md)。
+原书基准为独立前的 Docs 提交 `65a72d4`。本次在 macOS、Python 3.12 和本机 Chrome 的独立测试会话完成。复测命令见[贡献指南](https://github.com/odinxu/3d-with-ai/blob/main/CONTRIBUTING.md)。
 
 | 检查 | 结果 |
 | --- | --- |
@@ -12,4 +12,4 @@
 
 本地交付物 `dist/3d-with-ai-1.0.0.zip` 不入库。该次构建 SHA-256 为 `eb49db644159f8ec643ac5372535869823bb51b8b402f523cb759236f8c413e6`。重新打包请以随包生成的校验值为准。
 
-未执行 GitHub 远端工作流或线上部署，窄屏模拟不代替移动设备实测。历史素材来源限制见[署名说明](../../../ATTRIBUTION.md)。
+未执行 GitHub 远端工作流或线上部署，窄屏模拟不代替移动设备实测。历史素材来源限制见[署名说明](https://github.com/odinxu/3d-with-ai/blob/main/ATTRIBUTION.md)。

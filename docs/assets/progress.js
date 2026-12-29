@@ -30,8 +30,10 @@ if(vol){
  const obs=$('.observe');
  obs.addEventListener('toggle',()=>{
   if(!obs.open||$('img',obs))return;
-  const src=$('#'+obs.dataset.ref+' img'),img=make('img');
-  img.alt=src.alt;img.src=src.src;$('div',obs).append(img)
+  const fig=$('#'+obs.dataset.ref),src=$('img',fig),img=make('img');
+  img.alt=src.alt;img.src=src.src;$('div',obs).append(img);
+  const cap=$('figcaption',fig);
+  if(cap&&cap.textContent.trim())$('div',obs).append(make('p',cap.textContent.trim(),'observe-cap'))
  })
  function record(id,value,ok,title){
   let d=read(vol);
@@ -97,7 +99,7 @@ if(vol){
    $('ol',saved).replaceChildren(...rows.map(v=>make('li',date(v.t)+'　'+v.value+'　'+(v.ok?'正确':'错误'))));
    if(id[0]==='c'&&a.ok)count++;
   }
-  $('.grade').textContent='本册计算题　'+count+' / 5 道正确（按最近提交）';
+  $('.grade').textContent='本册计算题　'+count+' / 5 道正确（按最近提交）'+(count===5?'　全部答对，试试用自己的项目数据复算。':'');
   let jump=$('#resume-here');jump.href='#'+next(s);jump.textContent=d.place?'继续上次阅读':'选读正文';
   let guided=$('#guided'),todo=b.basic.find(k=>!d.read[k]?.done);
   guided.href='#'+(todo||'ai-task');guided.textContent=todo?'继续选读 · '+$('nav a[href="#'+todo+'"]').innerText:'选读路线已完成';
@@ -105,15 +107,18 @@ if(vol){
  }
  render()
  $('.grade').setAttribute('aria-live','polite')
- all('.solve input').forEach(e=>e.addEventListener('input',()=>render()))
+ all('figure img').forEach(img=>{if(!img.hasAttribute('tabindex'))img.setAttribute('tabindex','0');if(!img.hasAttribute('role'))img.setAttribute('role','button')})
  function reveal(){
   let id=location.hash.slice(1),el=document.getElementById(id);
-  if(el&&id.startsWith('review-')){let input=$('input',el);if(input)input.value='';all('details',el).forEach(x=>x.open=false);all('button[aria-pressed]',el).forEach(x=>x.setAttribute('aria-pressed','false'));$('[role=status]',el).textContent='请重新作答。提交后会更新成绩。';el.scrollIntoView({block:'center'})}
+  if(el&&id.startsWith('review-')){el.dataset.correct='0';let input=$('input',el);if(input)input.value='';all('details',el).forEach(x=>x.open=false);all('button[aria-pressed]',el).forEach(x=>x.setAttribute('aria-pressed','false'));$('[role=status]',el).textContent='请重新作答。提交后会更新成绩。';el.scrollIntoView({block:'center'})}
  }
+ $('#retry').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.hash===location.hash){e.preventDefault();reveal()}})
  addEventListener('hashchange',reveal);if(location.hash.startsWith('#review-'))requestAnimationFrame(reveal)
  addEventListener('scroll',()=>{visited=true;clearTimeout(timer);timer=setTimeout(savePlace,260)},{passive:true})
  addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);savePlace()}})
- addEventListener('pageshow',render);addEventListener('storage',e=>{if(e.key===key+vol)render()})
+ addEventListener('pageshow',render);addEventListener('storage',e=>{if(e.key===null||e.key===key+vol)render()})
+ addEventListener('beforeprint',()=>{all('article details:not([open])').forEach(d=>{d.open=true;d.dataset.printOpen='1'})})
+ addEventListener('afterprint',()=>{all('article details[data-print-open="1"]').forEach(d=>{d.open=false;delete d.dataset.printOpen})})
  $('#copy-task').onclick=async()=>{let msg=$('#copy-status');try{await navigator.clipboard.writeText($('#brief').innerText);msg.textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents($('#brief'));let sel=getSelection();sel.removeAllRanges();sel.addRange(r);msg.textContent='已选中，请手动复制'}}
  return
 }
@@ -126,6 +131,7 @@ function validLab(l){
   (l.answers===undefined||(Array.isArray(l.answers)&&l.answers.every(a=>[0,1,2].includes(a.i)&&stamp(a.t))))
 }
 function lab(){
+ if(memory.has('lab'))return memory.get('lab');
  try{const l=JSON.parse(localStorage.getItem(key+'lab'));if(validLab(l))return l}catch{}
 }
 function dashboard(){

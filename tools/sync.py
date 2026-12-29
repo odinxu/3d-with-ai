@@ -40,6 +40,7 @@ def question_context(s,number):
             (10,3):'先将毫秒除以 1000 换成秒。',
             (14,4):'四档包括最暗和最亮两端，间距为 100% 的三分之一。',
             (15,3):'半径用厘米输入，换成米后再求周长。',
+            (15,4):'速度误差以厘米每秒输入，最后除以 100 换算为米。',
             (17,5):'保留高度差的正负号。',
             (18,3):'中心为 50%，左右各取一个过渡半宽。',
             (19,1):'将像素数除以 1000。',
@@ -47,6 +48,8 @@ def question_context(s,number):
             (21,5):'死区外用输入减死区，再除以 100 减死区的差，最后换成百分比。',
             (22,2):'把幅度比换算为 20 × log₁₀(幅度比)。',
             (22,5):'每 MiB 是 1,048,576 字节。',
+            (23,1):'结果由秒乘 1000 换算为毫秒。',
+            (23,2):'求出下降时刻 t 后，再乘水平速度得到下降交点距离。',
             (24,5):'对照组比例为 30%，求百分点，最后乘 100。'
         }.get((number,len(hints)+1),'')
         hints.append(wrap(f'<p class="given">本题采用　{formula}。{extra}</p>'))
@@ -104,7 +107,7 @@ for no,(file,line) in enumerate(zip(files,routes),1):
     guide=f"""<div id="save-warning" hidden></div>
 <div class="book-progress" id="ai-task">
 <small>无公式小课　/　{name}　{step} / {len(route)}　 ·　<a href="{prefix}index.html">换路线</a></small>
-<h3>{question}</h3><p><b>现场</b>　{scene}</p><p>{lesson}</p>
+<h2 class="task-q">{question}</h2><p><b>现场</b>　{scene}</p><p>{lesson}</p>
 <details class="observe" data-ref="{ref}"><summary>看图试一试 · {look}</summary><div></div>
 <details><summary>看完再揭晓</summary><p>{answer}</p><a href="#{ref}">读插图原文 →</a></details></details>
 <div class="judgment"><small>交付判断 · 选一项，可重试</small><p><b>{prompt}</b></p>{buttons}<p role="status" aria-live="polite"></p></div>
@@ -131,7 +134,7 @@ home=re.sub(r'<script>document.querySelector\(\'input\'\).oninput=.*?</script>',
 home=home.replace('<input type="search"', '<input id="find" type="search"')
 home=home.replace('练习结果只保留在当前页面。','')
 home=re.sub(r'<header[^>]*>.*?</header>', '''<header id="top" class="book-cover"><a class="jacket" href="assets/cover.png"><img width="1024" height="1536" src="assets/cover.png" alt="打开高清封面。机器人从线框平台跃向藏有月亮宝箱的浮岛"></a><div><strong>AI × 3D　/　全 25 册</strong><h1>看懂 3D，带 AI 做游戏</h1><p>一本面向 AI 时代游戏创作者的三维知识图解手册。</p><a href="preface.html">读前言 →</a><a href="credits.html">授权与署名</a></div></header>''',home,count=1,flags=re.S)
-hub="""<nav class="shortcuts" aria-label="快速阅读"><a href="preface.html">前言</a><a href="start.html">纸盒开篇</a><a href="first-game.html">第一局</a><a href="#study">学习记录</a><a href="#find">查找章节</a><a href="https://github.com/odinxu/3d-with-ai/releases/download/v1.0.0/3d-with-ai-1.0.0.zip">离线下载</a><a href="https://github.com/odinxu/3d-with-ai">GitHub</a></nav><div class="intro-link"><a href="start.html">第一次接触 3D？从折纸盒开始 →</a><p>试着把六张平面图折成立方体，再点三角形内部，看看颜色是从图片哪里取来的。</p><p><a href="first-game.html">实战篇 · 做出第一局能玩的游戏 →</a></p><p>先试玩两个版本，找出重复发奖的原因，再选一条路线。每课先看现场，选一次处理办法，再展开返工示例。只做小课也能走完全程。下面的案例均为教学情境。</p><div class="paths">"""+paths()+"""</div><a id="continue-track"></a></div>
+hub="""<nav class="shortcuts" aria-label="快速阅读"><a href="preface.html">前言</a><a href="start.html">纸盒开篇</a><a href="first-game.html">第一局</a><a href="#study">学习记录</a><a href="#find">查找章节</a><a href="https://github.com/odinxu/3d-with-ai/releases/download/v1.0.0/3d-with-ai-1.0.0.zip">离线下载</a><a href="https://github.com/odinxu/3d-with-ai">GitHub</a></nav><div class="intro-link"><a href="start.html">第一次接触 3D？从折纸盒开始 →</a><p>试着把六张平面图折成立方体，再点三角形内部，看看颜色是从图片哪里取来的。</p><p><a href="first-game.html">实战篇 · 做出第一局能玩的游戏 →</a></p><p>先试玩两个版本，找出重复发奖的原因，再选一条路线。每课先看现场，选一次处理办法，再展开返工示例。零基础按「纸盒开篇 → 第一局 → 25 册顶部无公式小课」即可走完全程；正文里的公式、代码和 250 道技术题均为进阶选读，可按需跳过。跨主题选课前若尚未了解网格与 UV，建议先看第 01 册。下面的案例均为教学情境。</p><div class="paths">"""+paths()+"""</div><a id="continue-track"></a></div>
 <div id="save-warning" hidden></div><div class="hub" id="study"><h2>我的学习记录</h2><a id="lab-summary" href="first-game.html#checks"></a><p id="overall"></p><a id="resume">继续阅读</a>
 <details id="review-list"><summary id="wrongcount">待复习错题</summary><p>点击题目回到原处。重做正确后会从这里移除，历次提交仍在下方保留。</p><div id="mistakes"></div></details>
 <details><summary id="historycount">全部答题记录</summary><div id="attempts"></div></details>
@@ -157,6 +160,7 @@ def record(path, origin, alt):
     rows.append('\t'.join([path.relative_to(root.parent).as_posix(),origin,digest,' '.join(html.unescape(alt).split())]))
 
 record(folder/'assets/cover.png','AI 生成封面','机器人从线框平台跃向月亮宝箱')
+codex_regen = {(1, 8), (2, 4), (6, 3), (9, 1), (9, 3), (12, 1), (25, 1)}
 for n,(file,page) in enumerate(pages,1):
     for i,tag in enumerate(re.findall(r'<img [^>]*src="../assets/images/[^>]*>',page),1):
         path = (file.parent/re.search(r'src="([^"]+)"',tag)[1]).resolve()
@@ -165,5 +169,7 @@ for n,(file,page) in enumerate(pages,1):
             origin = 'tools/技术插图.py'
         elif (n,i)==(8,3):
             origin = 'tools/生成校准球.py'
+        elif (n,i) in codex_regen:
+            origin = 'Codex image_gen 重绘，经视觉复核'
         record(path,origin,re.search(r'alt="([^"]+)"',tag)[1])
 (root.parent/'editorial/images.tsv').write_text('\n'.join(rows)+'\n', encoding='utf-8')

@@ -35,7 +35,10 @@ with ZipFile(target,'w') as archive:
             raise ValueError(path)
         put(path,file.read_bytes())
     put('LICENSE',(root/'LICENSE').read_bytes())
-    put('阅读说明.txt','完整解压后打开 index.html。授权见 credits.html。换设备前请从目录导出 JSON 备份。若记录不同步，请在解压目录运行 python3 -m http.server 8040 --bind 127.0.0.1 并始终访问 http://127.0.0.1:8040/ 。')
+    put('ATTRIBUTION.md',(root/'ATTRIBUTION.md').read_bytes())
+    put('CHANGELOG.md',(root/'CHANGELOG.md').read_bytes())
+    put('editorial/images.tsv',(root/'editorial/images.tsv').read_bytes())
+    put('阅读说明.txt','《看懂 3D，带 AI 做游戏》1.0.0 离线阅读包。\n完整解压后打开 index.html。授权见 credits.html、LICENSE、ATTRIBUTION.md 与 editorial/images.tsv。版本记录见 CHANGELOG.md。\n换设备前请从目录导出 JSON 备份。若记录不同步，请在解压目录运行 python3 -m http.server 8040 --bind 127.0.0.1 并始终访问 http://127.0.0.1:8040/ 。')
 with ZipFile(target) as archive:
     if archive.testzip() is not None:
         raise ValueError('压缩包校验失败')

@@ -91,6 +91,24 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
         assert q.input_value('#fold')=='0'
         q.click('#near')
         q.click('#center')
+        # P0-1 回归：答对 1 道计算题后清空输入框再点核对，.grade 不得被误降级。
+        q.goto(home+'chapters/01.html')
+        q.fill('.solve input >> nth=0', '384')
+        q.click('.solve button >> nth=0')
+        assert '1 / 5 道正确（按最近提交）' in q.inner_text('.grade')
+        q.fill('.solve input >> nth=0', '')
+        q.click('.solve button >> nth=0')
+        assert '1 / 5 道正确（按最近提交）' in q.inner_text('.grade')
+        # P0-2 回归：localStorage 写满/禁用降级到内存后，导入含 lab 的备份仍须可见。
+        q_mem = browser.new_page(offline=False)
+        q_mem.on('pageerror', lambda e: errors.append(str(e)))
+        q_mem.add_init_script("""const origSet=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('QuotaExceeded','QuotaExceededError');};""")
+        q_mem.goto(home)
+        q_mem.set_input_files('#import', backup)
+        q_mem.wait_for_function("document.querySelector('#transfer').textContent.includes('部分内容只能暂存')")
+        assert '实战检查 1/5' in q_mem.inner_text('#lab-summary'), q_mem.inner_text('#lab-summary')
+        assert '通过' in q_mem.inner_text('#lab-summary'), q_mem.inner_text('#lab-summary')
+        q_mem.close()
         server.shutdown()
     browser.close()
     assert not errors,errors
