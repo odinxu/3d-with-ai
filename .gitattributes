@@ -2,3 +2,4 @@
 *.png binary
 *.webp binary
 *.svg text eol=lf
+*.jpg binary
